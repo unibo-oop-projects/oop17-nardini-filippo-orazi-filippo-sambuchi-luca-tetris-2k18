@@ -31,13 +31,10 @@ public enum Shape {
 //		che lo spostamento dei tetramini. Non guardare le coordinate
 //		che le ho messe male.
 // 
-// 		SHAPES.put(Shape.I, new TetrominoImpl(new Square(0,0), new Square(1,0), new Square(2,0), new Square(3,0));
-//		SHAPES.put(Shape.L, new TetrominoImpl(new Square(0,0), new Square(1,0), new Square(2,0), new Square(0,1)));
-//		SHAPES.put(Shape.J, new TetrominoImpl(new Square(0,0), new Square(1,0), new Square(2,0), new Square(2,1)));
-//		SHAPES.put(Shape.O, new TetrominoImpl(new Square(0,0), new Square(1,0), new Square(1,1), new Square(0,1)));
-//		SHAPES.put(Shape.S, new TetrominoImpl(new Square(1,0), new Square(2,0), new Square(0,0), new Square(0,1)));
-//		SHAPES.put(Shape.Z, new TetrominoImpl(new Square(0,0), new Square(1,0), new Square(1,1), new Square(2,1)));
-//		SHAPES.put(Shape.T, new TetrominoImpl(new Square(0,0), new Square(1,0), new Square(2,0), new Square(1,1)));
+// 		SHAPES.put(Shape.I, new TetrominoImpl(Collections.listOf(new Point(0,0), new Point(1,0), new Point(2,0), new Point(3,0)), Color.RED);
+//		SHAPES.put(Shape.T, new TetrominoImpl(Collections.listOf(new Point(0,0), new Point(1,0), new Point(2,0), new Point(1,1)), Color.BLUE);
+		
+//		SHAPES.put(Shape.I, new TetrominoImpl(new Pair<>(
 
 	}
 	
