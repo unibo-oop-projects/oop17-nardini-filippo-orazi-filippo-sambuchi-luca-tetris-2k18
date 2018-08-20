@@ -1,6 +1,4 @@
-package pk1;
-import pk1.Directions;
-
+package main.java.model;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

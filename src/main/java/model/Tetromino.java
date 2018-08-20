@@ -1,4 +1,4 @@
-package pk1;
+package main.java.model;
 import java.util.List;
 public interface Tetromino {
 	List<Pair> getCoordinate();
