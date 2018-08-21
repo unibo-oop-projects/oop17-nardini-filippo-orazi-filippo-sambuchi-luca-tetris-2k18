@@ -26,4 +26,8 @@ public class TetrisQueue {
 		this.queue.add(this.supplier.get());
 		return this.queue.poll();
 	}
+	
+	public static void main(String args[]) {
+		TetrisQueue queue = new TetrisQueue(() -> Shape.I, 4);
+	}
 }

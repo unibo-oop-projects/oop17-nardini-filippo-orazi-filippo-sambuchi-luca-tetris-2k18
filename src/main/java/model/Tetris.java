@@ -10,8 +10,10 @@ public interface Tetris {
 	
 	int getLevel();
 	
-	List<Tetromino> getAllTetrominos();
+	Tetromino getCurrentTetromino();
 	
-	void update();
+	List<Square> getMatrix();
+	
+	void update(double time);
 	
 }
