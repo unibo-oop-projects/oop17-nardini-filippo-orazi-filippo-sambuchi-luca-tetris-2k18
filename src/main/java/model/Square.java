@@ -4,8 +4,8 @@ package main.java.model;
 
 public class Square {
 	
-	private final int x;
-	private final int y;
+	private int x;
+	private int y;
 	private final Color color;
 	
 	public Square(int x, int y, Color color) {
@@ -20,6 +20,15 @@ public class Square {
 
 	public int getY() {
 		return y;
+	}
+	
+
+	public void setX(int x) {
+		this.x = x;
+	}
+
+	public void setY(int y) {
+		this.y = y;
 	}
 
 	public Color getColor() {

@@ -15,6 +15,19 @@ public class TetrominoImpl implements Tetromino {
 	
 	private Pair center;
 	private List<Directions> tetrom;
+	private List<Square> squares;/*Tutte le coordinate di quel tetramino*/
+	
+	
+	public TetrominoImpl(List<Square> listSquare) {
+		squares.addAll(listSquare);
+	}
+	
+	public void move(Directions d) {
+		for(Square s:squares) {
+			s.setX(s.getX()+d.getX());
+			s.setY(s.getY()+d.getY());
+		}
+	}
 	
 	public void rotateTetromino(int rotation) {
 		tetrom.forEach(D -> D=rotateDirection(D,rotation));

@@ -19,15 +19,35 @@ public enum Directions {
 	FarLeft(-2,0),
 	FarRight(2,0);
 	
-	private int orizontal,vertical;
+	/*private int orizontal,vertical;
 	
 	Directions(int orizontal,int vertical){
 		this.orizontal=orizontal;
 		this.vertical=vertical;
-	}
+	}*/
 	
-	public Pair compute(Pair center){
+
+	 private final Integer x;
+	 private final Integer y;
+	
+	
+	 private Directions ( final Integer x, final Integer y ){
+	 this.x = x;
+	 this.y=y;
+	 }
+	
+	 public Integer getX (){
+	 return this.x;
+	 }
+	
+	 public Integer getY (){
+		 return this.y;
+	 }
+	
+	 
+	/*public Pair compute(Pair center){
 		return new Pair(center.getX()+orizontal, center.getY()+vertical);
-	}
+	}*/
+	
 	
 }
