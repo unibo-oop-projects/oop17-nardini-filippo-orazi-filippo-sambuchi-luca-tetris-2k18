@@ -6,11 +6,13 @@ public interface Model {
 	
 	void nuovoTetramino(List<Square> tetramino);
 	
-	Integer punteggioCurrent();
+	Integer scoreCurrent();
 	
 	void scritturaFile();
 	
 	void reset();
 	
+	
+	void eliminazioneRiga(int numero);
 	
 }

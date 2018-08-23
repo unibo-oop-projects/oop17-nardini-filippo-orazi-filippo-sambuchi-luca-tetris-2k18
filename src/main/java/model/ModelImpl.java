@@ -9,10 +9,11 @@ import java.util.List;
 
 public class ModelImpl implements Model{
 
-	private List<Square> matrix; 
+	private List<Square> matrix; //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
 	private List<Square> tetramino;
 	private Integer punteggio;
 	private String path;
+	
 	
 	public ModelImpl(String fileName) {
 		tetramino=new ArrayList<>();
@@ -21,7 +22,7 @@ public class ModelImpl implements Model{
 	}
 	
 	@Override
-	public Integer punteggioCurrent() {
+	public Integer scoreCurrent() {
 		return this.punteggio;
 	}
 
@@ -31,7 +32,7 @@ public class ModelImpl implements Model{
 		try(BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(f),"UTF-16"))){
 			
 			//bw.append(String.valueOf(nome_giocatore));
-			bw.newLine();
+			bw.append(" : ");
 			bw.append(String.valueOf(punteggio));
 			bw.newLine();
 			
@@ -42,12 +43,7 @@ public class ModelImpl implements Model{
 		
 	}
 
-	@Override
-	public void reset() {
-		this.matrix.clear();
-		this.tetramino.clear();
-		
-	}
+	
 
 	public void nuovoTetramino(List<Square> tetramino) {
 		
@@ -55,5 +51,21 @@ public class ModelImpl implements Model{
 		this.tetramino.addAll(tetramino);//Ogni volta che arriva un nuovo tetramino
 		
 	}
+
+	@Override
+	public void eliminazioneRiga(int numero) {
+		for(Square s: matrix) {
+			if(s.getX()==numero) {
+				matrix.remove(s);
+			}
+		}
+		
+	}
 	
+	@Override
+	public void reset() {
+		this.matrix.clear();
+		this.tetramino.clear();
+		
+	}
 }
