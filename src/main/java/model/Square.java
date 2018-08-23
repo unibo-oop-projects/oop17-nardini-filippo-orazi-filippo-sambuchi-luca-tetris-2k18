@@ -1,5 +1,7 @@
 package main.java.model;
 
+
+
 public class Square {
 	
 	private final int x;
