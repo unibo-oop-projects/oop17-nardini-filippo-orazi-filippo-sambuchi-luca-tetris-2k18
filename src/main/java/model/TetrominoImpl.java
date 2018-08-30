@@ -1,58 +1,60 @@
 package main.java.model;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.List;
+
+import javafx.scene.paint.Color;
+
+import java.awt.Point;
 
 
 
 public class TetrominoImpl implements Tetromino {
-	private static List<Directions> lowcross = new ArrayList<Directions>(Arrays.asList(Directions.Up,Directions.Right,Directions.Down,Directions.Left));
-	private static List<Directions> diagonal = new ArrayList<Directions>(Arrays.asList(Directions.UpRight,Directions.DownRight,Directions.DownLeft,Directions.UpLeft));
-	private static List<Directions> highcross = new ArrayList<Directions>(Arrays.asList(Directions.FarUp,Directions.FarRight,Directions.FarDown,Directions.FarLeft));
+	private Point center;
+	private List<Point> tetrom;
+	private Color color;
 	
-	public static final int CLOCK = 1;
-	public static final int COUNTER = -1;
-	
-	private Pair center;
-	private List<Directions> tetrom;
-	private List<Square> squares;/*Tutte le coordinate di quel tetramino*/
-	
-	
-	public TetrominoImpl(List<Square> listSquare) {
-		squares.addAll(listSquare);
+	/*The inner representation of a Tetromino is based on a 5x5
+	 * matrix where the center is always occupied by a piece.
+	 * 
+	 * 
+	 */
+	TetrominoImpl(List<Point> pieces, Point center, Color color){
+		tetrom = new ArrayList<Point>(pieces);
+		this.center = new Point(center);
+		this.color = color;
 	}
 	
-	public void move(Directions d) {
-		for(Square s:squares) {
-			s.setX(s.getX()+d.getX());
-			s.setY(s.getY()+d.getY());
-		}
-	}
 	
-	public void rotateTetromino(int rotation) {
-		tetrom.forEach(D -> D=rotateDirection(D,rotation));
-	}
-
-	@Override
-	public List<Pair> getCoordinate() {
-		List<Pair> l=new ArrayList<>();
-		for(Directions D: tetrom) {
-			l.add(D.compute(center));
-		}
-		l.add(center);
+	public List<Square> getAllSquares() {
+		List<Square> l= new LinkedList<>();
+		tetrom.forEach(s -> l.add(new Square((int)Math.round(s.getX()),(int)Math.round(s.getY()),this.color)));
 		return l;
+	}	
+	
+	
+	public void move(Direction dir) {
+		switch (dir) {
+		case DOWN:
+			center.setLocation(center.getX(), center.getY()+1);
+			break;
+		case LEFT:
+			center.setLocation(center.getX()-1, center.getY());
+			break;
+		case RIGHT:
+			center.setLocation(center.getX()+11, center.getY());
+			break;
+		}
 	}
 	
-	private Directions rotateDirection(Directions old, int rotation) {
-		if(lowcross.contains(old)) {
-			return lowcross.get((lowcross.indexOf(old)+rotation)%4);
-		}
-		if(highcross.contains(old)) {
-			return highcross.get((highcross.indexOf(old)+rotation)%4);
-		}
-		if(diagonal.contains(old)) {
-			return diagonal.get((diagonal.indexOf(old)+rotation)%4);
-		}
+	
+	public void rotate(RotationSense rotSense) {
+		// TODO Auto-generated method stub
+		
 	}
+	
+	
+
 
 }
