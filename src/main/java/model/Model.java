@@ -15,4 +15,6 @@ public interface Model {
 	
 	void eliminazioneRiga(int numero);
 	
+	void gameOver();
+	void controlloPezzoFuori();
 }

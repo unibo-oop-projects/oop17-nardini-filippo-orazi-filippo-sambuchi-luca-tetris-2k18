@@ -45,9 +45,9 @@ public enum Directions {
 	 }
 	
 	 
-	/*public Pair compute(Pair center){
+	public Pair compute(Pair center){
 		return new Pair(center.getX()+orizontal, center.getY()+vertical);
-	}*/
+	}
 	
 	
 }

@@ -26,6 +26,9 @@ public class ModelImpl implements Model{
 		return this.punteggio;
 	}
 
+	public moveDown() {
+		
+	}
 	@Override
 	public void scritturaFile() {
 		File f=new File(path);
@@ -47,8 +50,8 @@ public class ModelImpl implements Model{
 
 	public void nuovoTetramino(List<Square> tetramino) {
 		
-		this.tetramino.clear();
-		this.tetramino.addAll(tetramino);//Ogni volta che arriva un nuovo tetramino
+		this.tetramino=tetramino;
+		
 		
 	}
 
@@ -66,6 +69,18 @@ public class ModelImpl implements Model{
 	public void reset() {
 		this.matrix.clear();
 		this.tetramino.clear();
+		
+	}
+
+	@Override
+	public void gameOver() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void controlloPezzoFuori() {
+		// TODO Auto-generated method stub
 		
 	}
 }
