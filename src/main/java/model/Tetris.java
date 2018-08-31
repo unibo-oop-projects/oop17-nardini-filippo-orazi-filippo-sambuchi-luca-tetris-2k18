@@ -8,11 +8,13 @@ public interface Tetris {
 	
 	int getLines();
 	
-	int getLevel();
+	int getCurrentLevel();
 	
 	Tetromino getCurrentTetromino();
 	
-	List<Square> getMatrix();
+	List<Square> getBoard();
+	
+//	GameStatus getGameStatus();
 	
 	void update(double time);
 	
