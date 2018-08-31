@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 public class TetrisQueue {
 	
@@ -11,11 +12,15 @@ public class TetrisQueue {
 	private Supplier<Shape> supplier;
 
 	public TetrisQueue(final Supplier<Shape> supplier, final int size) {
-		this.supplier = supplier;
-		
-		for (int i = 0; i < size; i++) {
-			this.queue.add(this.supplier.get());
-		}
+		this.supplier = supplier;	
+		Stream.of(this.supplier.get())
+			.limit(size)
+			.forEach(this.queue::add);
+//		for version:
+//		
+//		for (int i = 0; i < size; i++) {
+//			this.queue.add(this.supplier.get());
+//		}
 	}
 	
 	public List<Shape> getQueue() {
@@ -25,9 +30,5 @@ public class TetrisQueue {
 	public Shape getNext() {
 		this.queue.add(this.supplier.get());
 		return this.queue.poll();
-	}
-	
-	public static void main(String args[]) {
-		TetrisQueue queue = new TetrisQueue(() -> Shape.I, 4);
 	}
 }
