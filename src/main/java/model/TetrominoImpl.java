@@ -14,7 +14,7 @@ public class TetrominoImpl implements Tetromino {
 	private Point center;
 	private List<Point> tetrom;
 	private Color color;
-	
+	private int grid = 0;
 	/*The inner representation of a Tetromino is based on a 5x5
 	 * matrix where the center is always occupied by a piece.
 	 * 
@@ -24,6 +24,7 @@ public class TetrominoImpl implements Tetromino {
 		tetrom = new ArrayList<Point>(pieces);
 		this.center = new Point(center);
 		this.color = color;
+		tetrom.forEach(p -> this.grid = Math.max((int)Math.round(p.getX()),Math.max((int)Math.round(p.getX()),grid)));
 	}
 	
 	
@@ -50,8 +51,7 @@ public class TetrominoImpl implements Tetromino {
 	
 	
 	public void rotate(RotationSense rotSense) {
-		// TODO Auto-generated method stub
-		
+		tetrom.forEach(p);
 	}
 	
 	
