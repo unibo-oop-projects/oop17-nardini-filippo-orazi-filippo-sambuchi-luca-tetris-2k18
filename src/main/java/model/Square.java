@@ -28,6 +28,8 @@ public class Square {
 	public Point2D getCoords() {
 		return coords;
 	}
+	
+	
 
 	/**
 	 * Setter for the coordinates.

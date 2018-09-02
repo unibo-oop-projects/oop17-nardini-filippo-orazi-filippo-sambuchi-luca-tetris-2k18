@@ -4,7 +4,7 @@ import java.util.List;
 
 public interface Model {
 	
-	void nuovoTetramino(List<Square> tetramino);
+	void newTetramino(Tetromino t);
 	
 	Integer scoreCurrent();
 	
@@ -12,9 +12,15 @@ public interface Model {
 	
 	void reset();
 	
+	void moveDown();
+	
+	void moveLeft();
+	
+	void moveRight();
 	
 	void eliminazioneRiga(int numero);
 	
 	void gameOver();
+	
 	void controlloPezzoFuori();
 }
