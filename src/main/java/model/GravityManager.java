@@ -10,5 +10,5 @@ public interface GravityManager {
 	/**
 	 * Returns the gravity value of a given level. 
 	 */
-	int get(int level);
+	double get(int level);
 }
