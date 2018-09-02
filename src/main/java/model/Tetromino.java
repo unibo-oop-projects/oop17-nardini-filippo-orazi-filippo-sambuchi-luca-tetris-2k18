@@ -15,7 +15,7 @@ public interface Tetromino {
 	 * as a List.
 	 * @return	the components of a Tetromino as a List of Squares
 	 */
-	List<Square> getAllSquares ();
+	List<Square> getAllSquares();
 	
 	/*Changes the position of the Tetromino according to the dir parameter
 	 * doesn't check the consistency of the results
