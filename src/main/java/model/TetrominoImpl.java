@@ -54,10 +54,10 @@ public class TetrominoImpl implements Tetromino {
 	
 	public void rotate(RotationSense rotSense) {
 		switch (rotSense) {
-		case COUNTERCLOCKWISE:
+		case CLOCKWISE:
 			tetrom.forEach(p->p.setLocation((1-p.getY()-grid+2), p.getX()));
 			break;
-		case CLOCKWISE:					//@todo
+		case COUNTERCLOCKWISE:					//@todo
 			for(int i=0;i<3;i++) {
 				tetrom.forEach(p->p.setLocation((1-p.getY()-grid+2), p.getX()));
 			}
