@@ -11,7 +11,7 @@ import java.awt.Point;
 
 
 public class TetrominoImpl implements Tetromino {
-	private Point center;
+	private Point position;
 	private List<Point> tetrom;
 	private Color color;
 	private int grid = 0;
@@ -23,7 +23,7 @@ public class TetrominoImpl implements Tetromino {
 	 */
 	TetrominoImpl(List<Point> pieces, Point center, Color color){
 		tetrom = new ArrayList<Point>(pieces);
-		this.center = new Point(center);
+		this.position = new Point(center);
 		this.color = color;
 		tetrom.forEach(p -> this.grid = Math.max((int)Math.round(p.getX()),Math.max((int)Math.round(p.getX()),grid)));
 		this.grid++;
@@ -40,13 +40,13 @@ public class TetrominoImpl implements Tetromino {
 	public void move(Direction dir) {
 		switch (dir) {
 		case DOWN:
-			center.setLocation(center.getX(), center.getY()+1);
+			position.setLocation(position.getX(), position.getY()+1);
 			break;
 		case LEFT:
-			center.setLocation(center.getX()-1, center.getY());
+			position.setLocation(position.getX()-1, position.getY());
 			break;
 		case RIGHT:
-			center.setLocation(center.getX()+11, center.getY());
+			position.setLocation(position.getX()+1, position.getY());
 			break;
 		}
 	}
