@@ -8,7 +8,7 @@ public interface Tetromino {
 		COUNTERCLOCKWISE;
 	}
 	enum Direction{
-		RIGHT, LEFT, DOWN;
+		RIGHT, LEFT, DOWN , UP;
 	}
 	
 	/*Returns all the squares that make up the Tetromino
@@ -28,4 +28,5 @@ public interface Tetromino {
 	 * 						to rotate
 	 */
 	void rotate(RotationSense rotSense);
+	
 }

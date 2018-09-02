@@ -1,6 +1,7 @@
 package main.java.model;
 
 import java.io.BufferedWriter;
+import static main.java.model.Tetromino.Direction.*;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStreamWriter;
@@ -16,12 +17,21 @@ public class ModelImpl implements Model{
 	private Integer punteggio;
 	private String path;
 	private List<Square> tetramino;
+	private boolean isArrived;
+	private boolean gameOver;
 	
 	
-	public ModelImpl(String fileName) {
-		tetramino= new ArrayList<>();
+	public ModelImpl(String fileName,Tetromino t) {
+		
 		matrix=new ArrayList<>();
 		this.path=fileName;
+		this.t=t;
+		tetramino= t.getAllSquares();
+		isArrived=false;
+		gameOver=false;
+		if(check(tetramino)) {
+			gameOver=true;
+		}
 	}
 	
 	@Override
@@ -30,35 +40,52 @@ public class ModelImpl implements Model{
 	}
 
 	public void moveLeft() {
-		this.move(Direction.LEFT);
+		if(this.move(LEFT)) {
+			t.move(RIGHT);/*Nel caso in cui non puo andare a sinistra*/
+		}
 	}
 	
 	public void moveRight() {
-		this.move(Direction.RIGHT);
+		if(this.move(RIGHT)) {
+			t.move(LEFT);/*Nel caso in cui non puo andare a destra*/
+		}
 	}
 	
 	public void moveDown() {
-		if(this.move(Direction.DOWN)) {
+		if(this.move(DOWN)) {
+			isArrived=true;
 			this.matrix.addAll(tetramino);/* Aggiungo il pezzo alla matrice se non puo andare più giù*/
+			tetramino.clear();
+		
 		}
 	}
 	
 	private boolean move(Direction d) {
+		
 		List<Square> app= new ArrayList<>();
 		boolean b=false;
-		t.move(d);
-		app=t.getAllSquares();
-		for(int i=0;i<app.size();i++) {
-			if(matrix.contains(app.get(i))) {
-				b=true;
+		if(!isArrived) {/*Nel caso in cui il pezzo è arrivato ma viene fatto un nuovo move che non puo fare*/
+			t.move(d);
+			app=t.getAllSquares();
+			b=check(app);
+			if(!b) {
+				tetramino=app;
 			}
-		}
-		if(!b) {
-			tetramino=app;
+			
 		}
 		return b;
 	}
 	
+	
+	private boolean check(List<Square> app) {
+		
+		for(int i=0;i<app.size();i++) {
+			if(matrix.contains(app.get(i))) {
+				return true;
+			}
+		}
+		return false;
+	}
 	
 	
 	/*@Override
@@ -78,12 +105,6 @@ public class ModelImpl implements Model{
 		
 	}*/
 
-	
-
-	public void newTetramino(Tetromino t) {
-		this.t=t;
-		this.tetramino=t.getAllSquares();
-	}
 
 	
 	@Override
@@ -103,9 +124,8 @@ public class ModelImpl implements Model{
 	}
 
 	@Override
-	public void gameOver() {
-		// TODO Auto-generated method stub
-		
+	public boolean gameOver() {
+		return this.gameOver;
 	}
 
 	@Override

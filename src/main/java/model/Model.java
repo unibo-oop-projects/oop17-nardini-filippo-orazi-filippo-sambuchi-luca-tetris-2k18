@@ -4,8 +4,6 @@ import java.util.List;
 
 public interface Model {
 	
-	void newTetramino(Tetromino t);
-	
 	Integer scoreCurrent();
 	
 	void scritturaFile();
@@ -20,7 +18,7 @@ public interface Model {
 	
 	void eliminazioneRiga(int numero);
 	
-	void gameOver();
+	boolean gameOver();
 	
 	void controlloPezzoFuori();
 }
