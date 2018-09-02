@@ -2,18 +2,45 @@ package main.java.model;
 
 import java.util.List;
 
+/**
+ * Interface of the Tetris game. It is the core of the model part of the
+ * application. It gives the methods to query the state of a Tetris game.
+ */
 public interface Tetris {
 	
+	/**
+	 * Getter for the current score.
+	 */
 	int getScore();
 	
+	/**
+	 * Getter for the cleared lines.
+	 */
 	int getLines();
 	
-	int getLevel();
+	/**
+	 * Getter for the current level.
+	 */
+	int getCurrentLevel();
 	
+	/**
+	 * Getter for the current tetromino.
+	 */
 	Tetromino getCurrentTetromino();
 	
-	List<Square> getMatrix();
+	/**
+	 * Getter for the game board.
+	 */
+	List<Square> getBoard();
 	
+//	GameStatus getGameStatus();
+	
+	void getInputs(List<Input> inputs);
+	
+	/**
+	 * Function that updates the state of the game.
+	 * @param time
+	 */
 	void update(double time);
 	
 }

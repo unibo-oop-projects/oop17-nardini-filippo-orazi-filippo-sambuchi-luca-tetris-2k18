@@ -1,36 +1,44 @@
 package main.java.model;
 
+import javafx.scene.paint.Color;
 
-
+/**
+ * Square is the class representing a filled cell in the game matrix.
+ */
 public class Square {
 	
-	private int x;
-	private int y;
+	private Point2D coords;
 	private final Color color;
 	
+	/**
+	 * Class constructor.
+	 * 
+	 * @param x	x value of the point
+	 * @param y y value of the point
+	 * @param color	fill color of the square
+	 */
 	public Square(int x, int y, Color color) {
-		this.x = x;
-		this.y = y;
+		this.coords = new Point2D(x, y);
 		this.color = color;
 	}
 
-	public int getX() {
-		return x;
+	/**
+	 * Getter for the coordinates.
+	 */
+	public Point2D getCoords() {
+		return coords;
 	}
 
-	public int getY() {
-		return y;
-	}
-	
-
-	public void setX(int x) {
-		this.x = x;
+	/**
+	 * Setter for the coordinates.
+	 */
+	public void setCoords(Point2D coords) {
+		this.coords = coords;
 	}
 
-	public void setY(int y) {
-		this.y = y;
-	}
-
+	/**
+	 * Getter for the color.
+	 */
 	public Color getColor() {
 		return color;
 	}
