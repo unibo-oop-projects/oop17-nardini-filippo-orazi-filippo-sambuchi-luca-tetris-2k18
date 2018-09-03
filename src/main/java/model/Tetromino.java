@@ -8,7 +8,7 @@ public interface Tetromino {
 		COUNTERCLOCKWISE;
 	}
 	enum Direction{
-		RIGHT, LEFT, DOWN;
+		RIGHT, LEFT, DOWN , UP;
 	}
 	
 	/*Returns all the squares that make up the Tetromino
@@ -21,11 +21,12 @@ public interface Tetromino {
 	 * doesn't check the consistency of the results
 	 * @param	dir	direction in which the Tetromino is suppose to move
 	 */
-	void move(Direction dir);
+	void move(Direction d);
 	
 	/*Rotates the Tetromino in the specified sense
 	 * @param	rotSense	Rotation sense in which the Tetromino as 
 	 * 						to rotate
 	 */
 	void rotate(RotationSense rotSense);
+	
 }

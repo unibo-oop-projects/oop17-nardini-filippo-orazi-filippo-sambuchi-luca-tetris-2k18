@@ -1,5 +1,6 @@
 package main.java.model;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -22,6 +23,7 @@ public class TetrisImpl implements Tetris {
 	private final ScoreManager scoreManager;
 	private final LevelManager levelManager;
 	private final GravityManager gravityManager;
+	private final List<Input> inputs;
 	private final List<Square> board;
 	private Tetromino current;
 	private int lines;
@@ -45,8 +47,9 @@ public class TetrisImpl implements Tetris {
 			}
 		};
 		this.levelManager = (lines) -> lines / 10 + 1;
-		this.gravityManager = (level) -> 48;
-		this.board = Collections.emptyList();
+		this.gravityManager = (level) -> 48/60;
+		this.inputs = new ArrayList<>();
+		this.board = new ArrayList<>();
 	}
 
 	/**
@@ -88,6 +91,10 @@ public class TetrisImpl implements Tetris {
 	public List<Square> getBoard() {
 		return board;
 	}
+	
+	public void getInputs(List<Input> inputs) {
+		this.inputs.addAll(inputs);
+	}
 
 	/**
 	 * Function that updates the state of the game.
@@ -95,9 +102,8 @@ public class TetrisImpl implements Tetris {
 	 */
 	@Override
 	public void update(double time) {
-		// TODO Auto-generated method stub
-		
-		getGravity();
+		double gravity = getGravity();
+		while (time > gravity);
 	}
 	
 	/**

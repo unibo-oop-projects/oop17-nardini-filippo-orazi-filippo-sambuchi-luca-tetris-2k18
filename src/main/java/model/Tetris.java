@@ -35,6 +35,8 @@ public interface Tetris {
 	
 //	GameStatus getGameStatus();
 	
+	void getInputs(List<Input> inputs);
+	
 	/**
 	 * Function that updates the state of the game.
 	 * @param time
