@@ -2,11 +2,13 @@ package main.java.model;
 
 import java.util.List;
 
+import main.java.model.Tetromino.RotationSense;
+
 public interface Model {
 	
 	Integer scoreCurrent();
 	
-	void scritturaFile();
+	/*void scritturaFile();*/
 	
 	void reset();
 	
@@ -16,9 +18,11 @@ public interface Model {
 	
 	void moveRight();
 	
+	void rotationClockWise();
+	
+	void rotationCounterClockWise();
+	
 	void eliminazioneRiga(int numero);
 	
 	boolean gameOver();
-	
-	void controlloPezzoFuori();
 }

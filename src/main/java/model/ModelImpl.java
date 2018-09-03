@@ -2,6 +2,7 @@ package main.java.model;
 
 import java.io.BufferedWriter;
 import static main.java.model.Tetromino.Direction.*;
+import static main.java.model.Tetromino.RotationSense.*;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStreamWriter;
@@ -9,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import main.java.model.Tetromino.Direction;
+import main.java.model.Tetromino.RotationSense;
+import main.java.model.queue.TetrisQueue;
 
 public class ModelImpl implements Model{
 
@@ -17,11 +20,11 @@ public class ModelImpl implements Model{
 	private Integer punteggio;
 	private String path;
 	private List<Square> tetramino;
-	private boolean isArrived;
 	private boolean gameOver;
+	private TetrisQueue queue;
 	
 	
-	public ModelImpl(String fileName,Tetromino t) {
+	public ModelImpl(String fileName , Tetromino t) {
 		
 		matrix=new ArrayList<>();
 		this.path=fileName;
@@ -32,6 +35,7 @@ public class ModelImpl implements Model{
 		if(check(tetramino)) {
 			gameOver=true;
 		}
+		/*queue= new TetrisQueue(() -> Shape.I.get(), size);*/
 	}
 	
 	@Override
@@ -55,36 +59,39 @@ public class ModelImpl implements Model{
 		if(this.move(DOWN)) {
 			isArrived=true;
 			this.matrix.addAll(tetramino);/* Aggiungo il pezzo alla matrice se non puo andare più giù*/
-			tetramino.clear();
+			/*tetramino.clear();*/
 		
 		}
 	}
 	
-	private boolean move(Direction d) {
-		
-		List<Square> app= new ArrayList<>();
-		boolean b=false;
-		if(!isArrived) {/*Nel caso in cui il pezzo è arrivato ma viene fatto un nuovo move che non puo fare*/
-			t.move(d);
-			app=t.getAllSquares();
-			b=check(app);
-			if(!b) {
-				tetramino=app;
-			}
-			
+	@Override
+	public void rotationClockWise() {
+		if(this.rotation(CLOCKWISE)) {
+			t.rotate(COUNTERCLOCKWISE);
 		}
-		return b;
+		
 	}
+
+	@Override
+	public void rotationCounterClockWise() {
+		if(this.rotation(COUNTERCLOCKWISE)) {
+			t.rotate(CLOCKWISE);
+		}
+		
+	}
+	
 	
 	
 	private boolean check(List<Square> app) {
 		
-		for(int i=0;i<app.size();i++) {
-			if(matrix.contains(app.get(i))) {
-				return true;
-			}
-		}
-		return false;
+//		for(int i=0;i<app.size();i++) {
+//			if(matrix.contains(app.get(i))) {
+//				return true;
+//			}
+//		}
+//		return false;
+		
+		return app.stream().filter(y -> matrix.contains(y)).count() > 0;
 	}
 	
 	
@@ -128,15 +135,33 @@ public class ModelImpl implements Model{
 		return this.gameOver;
 	}
 
-	@Override
-	public void controlloPezzoFuori() {
-		// TODO Auto-generated method stub
+	private boolean rotation(RotationSense r) {
+		List<Square> app = new ArrayList<>();
+		boolean b = false;
+		t.rotate(r);
+		app = t.getAllSquares();
+		b = check(app);
+		if (!b) {
+			tetramino=app;
+		}
+		return b;
 		
 	}
+	
+	private boolean move(Direction d) {
+		
+		List<Square> app= new ArrayList<>();
+		boolean b=false;
+	/*	if(!isArrived) {*//*Nel caso in cui il pezzo è arrivato ma viene fatto un nuovo move che non puo fare*/
+			t.move(d);
+			app=t.getAllSquares();
+			b=check(app);
+			
+			
+	/*	}*/
+		return b;
+	}
+	
 
-	@Override
-	public void scritturaFile() {
-		// TODO Auto-generated method stub
-		
-	}
+	
 }
