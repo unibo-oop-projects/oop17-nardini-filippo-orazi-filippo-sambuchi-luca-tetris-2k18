@@ -32,10 +32,11 @@ public interface Tetris {
 	 * Getter for the game board.
 	 */
 	List<Square> getBoard();
-	
-//	GameStatus getGameStatus();
-	
-	void getInputs(List<Input> inputs);
+		
+	/**
+	 * Sends the input to the game.
+	 */
+	void sendInput(List<Input> inputs);
 	
 	/**
 	 * Function that updates the state of the game.

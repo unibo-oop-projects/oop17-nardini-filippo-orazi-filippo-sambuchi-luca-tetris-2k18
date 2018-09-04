@@ -1,8 +1,11 @@
 package main.java.model;
 
 public enum Input {
-	LEFT,
-	RIGHT,
-	SOFT_DROP,
+	ROTATE_CW,
+	ROTATE_CCW,
+	MOVE_LEFT,
+	MOVE_RIGHT,
+	SOFT_DROP_ON,
+	SOFT_DROP_OFF,
 	HOLD;
 }

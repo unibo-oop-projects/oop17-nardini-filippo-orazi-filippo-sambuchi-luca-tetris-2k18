@@ -2,11 +2,15 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+
+import main.java.model.Tetromino.Direction;
+import main.java.model.Tetromino.RotationSense;
 
 /**
  * Implementation of the model interface.
@@ -18,16 +22,18 @@ import java.util.stream.Collectors;
  * - level = lines cleared / 10 + 1
  * - gravity = TODO
  */
-public class TetrisImpl implements Tetris {
+public class TetrisImpl implements Tetris, Controllable {
 	
 	private final ScoreManager scoreManager;
 	private final LevelManager levelManager;
 	private final GravityManager gravityManager;
+	private final InputManager<Controllable> inputManager;
 	private final List<Input> inputs;
 	private final List<Square> board;
 	private Tetromino current;
 	private int lines;
 	private int currentScore;
+	private double accumulator;
 	
 	/**
 	 * Class constructor.
@@ -46,10 +52,31 @@ public class TetrisImpl implements Tetris {
 				return points.get(n) * (level + 1);
 			}
 		};
-		this.levelManager = (lines) -> lines / 10 + 1;
-		this.gravityManager = (level) -> 48/60;
+		this.levelManager = lines -> lines / 10 + 1;
+		this.gravityManager = level -> 60/48;
+		this.inputManager = new InputManager<Controllable>() {
+
+			private final Map<Input, Consumer<Controllable>> inputs;
+			
+			{
+				inputs = new HashMap<>();
+				inputs.put(Input.MOVE_LEFT, t -> t.move(Direction.LEFT));
+				inputs.put(Input.MOVE_RIGHT, t -> t.move(Direction.RIGHT));
+				inputs.put(Input.ROTATE_CW, t -> t.rotate(RotationSense.CLOCKWISE));
+				inputs.put(Input.ROTATE_CCW, t -> t.rotate(RotationSense.COUNTERCLOCKWISE));
+				inputs.put(Input.SOFT_DROP_ON, t -> t.setSoftDrop(true));
+				inputs.put(Input.SOFT_DROP_OFF, t -> t.setSoftDrop(false));
+			}
+			
+			@Override
+			public Consumer<Controllable> resolve(Input i) {
+				return inputs.get(i);
+			}
+			
+		};
 		this.inputs = new ArrayList<>();
 		this.board = new ArrayList<>();
+		this.accumulator = 0;
 	}
 
 	/**
@@ -92,7 +119,10 @@ public class TetrisImpl implements Tetris {
 		return board;
 	}
 	
-	public void getInputs(List<Input> inputs) {
+	/**
+	 * Sends the input to the game.
+	 */
+	public void sendInput(List<Input> inputs) {
 		this.inputs.addAll(inputs);
 	}
 
@@ -102,8 +132,48 @@ public class TetrisImpl implements Tetris {
 	 */
 	@Override
 	public void update(double time) {
-		double gravity = getGravity();
-		while (time > gravity);
+		this.accumulator += time;
+		this.resolveInput();
+		double p;
+		
+		while(accumulator > (p = getPeriod())) {
+			this.accumulator -= p;
+			this.move(Direction.DOWN);
+			
+			/*
+			 * Qui ci va la roba di sambu, in teoria dovrebbe essere una funzione sola
+			 * tipo this.move(Direction.DOWN) che fa scatenare tutti gli eventi necessari
+			 * come anchor, punti, e così via... In questo modo il codice rimane abbastanza
+			 * pulito.
+			 */
+		}
+	}
+	
+	/**
+	 * Rotates the current tetromino in the given rotation sense.
+	 */
+	@Override
+	public void rotate(RotationSense r) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	/**
+	 * Moves the current tetromino in the given direction.
+	 */
+	@Override
+	public void move(Direction d) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	/**
+	 * Setter for the soft-drop mode.
+	 */
+	@Override
+	public void setSoftDrop(boolean activated) {
+		// TODO Auto-generated method stub
+		
 	}
 	
 	/**
@@ -117,7 +187,14 @@ public class TetrisImpl implements Tetris {
 	/**
 	 * Getter for the gravity value.
 	 */
-	private double getGravity() {
-		return gravityManager.get(getCurrentLevel());
+	private double getPeriod() {
+		return 1 / gravityManager.get(getCurrentLevel());
+	}
+	
+	/**
+	 * Applies to the game all the input given.
+	 */
+	private void resolveInput() {
+		this.inputManager.resolveAll(inputs, this);
 	}
 }
