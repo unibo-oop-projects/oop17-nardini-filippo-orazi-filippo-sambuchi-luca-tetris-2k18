@@ -68,8 +68,8 @@ public class GameLoopImpl implements GameLoop{
 
 	@Override
 	public void start() {
-		// TODO Auto-generated method stub
-		
+		this.running=true;
+		this.run();
 	}
 
 
