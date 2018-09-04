@@ -36,6 +36,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private int lines;
 	private int currentScore;
 	private double accumulator;
+	private boolean softDrop;
 	
 	/**
 	 * Class constructor.
@@ -85,6 +86,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.inputs = new ArrayList<>();
 		this.board = new ArrayList<>();
 		this.accumulator = 0;
+		this.softDrop = false;
 	}
 
 	/**
@@ -144,7 +146,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.resolveInput();
 		double p;
 		
-		while(accumulator > (p = getPeriod())) {
+		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 			
@@ -180,8 +182,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public void setSoftDrop(boolean activated) {
-		// TODO Auto-generated method stub
-		
+		this.softDrop = activated;
 	}
 	
 	/**
@@ -197,6 +198,15 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	private double getPeriod() {
 		return 1 / gravityManager.get(getCurrentLevel());
+	}
+	
+	/**
+	 * Getter for the time multiplier. The time multiplier is a modifier for
+	 * the period of time needed to update the game. If softDrop value is true
+	 * then the time multiplier will be 1/2.
+	 */
+	private double getMultiplier() {
+		return softDrop ? 0.5 : 1;
 	}
 	
 	/**
