@@ -39,7 +39,7 @@ public class ShapesResolverImpl implements ShapesResolver {
 						.addPoint(new Point2D(middle + 1, 2))
 						.addPoint(new Point2D(middle + 1, 3))
 						.addColor(Color.RED)
-						.build())			
+						.build())
 				.build();
 	}
 	
