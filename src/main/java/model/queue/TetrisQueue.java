@@ -1,9 +1,14 @@
 package main.java.model.queue;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+import java.util.Random;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class TetrisQueue {
@@ -13,14 +18,15 @@ public class TetrisQueue {
 
 	public TetrisQueue(final Supplier<Shape> supplier, final int size) {
 		this.supplier = supplier;	
-		Stream.of(this.supplier.get())
+		this.queue = new LinkedList<>(Stream.of(this.supplier.get())
 			.limit(size)
-			.forEach(this.queue::add);
-//		for version:
-//		
-//		for (int i = 0; i < size; i++) {
-//			this.queue.add(this.supplier.get());
-//		}
+			.collect(Collectors.toList()));
+		/*for version:
+		
+		this.queue = new LinkedList<>();
+		for (int i = 0; i < size; i++) {
+			this.queue.add(this.supplier.get());
+		}*/
 	}
 	
 	public List<Shape> getQueue() {
@@ -30,5 +36,23 @@ public class TetrisQueue {
 	public Shape getNext() {
 		this.queue.add(this.supplier.get());
 		return this.queue.poll();
+	}
+	
+	public static void main() {
+		@SuppressWarnings("unused")
+		TetrisQueue q = new TetrisQueue(new Supplier<Shape>() {
+
+			private List<Shape> shapes = Arrays.asList(Shape.values());
+			private long seed = 543532;
+			private Iterator<Shape> random = new Random(seed)
+					.ints(0, Shape.values().length)
+					.mapToObj(shapes::get)
+					.iterator();
+			
+			@Override
+			public Shape get() {
+				return random.next();
+			}
+		}, 3);
 	}
 }
