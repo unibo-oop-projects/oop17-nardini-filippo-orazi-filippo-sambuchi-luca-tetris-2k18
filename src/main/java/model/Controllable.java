@@ -3,6 +3,10 @@ package main.java.model;
 import main.java.model.Tetromino.Direction;
 import main.java.model.Tetromino.RotationSense;
 
+/**
+ * Interface for a controllable Tetris game. It allows to tell the model to
+ * execute game actions.
+ */
 public interface Controllable {
 
 	/**
