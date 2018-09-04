@@ -1,14 +1,9 @@
 package main.java.model;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
 import com.google.common.collect.ImmutableMap;
 
 import main.java.model.Tetromino.Direction;
@@ -51,7 +46,8 @@ public class TetrisImpl implements Tetris, Controllable {
 					.collect(Collectors.toMap((i) -> pointsList.indexOf(i) + 1,
 							Function.identity()));
 			*/
-			private final Map<Integer, Integer> points = new ImmutableMap.Builder<Integer, Integer>()
+			private final Map<Integer, Integer> points =
+					new ImmutableMap.Builder<Integer, Integer>()
 					.put(1,40)
 					.put(2, 100)
 					.put(3, 300)
