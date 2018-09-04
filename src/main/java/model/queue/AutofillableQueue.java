@@ -11,6 +11,8 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import main.java.model.Shape;
+
 public class AutofillableQueue<T> {
 	
 	private Queue<T> queue;

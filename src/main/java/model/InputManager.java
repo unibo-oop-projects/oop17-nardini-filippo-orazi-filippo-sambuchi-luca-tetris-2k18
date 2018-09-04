@@ -2,7 +2,6 @@ package main.java.model;
 
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 /**
  * Functional interface for an input resolver.
