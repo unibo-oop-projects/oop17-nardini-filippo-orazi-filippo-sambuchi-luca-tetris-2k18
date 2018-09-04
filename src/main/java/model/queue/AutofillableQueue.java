@@ -11,12 +11,12 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class TetrisQueue {
+public class AutofillableQueue<T> {
 	
-	private Queue<Shape> queue;
-	private Supplier<Shape> supplier;
+	private Queue<T> queue;
+	private Supplier<T> supplier;
 
-	public TetrisQueue(final Supplier<Shape> supplier, final int size) {
+	public AutofillableQueue(final Supplier<T> supplier, final int size) {
 		this.supplier = supplier;	
 		this.queue = new LinkedList<>(Stream.of(this.supplier.get())
 			.limit(size)
@@ -29,18 +29,18 @@ public class TetrisQueue {
 		}*/
 	}
 	
-	public List<Shape> getQueue() {
+	public List<T> getQueue() {
 		return new ArrayList<>(queue);
 	}
 	
-	public Shape getNext() {
+	public T getNext() {
 		this.queue.add(this.supplier.get());
 		return this.queue.poll();
 	}
 	
 	public static void main() {
 		@SuppressWarnings("unused")
-		TetrisQueue q = new TetrisQueue(new Supplier<Shape>() {
+		AutofillableQueue<Shape> q = new AutofillableQueue<>(new Supplier<Shape>() {
 
 			private List<Shape> shapes = Arrays.asList(Shape.values());
 			private long seed = 543532;

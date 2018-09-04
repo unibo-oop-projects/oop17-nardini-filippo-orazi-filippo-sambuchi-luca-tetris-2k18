@@ -25,11 +25,13 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final LevelManager levelManager;
 	private final GravityManager gravityManager;
 	private final InputManager<Controllable> inputManager;
-	private final List<Input> inputs;
-	private final List<Square> board;
+	
 	private Tetromino current;
+	private final List<Square> board;
 	private int lines;
 	private int currentScore;
+	
+	private final List<Input> inputs;
 	private double accumulator;
 	private boolean softDrop;
 	
@@ -38,14 +40,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	public TetrisImpl() {
 		this.scoreManager = new ScoreManager() {
-			
-			/*
-			private final List<Integer> pointsList = Arrays.asList(40, 100, 300, 1200);
-			private final Map<Integer, Integer> points = 
-					pointsList.stream()
-					.collect(Collectors.toMap((i) -> pointsList.indexOf(i) + 1,
-							Function.identity()));
-			*/
+
 			private final Map<Integer, Integer> points =
 					new ImmutableMap.Builder<Integer, Integer>()
 					.put(1,40)
