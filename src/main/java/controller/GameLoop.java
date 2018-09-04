@@ -5,4 +5,8 @@ public interface GameLoop {
 	
 	void togglePause();
 	
+	boolean isPaused();
+	
+	boolean isRunning();
+	
 }
