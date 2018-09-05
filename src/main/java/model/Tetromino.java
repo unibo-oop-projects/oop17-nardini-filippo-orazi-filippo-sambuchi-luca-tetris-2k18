@@ -2,7 +2,6 @@ package main.java.model;
 import java.util.List;
 
 import javafx.scene.paint.Color;
-import main.java.model.queue.Shape;
 
 
 public interface Tetromino {

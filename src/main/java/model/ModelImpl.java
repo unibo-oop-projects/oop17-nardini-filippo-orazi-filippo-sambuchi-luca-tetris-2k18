@@ -11,7 +11,7 @@ import java.util.List;
 
 import main.java.model.Tetromino.Direction;
 import main.java.model.Tetromino.RotationSense;
-import main.java.model.queue.TetrisQueue;
+import main.java.model.queue.AutofillableQueue;
 
 public class ModelImpl implements Model{
 
@@ -21,7 +21,7 @@ public class ModelImpl implements Model{
 	private String path;
 	private List<Square> tetramino;
 	private boolean gameOver;
-	private TetrisQueue queue;
+	private AutofillableQueue<Shape> queue;
 	
 	
 	public ModelImpl(String fileName , Tetromino t) {
@@ -58,7 +58,7 @@ public class ModelImpl implements Model{
 	public void moveDown() {
 		if(this.move(DOWN)) {
 			isArrived=true;
-			this.matrix.addAll(tetramino);/* Aggiungo il pezzo alla matrice se non puo andare più giù*/
+			this.matrix.addAll(tetramino);/* Aggiungo il pezzo alla matrice se non puo andare piï¿½ giï¿½*/
 			/*tetramino.clear();*/
 		
 		}
@@ -152,7 +152,7 @@ public class ModelImpl implements Model{
 		
 		List<Square> app= new ArrayList<>();
 		boolean b=false;
-	/*	if(!isArrived) {*//*Nel caso in cui il pezzo è arrivato ma viene fatto un nuovo move che non puo fare*/
+	/*	if(!isArrived) {*//*Nel caso in cui il pezzo ï¿½ arrivato ma viene fatto un nuovo move che non puo fare*/
 			t.move(d);
 			app=t.getAllSquares();
 			b=check(app);

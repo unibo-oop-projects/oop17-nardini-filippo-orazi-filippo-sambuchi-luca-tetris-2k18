@@ -3,7 +3,6 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import javafx.scene.paint.Color;
-import main.java.model.queue.Shape;
 
 
 
@@ -74,6 +73,8 @@ public class TetrominoImpl implements Tetromino {
 		private List<Point2D> tetrom = new ArrayList<>();
 		private Color color /*= black*/;
 		private Shape shape = null; 
+		
+		public Builder() {}
 		
 		public Builder addPosition(Point2D position) {
 			this.position = position;

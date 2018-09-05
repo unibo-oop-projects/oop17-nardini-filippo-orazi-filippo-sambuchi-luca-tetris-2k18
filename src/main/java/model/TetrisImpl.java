@@ -1,13 +1,10 @@
 package main.java.model;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import com.google.common.collect.ImmutableMap;
 
 import main.java.model.Tetromino.Direction;
 import main.java.model.Tetromino.RotationSense;
@@ -28,24 +25,29 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final LevelManager levelManager;
 	private final GravityManager gravityManager;
 	private final InputManager<Controllable> inputManager;
-	private final List<Input> inputs;
-	private final List<Square> board;
+	
 	private Tetromino current;
+	private final List<Square> board;
 	private int lines;
 	private int currentScore;
+	
+	private final List<Input> inputs;
 	private double accumulator;
+	private boolean softDrop;
 	
 	/**
 	 * Class constructor.
 	 */
 	public TetrisImpl() {
 		this.scoreManager = new ScoreManager() {
-			
-			private final List<Integer> pointsList = Arrays.asList(40, 100, 300, 1200);
-			private final Map<Integer, Integer> points = 
-					pointsList.stream()
-					.collect(Collectors.toMap((i) -> pointsList.indexOf(i) + 1,
-							Function.identity()));
+
+			private final Map<Integer, Integer> points =
+					new ImmutableMap.Builder<Integer, Integer>()
+					.put(1,40)
+					.put(2, 100)
+					.put(3, 300)
+					.put(4, 1200)
+					.build();
 			
 			@Override
 			public int get(int n, int level) {
@@ -56,17 +58,15 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.gravityManager = level -> 60/48;
 		this.inputManager = new InputManager<Controllable>() {
 
-			private final Map<Input, Consumer<Controllable>> inputs;
-			
-			{
-				inputs = new HashMap<>();
-				inputs.put(Input.MOVE_LEFT, t -> t.move(Direction.LEFT));
-				inputs.put(Input.MOVE_RIGHT, t -> t.move(Direction.RIGHT));
-				inputs.put(Input.ROTATE_CW, t -> t.rotate(RotationSense.CLOCKWISE));
-				inputs.put(Input.ROTATE_CCW, t -> t.rotate(RotationSense.COUNTERCLOCKWISE));
-				inputs.put(Input.SOFT_DROP_ON, t -> t.setSoftDrop(true));
-				inputs.put(Input.SOFT_DROP_OFF, t -> t.setSoftDrop(false));
-			}
+			private final Map<Input, Consumer<Controllable>> inputs =
+					new ImmutableMap.Builder<Input, Consumer<Controllable>>()
+					.put(Input.MOVE_LEFT, t -> t.move(Direction.LEFT))
+					.put(Input.MOVE_RIGHT, t -> t.move(Direction.RIGHT))
+					.put(Input.ROTATE_CW, t -> t.rotate(RotationSense.CLOCKWISE))
+					.put(Input.ROTATE_CCW, t -> t.rotate(RotationSense.COUNTERCLOCKWISE))
+					.put(Input.SOFT_DROP_ON, t -> t.setSoftDrop(true))
+					.put(Input.SOFT_DROP_OFF, t -> t.setSoftDrop(false))
+					.build();
 			
 			@Override
 			public Consumer<Controllable> resolve(Input i) {
@@ -77,6 +77,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.inputs = new ArrayList<>();
 		this.board = new ArrayList<>();
 		this.accumulator = 0;
+		this.softDrop = false;
 	}
 
 	/**
@@ -136,7 +137,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.resolveInput();
 		double p;
 		
-		while(accumulator > (p = getPeriod())) {
+		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 			
@@ -172,8 +173,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public void setSoftDrop(boolean activated) {
-		// TODO Auto-generated method stub
-		
+		this.softDrop = activated;
 	}
 	
 	/**
@@ -189,6 +189,15 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	private double getPeriod() {
 		return 1 / gravityManager.get(getCurrentLevel());
+	}
+	
+	/**
+	 * Getter for the time multiplier. The time multiplier is a modifier for
+	 * the period of time needed to update the game. If softDrop value is true
+	 * then the time multiplier will be 1/2.
+	 */
+	private double getMultiplier() {
+		return softDrop ? 0.5 : 1;
 	}
 	
 	/**
