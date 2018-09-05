@@ -1,20 +1,32 @@
 package main.java.controller;
 
+import java.util.List;
+
+import main.java.model.*;
+
 public class GameLoopImpl implements GameLoop{
 	private boolean running;
 	private boolean paused = false;
+	final double frameRate = 1 /60.0;
+	double lastKnownTime= System.currentTimeMillis();
+	final private Tetris game;
 /*	
- * still not developed
+ * still not developed TODO
  * 
- * private Model model;
  * private View view;
  * private InputHandler inputHandler;
- * private List<Input> GameAction;
+ * 
 */	
+	GameLoopImpl(Tetris game /*, View view */){
+		this.game = game;
+		//this.view = view; TODO
+	}
+	
 	public void run() {
 		//double t = 0;			not sure if we need the passed time
-		final double frameRate = 1 /60.0;
-		double lastKnownTime= System.currentTimeMillis();
+		lastKnownTime = System.currentTimeMillis();
+
+		List<Input> gameAction;
 		while (running)
 		{
 			if (isPaused()) {
@@ -27,7 +39,7 @@ public class GameLoopImpl implements GameLoop{
 				while( elapsed > 0.0) {
 					double delta = Math.min(elapsed, frameRate);
 					//GameAction = iH.handler();
-					//this.updateGame(GameAction, elapsed); 
+					game.update(GameAction, elapsed); 
 					elapsed -= delta;
 					//t += delta;
 				}
@@ -51,11 +63,6 @@ public class GameLoopImpl implements GameLoop{
 	}
 
 	private void renderGame() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	private void updateGame(double elapsed) {
 		// TODO Auto-generated method stub
 		
 	}
