@@ -22,19 +22,22 @@ public class ModelImpl implements Model{
 	private List<Square> tetramino;
 	private boolean gameOver;
 	private TetrisQueue queue;
+	private int height;
+	private int width;
 	
 	
-	public ModelImpl(String fileName , Tetromino t) {
+	public ModelImpl(String fileName , Tetromino t, int height, int width) {
 		
 		matrix=new ArrayList<>();
 		this.path=fileName;
 		this.t=t;
 		tetramino= t.getAllSquares();
-		isArrived=false;
 		gameOver=false;
-		if(check(tetramino)) {
+		if(checkTouch(tetramino)) {
 			gameOver=true;
 		}
+		this.height = height;
+		this.width = width;
 		/*queue= new TetrisQueue(() -> Shape.I.get(), size);*/
 	}
 	
@@ -57,7 +60,6 @@ public class ModelImpl implements Model{
 	
 	public void moveDown() {
 		if(this.move(DOWN)) {
-			isArrived=true;
 			this.matrix.addAll(tetramino);/* Aggiungo il pezzo alla matrice se non puo andare più giù*/
 			/*tetramino.clear();*/
 		
@@ -82,7 +84,7 @@ public class ModelImpl implements Model{
 	
 	
 	
-	private boolean check(List<Square> app) {
+	private boolean checkTouch(List<Square> app) {
 		
 //		for(int i=0;i<app.size();i++) {
 //			if(matrix.contains(app.get(i))) {
@@ -94,6 +96,10 @@ public class ModelImpl implements Model{
 		return app.stream().filter(y -> matrix.contains(y)).count() > 0;
 	}
 	
+	
+	private boolean isOutOfBounds(List<Square> app) {
+		return app.stream().filter(y -> y.getCoords().getX() > height && y.getCoords().getY() > width).count() > 0;
+	}
 	
 	/*@Override
 	public void scritturaFile() {
@@ -140,7 +146,7 @@ public class ModelImpl implements Model{
 		boolean b = false;
 		t.rotate(r);
 		app = t.getAllSquares();
-		b = check(app);
+		b=checkTouch(app) || isOutOfBounds(app);
 		if (!b) {
 			tetramino=app;
 		}
@@ -150,17 +156,20 @@ public class ModelImpl implements Model{
 	
 	private boolean move(Direction d) {
 		
+		Tetromino temp = t.clone();
 		List<Square> app= new ArrayList<>();
 		boolean b=false;
 	/*	if(!isArrived) {*//*Nel caso in cui il pezzo è arrivato ma viene fatto un nuovo move che non puo fare*/
 			t.move(d);
 			app=t.getAllSquares();
-			b=check(app);
+			b=checkTouch(app);
 			
 			
 	/*	}*/
 		return b;
 	}
+	
+	
 	
 
 	
