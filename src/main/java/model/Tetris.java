@@ -44,4 +44,32 @@ public interface Tetris {
 	 */
 	void update(double time);
 	
+	/**
+	 * Check if the player has lost
+	 * 
+	 */
+	boolean isGameOver();
+	
+	/**
+	 * reset the variable
+	 */
+	
+	void reset();
+	/**
+	 * deleting the line 
+	 * @param number
+	 */
+	
+	void lineElimination(int number);
+	
+	@Override
+	public void eliminazioneRiga(int numero) {
+		for(Square s: matrix) {
+			if(s.getCoords().getX()==numero) {
+				matrix.remove(s);
+			}
+		}
+		
+	}
+	
 }

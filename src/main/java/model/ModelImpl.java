@@ -21,13 +21,11 @@ public class ModelImpl implements Model{
 	private String path;
 	private List<Square> tetramino;
 	private boolean gameOver;
-<<<<<<< HEAD
+
 	private int height;
 	private int width;
 	private AutofillableQueue<Shape> queue;
-=======
-	
->>>>>>> 3ce776d046a5cf483ec1167020c0917abe2ce5b5
+
 	
 	
 	public ModelImpl(String fileName , Tetromino t, int height, int width) {
@@ -50,45 +48,8 @@ public class ModelImpl implements Model{
 		return this.punteggio;
 	}
 
-	public void moveLeft() {
-		if(this.move(LEFT)) {
-			t.move(RIGHT);/*Nel caso in cui non puo andare a sinistra*/
-		}
-	}
 	
-	public void moveRight() {
-		if(this.move(RIGHT)) {
-			t.move(LEFT);/*Nel caso in cui non puo andare a destra*/
-		}
-	}
 	
-	public void moveDown() {
-		if(this.move(DOWN)) {
-<<<<<<< HEAD
-			this.matrix.addAll(tetramino);/* Aggiungo il pezzo alla matrice se non puo andare più giù*/
-=======
-		
->>>>>>> 3ce776d046a5cf483ec1167020c0917abe2ce5b5
-			/*tetramino.clear();*/
-		
-		}
-	}
-	
-	@Override
-	public void rotationClockWise() {
-		if(this.rotation(CLOCKWISE)) {
-			t.rotate(COUNTERCLOCKWISE);
-		}
-		
-	}
-
-	@Override
-	public void rotationCounterClockWise() {
-		if(this.rotation(COUNTERCLOCKWISE)) {
-			t.rotate(CLOCKWISE);
-		}
-		
-	}
 	
 	
 	
@@ -151,30 +112,33 @@ public class ModelImpl implements Model{
 
 	private boolean rotation(RotationSense r) {
 		List<Square> app = new ArrayList<>();
+		Tetromino temp = t.clone();
 		boolean b = false;
-		t.rotate(r);
-		app = t.getAllSquares();
+		temp.rotate(r);
+		app = temp.getAllSquares();
 		b=checkTouch(app) || isOutOfBounds(app);
 		if (!b) {
-			tetramino=app;
+			t.rotate(r);
 		}
 		return b;
 		
 	}
 	
-	private boolean move(Direction d) {
+	private void move(Direction d) {
 		
 		Tetromino temp = t.clone();
 		List<Square> app= new ArrayList<>();
 		boolean b=false;
-	/*	if(!isArrived) {*//*Nel caso in cui il pezzo ï¿½ arrivato ma viene fatto un nuovo move che non puo fare*/
-			t.move(d);
-			app=t.getAllSquares();
-			b=checkTouch(app);
+			temp.move(d);
+			app=temp.getAllSquares();
+			b=checkTouch(app) || isOutOfBounds(app);
+			if(!b) {
+				t.move(d);
+			}
 			
 			
 	/*	}*/
-		return b;
+		
 	}
 	
 	

@@ -8,6 +8,7 @@ import com.google.common.collect.ImmutableMap;
 
 import main.java.model.Tetromino.Direction;
 import main.java.model.Tetromino.RotationSense;
+import main.java.model.queue.AutofillableQueue;
 
 /**
  * Implementation of the model interface.
@@ -34,11 +35,35 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final List<Input> inputs;
 	private double accumulator;
 	private boolean softDrop;
+	/*Attributi usati in modelImpl */
+	private List<Square> matrix; //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
+	private Tetromino t;
+	private Integer punteggio;
+	private String path;
+	private List<Square> tetramino;
+	private boolean gameOver;
+
+	private int height;
+	private int width;
+	private AutofillableQueue<Shape> queue;
 	
 	/**
 	 * Class constructor.
 	 */
-	public TetrisImpl() {
+		
+		
+		/*queue= new TetrisQueue(() -> Shape.I.get(), size);*/
+	
+	public TetrisImpl(int height, int width) {
+		matrix=new ArrayList<>();
+		tetramino= t.getAllSquares();
+		gameOver=false;
+		if(checkTouch(tetramino)) {
+			gameOver=true;
+		}
+		this.height = height;
+		this.width = width;
+		
 		this.scoreManager = new ScoreManager() {
 
 			private final Map<Integer, Integer> points =
@@ -155,7 +180,16 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public void rotate(RotationSense r) {
-		// TODO Auto-generated method stub
+		List<Square> app = new ArrayList<>();
+		Tetromino temp = t.clone();
+		boolean b = false;
+		temp.rotate(r);
+		app = temp.getAllSquares();
+		b=checkTouch(app) || isOutOfBounds(app);
+		if (!b) {
+			t.rotate(r);
+		}
+		
 		
 	}
 	
@@ -164,8 +198,25 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public void move(Direction d) {
-		// TODO Auto-generated method stub
+		Tetromino temp = t.clone();
+		List<Square> app= new ArrayList<>();
+		boolean b=false;
+			temp.move(d);
+			app=temp.getAllSquares();
+			b=checkTouch(app) || isOutOfBounds(app);
+			if(!b) {
+				t.move(d);
+			}
 		
+	}
+	
+	private boolean checkTouch(List<Square> app) {
+		return app.stream().filter(y -> matrix.contains(y)).count() > 0;
+	}
+	
+	
+	private boolean isOutOfBounds(List<Square> app) {
+		return app.stream().filter(y -> y.getCoords().getX() > height && y.getCoords().getY() > width).count() > 0;
 	}
 
 	/**
@@ -206,4 +257,26 @@ public class TetrisImpl implements Tetris, Controllable {
 	private void resolveInput() {
 		this.inputManager.resolveAll(inputs, this);
 	}
+
+	@Override
+	public boolean isGameOver() {
+		return this.gameOver;
+	}
+	
+	@Override
+	public void reset() {
+		this.matrix.clear();
+		this.tetramino.clear();
+	}
+
+	@Override
+	public void lineElimination(int number) {
+			for(Square s: matrix) {
+				if(s.getCoords().getX()==number) {
+					matrix.remove(s);
+				}
+			}
+	}
+	
+	
 }
