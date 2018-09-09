@@ -62,14 +62,6 @@ public interface Tetris {
 	
 	void lineElimination(int number);
 	
-	@Override
-	public void eliminazioneRiga(int numero) {
-		for(Square s: matrix) {
-			if(s.getCoords().getX()==numero) {
-				matrix.remove(s);
-			}
-		}
-		
-	}
+	
 	
 }
