@@ -12,7 +12,7 @@ import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainWindows  extends Application implements Drawable {
+public class OptionWindows  extends Application implements Drawable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight();	
 	List<Button> buttonsList ;
@@ -25,25 +25,26 @@ public class MainWindows  extends Application implements Drawable {
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {
-
+		primaryStage.setTitle("Tetris - Option");
 		TilePane layout = new TilePane();
 		layout.setOrientation(Orientation.VERTICAL);
-		layout.setAlignment(Pos.BOTTOM_CENTER);
+		layout.setAlignment(Pos.CENTER);
 		layout.setVgap(15);
 		
-		Label title = new Label("TETRIS");
+		Label title = new Label("OPTIONS");
 		buttonsList = new ArrayList<>();
-		buttonsList.add(new Button("SINGLE PLAYER"));
-		buttonsList.add(new Button("MULTI PLAYER"));
-		buttonsList.add(new Button("HIGHSCORE"));
-		buttonsList.add(new Button("OPTIONS"));
-		buttonsList.add(new Button("EXIT"));
+		buttonsList.add(new Button("MUSIC"));
+		buttonsList.add(new Button("CONTROL"));
+		buttonsList.add(new Button("CREDITS"));
+		buttonsList.add(new Button("BACK"));
 		layout.getChildren().add(title);
-		buttonsList.forEach(b -> layout.getChildren().add(b));
+		buttonsList.forEach(b -> {
+									layout.getChildren().add(b);
+									});
 		
-		Scene mainScene= new Scene(layout,width/1.5,height/1.25);
-		mainScene.getStylesheets().add("MainStyle.css");
-		primaryStage.setScene(mainScene);
+		Scene scene = new Scene(layout,width/1.5,height/1.25);
+		scene.getStylesheets().add(this.getClass().getResource("\\OptionWindowStyle.css").toString());
+		primaryStage.setScene(scene);
 		primaryStage.show();
 	}
 	

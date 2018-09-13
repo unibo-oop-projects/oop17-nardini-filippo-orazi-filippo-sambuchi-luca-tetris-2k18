@@ -1,0 +1,10 @@
+.button{
+	-fx-background-color: #000000;
+	-fx-text-fill: #FFFFFF;
+}
+
+.label{
+	-fx-text-fill: linear-gradient(EF7E18, #E5282E);
+	-fx-font-size: 60;
+	-fx-font-weight: bold;
+}
