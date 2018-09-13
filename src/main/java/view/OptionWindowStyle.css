@@ -1,10 +1,24 @@
 .button{
 	-fx-background-color: #000000;
 	-fx-text-fill: #FFFFFF;
+	-fx-width: 80;
+	-fx-height: 30;
 }
 
 .label{
-	-fx-text-fill: linear-gradient(EF7E18, #E5282E);
+	-fx-text-fill: linear-gradient(#B3B4BD 25%,  #F8D517 100%);
+	-fx-font-size: 14;
+	-fx-font-weight: bold;
+}
+
+.title{
+	-fx-text-fill: black;
 	-fx-font-size: 60;
+	-fx-font-weight: bold;
+}
+
+.sub-title-label{
+	-fx-text-fill: black;
+	-fx-font-size: 32;
 	-fx-font-weight: bold;
 }
