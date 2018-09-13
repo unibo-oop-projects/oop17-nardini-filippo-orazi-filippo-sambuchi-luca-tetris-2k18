@@ -167,6 +167,8 @@ public class TetrisImpl implements Tetris, Controllable {
 			this.move(Direction.DOWN);
 			
 			/*
+			 * devo ancorare il pezzo , e aggiornare la board e cancellare la riga in caso
+			 * 
 			 * Qui ci va la roba di sambu, in teoria dovrebbe essere una funzione sola
 			 * tipo this.move(Direction.DOWN) che fa scatenare tutti gli eventi necessari
 			 * come anchor, punti, e così via... In questo modo il codice rimane abbastanza
@@ -211,12 +213,16 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 	
 	private boolean checkTouch(List<Square> app) {
-		return app.stream().filter(y -> matrix.contains(y)).count() > 0;
+		return app.stream()
+				.filter(y -> matrix.contains(y))
+				.count() > 0;
 	}
 	
 	
 	private boolean isOutOfBounds(List<Square> app) {
-		return app.stream().filter(y -> y.getCoords().getX() > height && y.getCoords().getY() > width).count() > 0;
+		return app.stream()
+				.filter(y -> y.getCoords().getX() > height && y.getCoords().getY() > width)
+				.count() > 0;
 	}
 
 	/**

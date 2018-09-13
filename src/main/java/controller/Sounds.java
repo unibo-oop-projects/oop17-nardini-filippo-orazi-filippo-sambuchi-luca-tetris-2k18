@@ -60,5 +60,8 @@ public class Sounds {
 	            return this.path;
 	    }
 	 }
+	 
+	 private Sounds() {
+	    }
 }
 
