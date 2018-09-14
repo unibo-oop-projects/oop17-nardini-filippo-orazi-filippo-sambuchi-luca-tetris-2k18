@@ -10,11 +10,12 @@ public class GameLoopImpl implements GameLoop{
 	final double frameRate = 1 /60.0;
 	double lastKnownTime= System.currentTimeMillis();
 	final private Tetris game;
+	//private InputHandler iH;
 /*	
  * still not developed TODO
  * 
  * private View view;
- * private InputHandler inputHandler;
+ * 
  * 
 */	
 	GameLoopImpl(Tetris game /*, View view */){
@@ -38,8 +39,9 @@ public class GameLoopImpl implements GameLoop{
 				
 				while( elapsed > 0.0) {
 					double delta = Math.min(elapsed, frameRate);
-					//GameAction = iH.handler();
-					game.update(GameAction, elapsed); 
+					gameAction = iH.handler();
+					game.sendInput(gameAction);
+					game.update(gameAction, elapsed); 
 					elapsed -= delta;
 					//t += delta;
 				}
