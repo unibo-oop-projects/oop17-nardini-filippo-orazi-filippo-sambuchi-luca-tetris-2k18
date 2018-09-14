@@ -2,19 +2,18 @@ package main.java.model;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
-import javafx.scene.paint.Color;
 
 
 
 
-public class TetrominoImpl implements Tetromino {
+public class TetrominoImpl implements Tetromino, Cloneable {
 	private Point2D position;
 	private final List<Point2D> tetrom;
-	private final Color color;
+	private final SquareColor color;
 	private int grid = 0;
 	private Shape shape;
 	
-	private TetrominoImpl(List<Point2D> pieces, Point2D position, Color color, Shape shape){
+	private TetrominoImpl(List<Point2D> pieces, Point2D position, SquareColor color, Shape shape){
 		tetrom = new ArrayList<Point2D>(pieces);
 		this.position = new Point2D(position.getX(),position.getY());
 		this.color = color;
@@ -33,7 +32,7 @@ public class TetrominoImpl implements Tetromino {
 		return l;
 	}	
 	
-	public Color getColor() {
+	public SquareColor getColor() {
 		return this.color;
 	}
 	
@@ -47,6 +46,9 @@ public class TetrominoImpl implements Tetromino {
 			break;
 		case RIGHT:
 			position = new Point2D(position.getX()+1, position.getY());
+			break;
+		case UP:
+			position = new Point2D(position.getX(), position.getY()+1);
 			break;
 		}
 	}
@@ -71,7 +73,7 @@ public class TetrominoImpl implements Tetromino {
 	public static class Builder{
 		private Point2D position = new Point2D(0,0); 
 		private List<Point2D> tetrom = new ArrayList<>();
-		private Color color /*= black*/;
+		private SquareColor color /*= black*/;
 		private Shape shape = null; 
 		
 		public Builder() {}
@@ -89,7 +91,7 @@ public class TetrominoImpl implements Tetromino {
 			return this;
 		}
 		
-		public Builder addColor(Color color) {
+		public Builder addColor(SquareColor color) {
 			this.color=color;
 			return this;
 		}
