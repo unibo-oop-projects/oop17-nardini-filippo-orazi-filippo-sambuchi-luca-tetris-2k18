@@ -1,8 +1,10 @@
 package main.java.model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.function.Consumer;
 import com.google.common.collect.ImmutableMap;
 
@@ -207,19 +209,25 @@ public class TetrisImpl implements Tetris, Controllable {
 		Tetromino temp = t.clone();
 		List<Square> app= new ArrayList<>();
 		boolean b=false;
-			temp.move(d);
-			app=temp.getAllSquares();
-			b=checkTouch(app) || isOutOfBounds(app);
-			if(!b) {
-				t.move(d);
-			}
+		temp.move(d);
+		app=temp.getAllSquares();
+		b=checkTouch(app) || isOutOfBounds(app);
+		if(!b) {
+			t.move(d);
+		}
+		lineElimination(checkEliminationLine());
+			
+			
 		
 	}
 	
 	private boolean checkTouch(List<Square> app) {
-		return app.stream()
-				.filter(y -> matrix.contains(y))
-				.count() > 0;
+		if (app.stream().filter(y -> matrix.contains(y)).count() > 0) {
+			matrix.addAll(t.getAllSquares());/*Ancoro il pezzo*/
+			tetramino.clear();
+			return true;
+		}
+		return false;
 	}
 	
 	
@@ -280,14 +288,43 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	@Override
-	public void lineElimination(int number) {
+	public void lineElimination(List<Integer> list) {
+		if(!list.isEmpty()) {
 			for(Square s: matrix) {
-				if(s.getCoords().getX()==number) {
+				if(list.contains(s.getCoords().getY())) {
 					matrix.remove(s);
 				}
 			}
+		}
 	}
+	
+	/*ritorna  le linee da eliminare*/
+	private List<Integer> checkEliminationLine() {
+		List<Integer> list = new ArrayList<>();
+		Map<Integer , Integer> map = fillingMap();/*creo una map che ha come key il numero della riga e come values il numero di celle occupate in quella riga*/
+		for(Entry<Integer, Integer> e : map.entrySet()) {
+			if(e.getValue() == width) {
+				list.add(e.getKey());
+			}
+		}
+		return list;
+		
+	}
+	
+	
+	private Map<Integer , Integer> fillingMap(){
+		Map<Integer , Integer> map = new HashMap<>();
+		Integer numberOfSquare = 1;/*per eliminare una riga devo avere "width" celle occupate in quella riga, numberSquare è quel numero*/
 
+		for(int i = 0 ; i < height * width ; i++) {
+			if( map.containsKey(matrix.get(i).getCoords().getX())) {
+				numberOfSquare = map.get(matrix.get(i).getCoords().getX())+1;
+			}
+			map.put(matrix.get(i).getCoords().getX(), numberOfSquare);
+		}
+		return map;
+	}
+	
 	@Override
 	public void hold() {
 		/* Non puo essere richiamata due volte per lo stesso tetramino*/

@@ -56,11 +56,11 @@ public interface Tetris {
 	
 	void reset();
 	/**
-	 * deleting the line 
+	 * deleting the lines 
 	 * @param number
 	 */
 	
-	void lineElimination(int number);
+	void lineElimination(List<Integer> list);
 	
 	/**
 	 * puts the tetramino in a temporary support
