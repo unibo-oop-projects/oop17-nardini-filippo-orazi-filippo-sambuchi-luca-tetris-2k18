@@ -20,39 +20,25 @@ import javafx.stage.Stage;
 import java.awt.Toolkit;
 import java.text.NumberFormat;
 
-public class OptionWindows  extends Application implements Drawable {
-	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight();	
-	
+public class OptionWindows implements Drawable {
+	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
+	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
+	private final BorderPane layout;
 	@Override
 	public Pane getPane() {
-		// TODO Auto-generated method stub
-		return null;
+		return layout;
 	}
 
-	@Override
-	public void start(Stage primaryStage) throws Exception {
-		primaryStage.setTitle("Tetris - Option");
-		/*layout = new GridPane();
-		layout.setPadding(new Insets(height/40, width/60, height/40, width/60));
-		layout.setVgap(height/40);
-		layout.setHgap(width/60);
-		layout.setGridLinesVisible(true);
-		*/
-
-		BorderPane layout = new BorderPane();
+	
+	public OptionWindows() throws Exception {
+		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
 	
 		layout.setCenter(musicZone());
 		//layout.setRight(inputZone());
 		layout.setBottom(bottomZone());
-		
-		Scene scene = new Scene(layout,width/1.5,height/1.25);
-		scene.getStylesheets().add(this.getClass().getResource("\\OptionWindowStyle.css").toString());
-		primaryStage.setScene(scene);
-		primaryStage.show();
-	}
+		}
 	
 	
 	private Node titleZone() {
