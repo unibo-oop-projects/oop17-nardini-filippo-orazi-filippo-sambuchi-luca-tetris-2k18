@@ -5,16 +5,22 @@
 	-fx-height: 30;
 }
 
+.root{
+	-fx-background-color: linear-gradient(to right,#000080,#0F52BA,#6593F5)
+}
+
 .label{
-	-fx-text-fill: linear-gradient(#B3B4BD 25%,  #F8D517 100%);
+	-fx-text-fill: white;
 	-fx-font-size: 14;
 	-fx-font-weight: bold;
 }
 
 .title{
-	-fx-text-fill: black;
+	-fx-text-fill: #6593F5;
 	-fx-font-size: 60;
 	-fx-font-weight: bold;
+	-fx-effect: dropshadow(one-pass-box,#FFFFFF,1,1,1,1);	
+	
 }
 
 .sub-title-label{
