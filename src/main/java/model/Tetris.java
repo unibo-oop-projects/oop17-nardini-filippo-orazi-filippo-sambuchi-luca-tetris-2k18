@@ -62,6 +62,13 @@ public interface Tetris {
 	
 	void lineElimination(int number);
 	
+	/**
+	 * puts the tetramino in a temporary support
+	 * 
+	 */
+	
+	void hold();
+	
 	
 	
 }

@@ -36,13 +36,15 @@ public class TetrisImpl implements Tetris, Controllable {
 	private double accumulator;
 	private boolean softDrop;
 	/*Attributi usati in modelImpl */
-	private List<Square> matrix; //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
+	private List<Square> matrix = new ArrayList<>(); //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
 	private Tetromino t;
 	private Integer punteggio;
 	private String path;
 	private List<Square> tetramino;
 	private boolean gameOver;
-
+	private List<Square> listHold = new ArrayList<>();
+	private double currentSpeed = 1.0;
+	private int level = 0;
 	private int height;
 	private int width;
 	private AutofillableQueue<Shape> queue;
@@ -55,7 +57,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		/*queue= new TetrisQueue(() -> Shape.I.get(), size);*/
 	
 	public TetrisImpl(int height, int width) {
-		matrix=new ArrayList<>();
+		
 		tetramino= t.getAllSquares();
 		gameOver=false;
 		if(checkTouch(tetramino)) {
@@ -80,7 +82,9 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		};
 		this.levelManager = lines -> lines / 10 + 1;
-		this.gravityManager = level -> 60/48;
+		this.gravityManager = level -> { 
+			return gravity(level);
+		};
 		this.inputManager = new InputManager<Controllable>() {
 
 			private final Map<Input, Consumer<Controllable>> inputs =
@@ -282,6 +286,35 @@ public class TetrisImpl implements Tetris, Controllable {
 					matrix.remove(s);
 				}
 			}
+	}
+
+	@Override
+	public void hold() {
+		/* Non puo essere richiamata due volte per lo stesso tetramino*/
+		List<Square> list = new ArrayList<>();
+		if(listHold.isEmpty()) {
+			/*listHold.addAll(tetramino);
+			reset();*/
+			/*TODO*/
+		 
+			reset();
+		}
+		else {
+			list.addAll(listHold);
+			listHold = tetramino;
+			tetramino = list;
+		}
+		
+	}
+	
+	private double gravity(int level) {
+		double speedChange;
+		if(this.level == 0 || this.level != level) {
+			this.level = level;
+			speedChange = currentSpeed/3;
+			return currentSpeed -= speedChange;
+		}
+		return currentSpeed;
 	}
 	
 	
