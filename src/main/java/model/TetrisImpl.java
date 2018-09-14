@@ -172,14 +172,6 @@ public class TetrisImpl implements Tetris, Controllable {
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 			
-			/*
-			 * devo ancorare il pezzo , e aggiornare la board e cancellare la riga in caso
-			 * 
-			 * Qui ci va la roba di sambu, in teoria dovrebbe essere una funzione sola
-			 * tipo this.move(Direction.DOWN) che fa scatenare tutti gli eventi necessari
-			 * come anchor, punti, e così via... In questo modo il codice rimane abbastanza
-			 * pulito.
-			 */
 		}
 	}
 	
@@ -190,14 +182,12 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void rotate(RotationSense r) {
 		List<Square> app = new ArrayList<>();
 		Tetromino temp = t.clone();
-		boolean b = false;
 		temp.rotate(r);
 		app = temp.getAllSquares();
-		b=checkTouch(app) || isOutOfBounds(app);
-		if (!b) {
+		if (!(checkTouch(app) || isOutOfBounds(app))) {
 			t.rotate(r);
 		}
-		
+		lineElimination(checkEliminationLine());
 		
 	}
 	
@@ -208,13 +198,17 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void move(Direction d) {
 		Tetromino temp = t.clone();
 		List<Square> app= new ArrayList<>();
-		boolean b=false;
 		temp.move(d);
 		app=temp.getAllSquares();
-		b=checkTouch(app) || isOutOfBounds(app);
-		if(!b) {
+		
+		if(checkTouch(app)) {
+			matrix.addAll(t.getAllSquares());/*Ancoro il pezzo*/
+			tetramino.clear();
+		}
+		else if(!isOutOfBounds(app)) {
 			t.move(d);
 		}
+		
 		lineElimination(checkEliminationLine());
 			
 			
@@ -222,12 +216,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 	
 	private boolean checkTouch(List<Square> app) {
-		if (app.stream().filter(y -> matrix.contains(y)).count() > 0) {
-			matrix.addAll(t.getAllSquares());/*Ancoro il pezzo*/
-			tetramino.clear();
-			return true;
-		}
-		return false;
+		return app.stream().filter(y -> matrix.contains(y)).count() > 0 ;
 	}
 	
 	
