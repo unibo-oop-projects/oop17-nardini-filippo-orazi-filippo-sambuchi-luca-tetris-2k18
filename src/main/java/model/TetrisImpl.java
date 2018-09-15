@@ -66,6 +66,7 @@ public class TetrisImpl implements Tetris, Controllable {
 					.put(Input.ROTATE_CCW, t -> t.rotate(RotationSense.COUNTERCLOCKWISE))
 					.put(Input.SOFT_DROP_ON, t -> t.setSoftDrop(true))
 					.put(Input.SOFT_DROP_OFF, t -> t.setSoftDrop(false))
+				  //.put(Input.HOLD, t -> t.hold())
 					.build();
 			
 			@Override
@@ -205,5 +206,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	private void resolveInput() {
 		this.inputManager.resolveAll(inputs, this);
+		this.inputs.clear();
 	}
 }

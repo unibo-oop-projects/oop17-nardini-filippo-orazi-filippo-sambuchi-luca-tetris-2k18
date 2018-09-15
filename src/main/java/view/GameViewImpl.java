@@ -7,6 +7,7 @@ import java.util.stream.Stream;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -42,7 +43,7 @@ public class GameViewImpl implements GameView, Drawable {
 		this.right = new VBox();
 		this.right.setAlignment(Pos.TOP_CENTER);
 		this.right.setPadding(new Insets(50, 50, 0, 50));
-		this.right.setSpacing(50);
+		this.right.setSpacing(20);
 		this.right.getChildren().addAll(score, lines, level);
 		
 //		this.score.setTextAlignment(TextAlignment.RIGHT);
@@ -84,7 +85,7 @@ public class GameViewImpl implements GameView, Drawable {
 
 	@Override
 	public Pane getPane() {
-		return main;
+		return this.main;
 	}
 
 }

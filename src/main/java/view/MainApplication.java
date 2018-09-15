@@ -1,6 +1,7 @@
 package main.java.view;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
@@ -14,10 +15,8 @@ public class MainApplication extends Application {
 		gameView.updateScore(12500);
 		gameView.updateLines(46);
 		gameView.updateLevel(5);
-
-		Scene scene = new Scene(gameView.getPane(), 400, 400);
-
-		stage.setScene(scene);
+		
+		stage.setScene(new Scene(gameView.getPane()), 500, 500);
 		stage.show();
 	}
 

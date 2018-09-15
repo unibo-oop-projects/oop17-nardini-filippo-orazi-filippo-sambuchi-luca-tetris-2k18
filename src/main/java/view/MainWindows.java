@@ -12,7 +12,7 @@ import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainWindows  extends Application implements Drawable {
+public class MainWindows extends Application implements Drawable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight();	
 	List<Button> buttonsList ;
