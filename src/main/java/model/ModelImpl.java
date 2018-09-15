@@ -21,20 +21,25 @@ public class ModelImpl implements Model{
 	private String path;
 	private List<Square> tetramino;
 	private boolean gameOver;
+
+	private int height;
+	private int width;
 	private AutofillableQueue<Shape> queue;
+
 	
 	
-	public ModelImpl(String fileName , Tetromino t) {
+	public ModelImpl(String fileName , Tetromino t, int height, int width) {
 		
 		matrix=new ArrayList<>();
 		this.path=fileName;
 		this.t=t;
 		tetramino= t.getAllSquares();
-		isArrived=false;
 		gameOver=false;
-		if(check(tetramino)) {
+		if(checkTouch(tetramino)) {
 			gameOver=true;
 		}
+		this.height = height;
+		this.width = width;
 		/*queue= new TetrisQueue(() -> Shape.I.get(), size);*/
 	}
 	
@@ -43,46 +48,12 @@ public class ModelImpl implements Model{
 		return this.punteggio;
 	}
 
-	public void moveLeft() {
-		if(this.move(LEFT)) {
-			t.move(RIGHT);/*Nel caso in cui non puo andare a sinistra*/
-		}
-	}
-	
-	public void moveRight() {
-		if(this.move(RIGHT)) {
-			t.move(LEFT);/*Nel caso in cui non puo andare a destra*/
-		}
-	}
-	
-	public void moveDown() {
-		if(this.move(DOWN)) {
-			isArrived=true;
-			this.matrix.addAll(tetramino);/* Aggiungo il pezzo alla matrice se non puo andare pi� gi�*/
-			/*tetramino.clear();*/
-		
-		}
-	}
-	
-	@Override
-	public void rotationClockWise() {
-		if(this.rotation(CLOCKWISE)) {
-			t.rotate(COUNTERCLOCKWISE);
-		}
-		
-	}
-
-	@Override
-	public void rotationCounterClockWise() {
-		if(this.rotation(COUNTERCLOCKWISE)) {
-			t.rotate(CLOCKWISE);
-		}
-		
-	}
 	
 	
 	
-	private boolean check(List<Square> app) {
+	
+	
+	private boolean checkTouch(List<Square> app) {
 		
 //		for(int i=0;i<app.size();i++) {
 //			if(matrix.contains(app.get(i))) {
@@ -94,6 +65,10 @@ public class ModelImpl implements Model{
 		return app.stream().filter(y -> matrix.contains(y)).count() > 0;
 	}
 	
+	
+	private boolean isOutOfBounds(List<Square> app) {
+		return app.stream().filter(y -> y.getCoords().getX() > height && y.getCoords().getY() > width).count() > 0;
+	}
 	
 	/*@Override
 	public void scritturaFile() {
@@ -137,30 +112,36 @@ public class ModelImpl implements Model{
 
 	private boolean rotation(RotationSense r) {
 		List<Square> app = new ArrayList<>();
+		Tetromino temp = t.clone();
 		boolean b = false;
-		t.rotate(r);
-		app = t.getAllSquares();
-		b = check(app);
+		temp.rotate(r);
+		app = temp.getAllSquares();
+		b=checkTouch(app) || isOutOfBounds(app);
 		if (!b) {
-			tetramino=app;
+			t.rotate(r);
 		}
 		return b;
 		
 	}
 	
-	private boolean move(Direction d) {
+	private void move(Direction d) {
 		
+		Tetromino temp = t.clone();
 		List<Square> app= new ArrayList<>();
 		boolean b=false;
-	/*	if(!isArrived) {*//*Nel caso in cui il pezzo � arrivato ma viene fatto un nuovo move che non puo fare*/
-			t.move(d);
-			app=t.getAllSquares();
-			b=check(app);
+			temp.move(d);
+			app=temp.getAllSquares();
+			b=checkTouch(app) || isOutOfBounds(app);
+			if(!b) {
+				t.move(d);
+			}
 			
 			
 	/*	}*/
-		return b;
+		
 	}
+	
+	
 	
 
 	

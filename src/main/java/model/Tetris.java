@@ -44,4 +44,31 @@ public interface Tetris {
 	 */
 	void update(double time);
 	
+	/**
+	 * Check if the player has lost
+	 * 
+	 */
+	boolean isGameOver();
+	
+	/**
+	 * reset the variable
+	 */
+	
+	void reset();
+	/**
+	 * deleting the lines 
+	 * @param number
+	 */
+	
+	void lineElimination(List<Integer> list);
+	
+	/**
+	 * puts the tetramino in a temporary support
+	 * 
+	 */
+	
+	void hold();
+	
+	
+	
 }

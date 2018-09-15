@@ -1,13 +1,16 @@
 package main.java.model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.function.Consumer;
 import com.google.common.collect.ImmutableMap;
 
 import main.java.model.Tetromino.Direction;
 import main.java.model.Tetromino.RotationSense;
+import main.java.model.queue.AutofillableQueue;
 
 /**
  * Implementation of the model interface.
@@ -34,11 +37,37 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final List<Input> inputs;
 	private double accumulator;
 	private boolean softDrop;
+	/*Attributi usati in modelImpl */
+	private List<Square> matrix = new ArrayList<>(); //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
+	private Tetromino t;
+	private Integer punteggio;
+	private String path;
+	private List<Square> tetramino;
+	private boolean gameOver;
+	private List<Square> listHold = new ArrayList<>();
+	private double currentSpeed = 1.0;
+	private int level = 0;
+	private int height;
+	private int width;
+	private AutofillableQueue<Shape> queue;
 	
 	/**
 	 * Class constructor.
 	 */
-	public TetrisImpl() {
+		
+		
+		/*queue= new TetrisQueue(() -> Shape.I.get(), size);*/
+	
+	public TetrisImpl(int height, int width) {
+		
+		tetramino= t.getAllSquares();
+		gameOver=false;
+		if(checkTouch(tetramino)) {
+			gameOver=true;
+		}
+		this.height = height;
+		this.width = width;
+		
 		this.scoreManager = new ScoreManager() {
 
 			private final Map<Integer, Integer> points =
@@ -55,7 +84,9 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		};
 		this.levelManager = lines -> lines / 10 + 1;
-		this.gravityManager = level -> 60/48;
+		this.gravityManager = level -> { 
+			return gravity(level);
+		};
 		this.inputManager = new InputManager<Controllable>() {
 
 			private final Map<Input, Consumer<Controllable>> inputs =
@@ -141,12 +172,6 @@ public class TetrisImpl implements Tetris, Controllable {
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 			
-			/*
-			 * Qui ci va la roba di sambu, in teoria dovrebbe essere una funzione sola
-			 * tipo this.move(Direction.DOWN) che fa scatenare tutti gli eventi necessari
-			 * come anchor, punti, e cos√¨ via... In questo modo il codice rimane abbastanza
-			 * pulito.
-			 */
 		}
 	}
 	
@@ -155,7 +180,14 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public void rotate(RotationSense r) {
-		// TODO Auto-generated method stub
+		List<Square> app = new ArrayList<>();
+		Tetromino temp = t.clone();
+		temp.rotate(r);
+		app = temp.getAllSquares();
+		if (!(checkTouch(app) || isOutOfBounds(app))) {
+			t.rotate(r);
+		}
+		lineElimination(checkEliminationLine());
 		
 	}
 	
@@ -164,8 +196,34 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public void move(Direction d) {
-		// TODO Auto-generated method stub
+		Tetromino temp = t.clone();
+		List<Square> app= new ArrayList<>();
+		temp.move(d);
+		app=temp.getAllSquares();
 		
+		if(checkTouch(app)) {
+			matrix.addAll(t.getAllSquares());/*Ancoro il pezzo*/
+			tetramino.clear();
+		}
+		else if(!isOutOfBounds(app)) {
+			t.move(d);
+		}
+		
+		lineElimination(checkEliminationLine());
+			
+			
+		
+	}
+	
+	private boolean checkTouch(List<Square> app) {
+		return app.stream().filter(y -> matrix.contains(y)).count() > 0 ;
+	}
+	
+	
+	private boolean isOutOfBounds(List<Square> app) {
+		return app.stream()
+				.filter(y -> y.getCoords().getX() > height && y.getCoords().getY() > width)
+				.count() > 0;
 	}
 
 	/**
@@ -206,4 +264,84 @@ public class TetrisImpl implements Tetris, Controllable {
 	private void resolveInput() {
 		this.inputManager.resolveAll(inputs, this);
 	}
+
+	@Override
+	public boolean isGameOver() {
+		return this.gameOver;
+	}
+	
+	@Override
+	public void reset() {
+		this.matrix.clear();
+		this.tetramino.clear();
+	}
+
+	@Override
+	public void lineElimination(List<Integer> list) {
+		if(!list.isEmpty()) {
+			for(Square s: matrix) {
+				if(list.contains(s.getCoords().getY())) {
+					matrix.remove(s);
+				}
+			}
+		}
+	}
+	
+	/*ritorna  le linee da eliminare*/
+	private List<Integer> checkEliminationLine() {
+		List<Integer> list = new ArrayList<>();
+		Map<Integer , Integer> map = fillingMap();/*creo una map che ha come key il numero della riga e come values il numero di celle occupate in quella riga*/
+		for(Entry<Integer, Integer> e : map.entrySet()) {
+			if(e.getValue() == width) {
+				list.add(e.getKey());
+			}
+		}
+		return list;
+		
+	}
+	
+	
+	private Map<Integer , Integer> fillingMap(){
+		Map<Integer , Integer> map = new HashMap<>();
+		Integer numberOfSquare = 1;/*per eliminare una riga devo avere "width" celle occupate in quella riga, numberSquare Ë quel numero*/
+
+		for(int i = 0 ; i < height * width ; i++) {
+			if( map.containsKey(matrix.get(i).getCoords().getX())) {
+				numberOfSquare = map.get(matrix.get(i).getCoords().getX())+1;
+			}
+			map.put(matrix.get(i).getCoords().getX(), numberOfSquare);
+		}
+		return map;
+	}
+	
+	@Override
+	public void hold() {
+		/* Non puo essere richiamata due volte per lo stesso tetramino*/
+		List<Square> list = new ArrayList<>();
+		if(listHold.isEmpty()) {
+			/*listHold.addAll(tetramino);
+			reset();*/
+			/*TODO*/
+		 
+			reset();
+		}
+		else {
+			list.addAll(listHold);
+			listHold = tetramino;
+			tetramino = list;
+		}
+		
+	}
+	
+	private double gravity(int level) {
+		double speedChange;
+		if(this.level == 0 || this.level != level) {
+			this.level = level;
+			speedChange = currentSpeed/3;
+			return currentSpeed -= speedChange;
+		}
+		return currentSpeed;
+	}
+	
+	
 }
