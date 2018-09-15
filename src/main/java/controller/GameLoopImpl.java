@@ -1,6 +1,8 @@
 package main.java.controller;
 
 public class GameLoopImpl implements GameLoop{
+	private static final double frameRate = 1 /60.0;
+
 	private boolean running;
 	private boolean paused = false;
 /*	
@@ -13,7 +15,6 @@ public class GameLoopImpl implements GameLoop{
 */	
 	public void run() {
 		//double t = 0;			not sure if we need the passed time
-		final double frameRate = 1 /60.0;
 		double lastKnownTime= System.currentTimeMillis();
 		while (running)
 		{
@@ -51,8 +52,12 @@ public class GameLoopImpl implements GameLoop{
 	}
 
 	private void renderGame() {
-		// TODO Auto-generated method stub
+		/*void updateScore(int score);
 		
+		void updateLines(int lines);
+		
+		void updateLevel(int level);
+		*/
 	}
 
 	private void updateGame(double elapsed) {
