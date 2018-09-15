@@ -15,21 +15,12 @@ public class MainApplication extends Application {
 
 	@Override
 	public void start(final Stage stage) throws Exception {
-<<<<<<< HEAD
-		GameViewImpl gameView = new GameViewImpl();
-		gameView.updateScore(12500);
-		gameView.updateLines(46);
-		gameView.updateLevel(5);
-		
-		stage.setScene(new Scene(gameView.getPane()), 500, 500);
-=======
 		Drawable option = new OptionWindows();
 
 		Scene scene = new Scene(option.getPane(), width, height);
 		scene.getStylesheets().add(this.getClass().getResource("\\OptionWindowStyle.css").toString()); //TODO
 
 		stage.setScene(scene);
->>>>>>> c3b3a2b0e96537d6871b1621f5a14ba2f836a448
 		stage.show();
 	}
 
