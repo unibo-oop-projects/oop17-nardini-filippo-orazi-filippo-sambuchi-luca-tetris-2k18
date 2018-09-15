@@ -1,0 +1,43 @@
+.button{
+	-fx-background-color: blue;
+	-fx-border-color: white;
+	-fx-border-radius:5;
+	-fx-border-width: 3;
+	-fx-background-radius: 10;
+	-fx-text-fill: #FFFFFF;
+	-fx-width: 80;
+	-fx-height: 30;
+}
+.button:hover{
+	-fx-background-color: white;
+	-fx-border-color: blue;
+	-fx-border-radius:5;
+	-fx-border-width: 2;
+	-fx-background-radius: 5;
+	-fx-text-fill: blue;
+	-fx-width: 80;
+	-fx-height: 30;
+}
+.root{
+	-fx-background-color: linear-gradient(to right,#000080,#0F52BA,#6593F5)
+}
+
+.label{
+	-fx-text-fill: white;
+	-fx-font-size: 14;
+	-fx-font-weight: bold;
+}
+
+.title{
+	-fx-text-fill: #6593F5;
+	-fx-font-size: 60;
+	-fx-font-weight: bold;
+	-fx-effect: dropshadow(one-pass-box,#FFFFFF,1,1,1,1);	
+	
+}
+
+.sub-title-label{
+	-fx-text-fill: black;
+	-fx-font-size: 32;
+	-fx-font-weight: bold;
+}

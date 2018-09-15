@@ -31,7 +31,7 @@ public interface Tetris {
 	/**
 	 * Getter for the game board.
 	 */
-	List<Square> getBoard();
+	List<Square> getBoard(); //TODO merge board with current tetromino
 		
 	/**
 	 * Sends the input to the game.

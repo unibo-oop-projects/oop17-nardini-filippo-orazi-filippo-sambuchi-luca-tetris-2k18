@@ -5,6 +5,8 @@ import java.util.List;
 import main.java.model.*;
 
 public class GameLoopImpl implements GameLoop{
+	private static final double frameRate = 1 /60.0;
+
 	private boolean running;
 	private boolean paused = false;
 	final double frameRate = 1 /60.0;
@@ -25,9 +27,8 @@ public class GameLoopImpl implements GameLoop{
 	
 	public void run() {
 		//double t = 0;			not sure if we need the passed time
-		lastKnownTime = System.currentTimeMillis();
 
-		List<Input> gameAction;
+		double lastKnownTime= System.currentTimeMillis();
 		while (running)
 		{
 			if (isPaused()) {
@@ -65,8 +66,12 @@ public class GameLoopImpl implements GameLoop{
 	}
 
 	private void renderGame() {
-		// TODO Auto-generated method stub
+		/*void updateScore(int score);
 		
+		void updateLines(int lines);
+		
+		void updateLevel(int level);
+		*/
 	}
 
 	private void inputHandler() {
