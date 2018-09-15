@@ -1,5 +1,7 @@
 package main.java.controller;
 
+import java.util.List;
+
 public interface SoundManager {
 	
 	/*final Task task = new Task() {
@@ -17,7 +19,19 @@ public interface SoundManager {
     Thread thread = new Thread(task);
     thread.start();*/
 	
+	 void playSound(final GameObject action);
+	 
+	 
+	 
+	 default void playAllSounds(final List<GameObject> actions) {
+	        actions.forEach(object -> this.playSound(object));
+	   }
+	 
+	 
 	/*gravity*/
+	
+	/*hold (ricordarsi regole)*/
+	
 	
 
 }

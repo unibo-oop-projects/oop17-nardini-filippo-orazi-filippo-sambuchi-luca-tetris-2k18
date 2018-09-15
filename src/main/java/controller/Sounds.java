@@ -1,24 +1,21 @@
 package main.java.controller;
 
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
 
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.Optional;
 
 import javafx.scene.media.AudioClip;
+
+
 public class Sounds {
 
 	private static Sounds singleton;
-    private final Map<AvailableSounds, AudioClip> soundsMap = new HashMap<>();
-
 	
-	 public enum AvailableSounds {
+	 public enum UsableSounds {
 
-	        /**
-	         * 
-	         */
+	       
 	       DROP("/main/resources/drop.mp3"),
 	       
 	       
@@ -45,23 +42,36 @@ public class Sounds {
 	        
 	        private final String path;
 
-	        /**
-	         * @param path
-	         *            the path for the sounds in the res folder
-	         */
-	        AvailableSounds(final String path) {
+	    
+	        UsableSounds(final String path) {
 	            this.path = path;
 	        }
-
-	        /**
-	         * @return the path of the sound
-	         */
-	        public String path() {
+	        
+	        public String getpath() {
 	            return this.path;
-	    }
+	        }
+	        
 	 }
 	 
 	 private Sounds() {
-	    }
+	 }
+	 
+	 
+	 public static Sounds getInstance() {
+	        if (Objects.isNull(singleton)) {
+	            singleton = new Sounds();
+	        }
+	        return singleton;
+	 }
+	 
+	 
+	 public Optional<AudioClip> getSound(final UsableSounds sound) {
+		 
+	        if (Arrays.asList(UsableSounds.values()).contains(sound)) {
+	        	  return Optional.of(new AudioClip(sound.getpath()));
+	        }
+	        return Optional.empty();
+	}
+	 
 }
 
