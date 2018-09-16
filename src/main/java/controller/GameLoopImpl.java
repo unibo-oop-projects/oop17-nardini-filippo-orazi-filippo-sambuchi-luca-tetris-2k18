@@ -1,6 +1,6 @@
 package main.java.controller;
 
-import main.java.model.*;
+import main.java.model.Tetris;
 
 public class GameLoopImpl implements GameLoop{
 	private static final double frameRate = 1 /60.0;

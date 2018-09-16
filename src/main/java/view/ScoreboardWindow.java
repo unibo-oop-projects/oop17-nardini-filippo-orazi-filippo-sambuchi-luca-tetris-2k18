@@ -1,6 +1,8 @@
 package main.java.view;
 
 import java.awt.Toolkit;
+import java.io.File;
+import java.nio.file.Paths;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -26,6 +28,7 @@ import com.oracle.tools.packager.Platform;
 public class ScoreboardWindow extends Application{
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/5;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/2.25;	
+	private final char sep = File.separatorChar;
 	BorderPane layout;
 	Stage stage;
 
@@ -41,8 +44,11 @@ public class ScoreboardWindow extends Application{
 		layout.setTop(top);		
 		exitBot();
 		playerPoint();
-		Scene scene = new Scene(layout, width, height);
-		scene.getStylesheets().add(this.getClass().getResource("\\OptionWindowStyle.css").toString()); //TODO
+		Scene scene = new Scene(layout, width, height);/*
+		System.out.println(Paths.get("").toAbsolutePath().toString()+sep+"src"+sep+"main"+sep+"resources"+sep+"css"+sep+"OptionWindowStyle.css");
+		scene.getStylesheets().add(this.getClass().getResource(Paths.get("").toAbsolutePath().toString()+sep+"src"+sep+"main"+sep+"resources"+sep+"css"+sep+"OptionWindowStyle.css").toString()); //TODO
+		*/
+		scene.getStylesheets().add("OptionWindowStyle.css");
 		stage.setScene(scene);
 		stage.show();
 	}
