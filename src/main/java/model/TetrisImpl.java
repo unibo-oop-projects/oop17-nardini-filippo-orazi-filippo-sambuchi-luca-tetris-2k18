@@ -201,7 +201,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		temp.move(d);
 		app=temp.getAllSquares();
 		
-		if(checkTouch(app)) {
+		if(checkTouch(app) && d == Direction.DOWN) {
 			matrix.addAll(t.getAllSquares());/*Ancoro il pezzo*/
 			tetramino.clear();
 		}
