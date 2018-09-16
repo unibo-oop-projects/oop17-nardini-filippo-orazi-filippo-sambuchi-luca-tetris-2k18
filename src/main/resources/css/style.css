@@ -46,3 +46,19 @@
 	-fx-font-size: 32;
 	-fx-font-weight: bold;
 }
+
+/* GAME STYLE */
+
+.game-label {
+    -fx-border-width: 5;
+    -fx-border-color: yellow;
+    -fx-background-color: white;
+    -fx-text-fill:  black;
+    
+    -fx-padding: 40 50;
+}
+
+.game-status {
+    -fx-spacing: 40;
+    -fx-alignment: center;
+}
