@@ -1,26 +1,43 @@
 package main.java.view;
 
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-import java.util.stream.Stream;
 
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
 import main.java.model.Input;
 import main.java.model.Tetromino;
 
 public class GameViewImpl implements GameView, Drawable {
 	
 	private final BorderPane main;
+	private final VBox status;
+	private final Pane game;
+
+	private final Label score;
+	private final Label lines;
+	private final Label level;
+	
+	public GameViewImpl() {
+		this.main = new BorderPane();
+		this.status = new VBox();
+		this.status.setStyle("-fx-background-color: #FF0000;");
+		this.game = new Pane();
+		this.game.setStyle("-fx-background-color: #00FF00;");
+		this.score = new Label("OOOOOOOOO");
+		this.score.getStyleClass().add("game-label");
+		this.lines = new Label("IIIIIIIII");
+		this.lines.getStyleClass().add("game-label");
+		this.level = new Label("AAAAAAAAA");
+		this.level.getStyleClass().add("game-label");
+		this.status.getChildren().addAll(score, lines, level);
+		
+		this.main.setCenter(game);
+		this.main.setRight(status);
+	}
+	
+	/* private final BorderPane main;
 	private final HBox top;
 	private final HBox bottom;
 	private final VBox right ;
@@ -54,7 +71,8 @@ public class GameViewImpl implements GameView, Drawable {
 		this.main.setBottom(bottom);
 		this.main.setRight(right);
 		this.main.setCenter(new Button("Center"));
-	}
+		
+	}*/
 
 	@Override
 	public void updateScore(int score) {
@@ -85,7 +103,7 @@ public class GameViewImpl implements GameView, Drawable {
 
 	@Override
 	public Pane getPane() {
-		return this.main;
+		// TODO Auto-generated method stub
+		return main;
 	}
-
 }

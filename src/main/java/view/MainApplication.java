@@ -3,10 +3,7 @@ package main.java.view;
 import java.awt.Toolkit;
 
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class MainApplication extends Application {
@@ -15,11 +12,11 @@ public class MainApplication extends Application {
 
 	@Override
 	public void start(final Stage stage) throws Exception {
-		Drawable option = new OptionWindows();
+		GameViewImpl gameView = new GameViewImpl();
 
-		Scene scene = new Scene(option.getPane(), width, height);
+		Scene scene = new Scene(gameView.getPane(), width, height);
 		/* Non trova piu resources, fixalo please */
-		scene.getStylesheets().add(this.getClass().getResource("\\OptionWindowStyle.css").toString()); //TODO
+		//scene.getStylesheets().add(this.getClass().getResource("\\OptionWindowStyle.css").toString()); //TODO
 		
 
 		stage.setScene(scene);
