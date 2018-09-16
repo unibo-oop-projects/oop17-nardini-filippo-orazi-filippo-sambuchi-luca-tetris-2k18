@@ -187,7 +187,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		if (!(checkTouch(app) || isOutOfBounds(app))) {
 			t.rotate(r);
 		}
-		lineElimination(checkEliminationLine());
+
 		
 	}
 	
@@ -203,13 +203,14 @@ public class TetrisImpl implements Tetris, Controllable {
 		
 		if(checkTouch(app) && d == Direction.DOWN) {
 			matrix.addAll(t.getAllSquares());/*Ancoro il pezzo*/
+			lineElimination(checkEliminationLine());
 			tetramino.clear();
 		}
 		else if(!isOutOfBounds(app)) {
 			t.move(d);
 		}
 		
-		lineElimination(checkEliminationLine());
+		
 			
 			
 		
