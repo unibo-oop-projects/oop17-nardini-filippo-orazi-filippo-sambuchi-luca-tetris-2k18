@@ -5,11 +5,23 @@
 	-fx-border-width: 2;
 	-fx-text-fill: black;
 	-fx-min-width: 100;
+	
 }
 
 .button:hover{
 	-fx-effect: dropshadow(three-pass-box,yellow, 10,0,0,0)
+	-fx-
 	}
+	
+.buttonsMenu{
+ 	-fx-background-color: #FFD30F;
+	-fx-border-color: black;
+	-fx-border-radius:1;
+	-fx-border-width: 2;
+	-fx-text-fill: black;
+	-fx-min-width: 500;
+	-fx-text-overrun: clip ;
+}
 
 .root{
 	-fx-background-image: url("bg.jpg");
@@ -33,6 +45,14 @@
 	
 }
 
+.mainTitle{
+	-fx-text-fill: #FFD30F;
+	-fx-font-size: 100;
+	-fx-font-weight: blond;
+	-fx-font-family: "Times New Roman", Times, serif;
+	-fx-font-style: normal ;
+	-fx-effect: dropshadow(one-pass-box,#FFFFFF,1,1,1,1);	
+}
 
 #text{
 	-fx-border-color: white;

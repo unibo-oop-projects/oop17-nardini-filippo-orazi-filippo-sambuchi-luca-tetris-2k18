@@ -5,46 +5,69 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.Node;
 
-public class MainWindows extends Application implements Drawable {
+public class MainWindows implements Drawable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight();	
-	List<Button> buttonsList ;
+	private List<Button> buttonsList ;
+	private final BorderPane layout;
+	
+	public MainWindows() {
+		layout = new BorderPane();
+		layout.setTop(titleZone());;
+		layout.setLeft(null);
+	
+		layout.setCenter(centerZone());
+		//layout.setRight(inputZone());
+		layout.setBottom(null);
+	}
 	
 	@Override
 	public Pane getPane() {
 		// TODO Auto-generated method stub
-		return null;
+		return layout;
 	}
 
-	@Override
-	public void start(Stage primaryStage) throws Exception {
+	public Node centerZone() {
 
-		TilePane layout = new TilePane();
-		layout.setOrientation(Orientation.VERTICAL);
-		layout.setAlignment(Pos.BOTTOM_CENTER);
-		layout.setVgap(15);
+		TilePane cPane = new TilePane();
+		cPane.setOrientation(Orientation.VERTICAL);
+		cPane.setAlignment(Pos.CENTER);
+		cPane.setVgap(25);
 		
-		Label title = new Label("TETRIS");
 		buttonsList = new ArrayList<>();
 		buttonsList.add(new Button("SINGLE PLAYER"));
-		buttonsList.add(new Button("MULTI PLAYER"));
 		buttonsList.add(new Button("HIGHSCORE"));
 		buttonsList.add(new Button("OPTIONS"));
 		buttonsList.add(new Button("EXIT"));
-		layout.getChildren().add(title);
-		buttonsList.forEach(b -> layout.getChildren().add(b));
+		for(int i=0 ; i< buttonsList.size() ; i++) {
+			buttonsList.get(i).getStyleClass().add("buttonsMenu");
+			
+			buttonsList.get(i).addEventHandler(eventType, eventHandler);
+		}
+		buttonsList.forEach(b -> cPane.getChildren().add(b));
 		
-		Scene mainScene= new Scene(layout,width/1.5,height/1.25);
-		mainScene.getStylesheets().add("MainStyle.css");
-		primaryStage.setScene(mainScene);
-		primaryStage.show();
+		
+		return cPane;
+	}
+	
+	
+	public Node titleZone() {
+		    FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,width/40,height/30);
+	        tPane.setAlignment(Pos.TOP_CENTER);
+			Label title = new Label("TETRIS");
+			title.getStyleClass().add("mainTitle");	
+			tPane.getChildren().add(title);
+			return tPane;
 	}
 	
 
