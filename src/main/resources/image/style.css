@@ -50,3 +50,12 @@
 	-fx-font-size: 32;
 	-fx-font-weight: bold;
 }
+
+
+/* GAME STYLE */
+
+.game-label {
+    -fx-border-width: 3;
+    -fx-border-color: black;
+    -fx-background-color: white;
+}

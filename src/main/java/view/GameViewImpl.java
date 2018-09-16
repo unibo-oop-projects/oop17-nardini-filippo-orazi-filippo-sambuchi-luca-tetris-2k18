@@ -25,7 +25,7 @@ public class GameViewImpl implements GameView, Drawable {
 		this.status.setStyle("-fx-background-color: #FF0000;");
 		this.game = new Pane();
 		this.game.setStyle("-fx-background-color: #00FF00;");
-		this.score = new Label("OOOOOOOOO");
+		this.score = new Label("EEEEEEEEEEE");
 		this.score.getStyleClass().add("game-label");
 		this.lines = new Label("IIIIIIIII");
 		this.lines.getStyleClass().add("game-label");

@@ -23,7 +23,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import com.google.common.collect.ImmutableMap;
-import com.oracle.tools.packager.Platform;
 
 public class ScoreboardWindow extends Application{
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/5;
@@ -48,7 +47,7 @@ public class ScoreboardWindow extends Application{
 		System.out.println(Paths.get("").toAbsolutePath().toString()+sep+"src"+sep+"main"+sep+"resources"+sep+"css"+sep+"OptionWindowStyle.css");
 		scene.getStylesheets().add(this.getClass().getResource(Paths.get("").toAbsolutePath().toString()+sep+"src"+sep+"main"+sep+"resources"+sep+"css"+sep+"OptionWindowStyle.css").toString()); //TODO
 		*/
-		scene.getStylesheets().add("OptionWindowStyle.css");
+		scene.getStylesheets().add("style.css");
 		stage.setScene(scene);
 		stage.show();
 	}
