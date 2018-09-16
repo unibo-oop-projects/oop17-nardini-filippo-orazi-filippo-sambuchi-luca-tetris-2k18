@@ -16,26 +16,25 @@ public class Sounds {
 	 public enum UsableSounds {
 
 	       
-	       DROP("/main/resources/drop.mp3"),
+	       DROP("/main/resources/sound/drop.mp3"),
 	       
 	       
-	       GAMEOVER("/main/resources/gameover.mp3"),
+	       GAMEOVER("/main/resources/sound/gameover.mp3"),
 	       
 	       
-	       LINE("/main/resources/line.mp3"),
+	       LINE("/main/resources/sound/line.mp3"),
 	       
 	       
-	       MOVE("/main/resources/move.mp3"),
+	       MOVE("/main/resources/sound/move.mp3"),
 	       
 	       
-	       
-	       ROTATE("/main/resources/rotate.mp3"),
-	       
-	       
-	       TETRIS("/main/resources/tetris.mp3"),
+	       ROTATE("/main/resources/sound/rotate.mp3"),
 	       
 	       
-	       THEME("/main/resources/theme.mp3");
+	       TETRIS("/main/resources/sound/tetris.mp3"),
+	       
+	       
+	       THEME("/main/resources/sound/theme.mp3");
 	       
 	       
 	       

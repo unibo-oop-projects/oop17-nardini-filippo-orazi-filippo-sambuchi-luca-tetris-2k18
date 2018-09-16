@@ -1,7 +1,5 @@
 package main.java.controller;
 
-import java.util.List;
-
 import main.java.model.*;
 
 public class GameLoopImpl implements GameLoop{
@@ -9,7 +7,6 @@ public class GameLoopImpl implements GameLoop{
 
 	private boolean running;
 	private boolean paused = false;
-	final double frameRate = 1 /60.0;
 	double lastKnownTime= System.currentTimeMillis();
 	final private Tetris game;
 	//private InputHandler iH;
@@ -40,9 +37,9 @@ public class GameLoopImpl implements GameLoop{
 				
 				while( elapsed > 0.0) {
 					double delta = Math.min(elapsed, frameRate);
-					gameAction = iH.handler();
-					game.sendInput(gameAction);
-					game.update(gameAction, elapsed); 
+					/*gameAction = iH.handler();*/
+					game.sendInput(null);
+					game.update(elapsed); 
 					elapsed -= delta;
 					//t += delta;
 				}

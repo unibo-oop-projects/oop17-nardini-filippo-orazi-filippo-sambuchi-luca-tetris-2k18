@@ -32,23 +32,22 @@ public class ScoreboardWindow extends Application{
 	@Override
 	public void start(Stage stage) throws Exception {
 		layout = new BorderPane();
+		layout.setPadding(new Insets(0,width/8,0,width/8));
 		this.stage=stage;
 		Label title = new Label("Top Scores");
 		title.getStyleClass().add("sub-title-label");
 		TilePane top = new TilePane(title);
 		top.setAlignment(Pos.CENTER);
-		layout.setTop(top);
-		
+		layout.setTop(top);		
+		exitBot();
 		playerPoint();
-		exit();
-		
 		Scene scene = new Scene(layout, width, height);
 		scene.getStylesheets().add(this.getClass().getResource("\\OptionWindowStyle.css").toString()); //TODO
 		stage.setScene(scene);
 		stage.show();
 	}
 	
-	private void exit() {
+	private void exitBot() {
 		TilePane bot = new TilePane();
 		bot.setPadding(new Insets(0,0,height/30,0));
 		bot.setAlignment(Pos.CENTER);
@@ -61,10 +60,11 @@ public class ScoreboardWindow extends Application{
 		layout.setBottom(bot);
 	}	
 
-	
+
 	private void playerPoint() {
 		VBox nameColumn = new VBox();
 		VBox pointColumn = new VBox();
+	
 		getTopPlayer().forEach((name, point) ->{
 						nameColumn.getChildren().add(new Label(name));
 						pointColumn.getChildren().add(new Label(point.toString()));
