@@ -22,7 +22,7 @@ public class MainApplication extends Application {
 		Scene scene = new Scene(option.getPane(), width, height);
 		/* Non trova piu resources, fixalo please */
 		
-		scene.getStylesheets().add("OptionWindowStyle.css"); //TODO
+		scene.getStylesheets().add("style.css"); //TODO
 
 
 		stage.setScene(scene);

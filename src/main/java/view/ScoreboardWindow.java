@@ -48,7 +48,7 @@ public class ScoreboardWindow extends Application{
 		System.out.println(Paths.get("").toAbsolutePath().toString()+sep+"src"+sep+"main"+sep+"resources"+sep+"css"+sep+"OptionWindowStyle.css");
 		scene.getStylesheets().add(this.getClass().getResource(Paths.get("").toAbsolutePath().toString()+sep+"src"+sep+"main"+sep+"resources"+sep+"css"+sep+"OptionWindowStyle.css").toString()); //TODO
 		*/
-		scene.getStylesheets().add("OptionWindowStyle.css");
+		scene.getStylesheets().add("style.css");
 		stage.setScene(scene);
 		stage.show();
 	}
