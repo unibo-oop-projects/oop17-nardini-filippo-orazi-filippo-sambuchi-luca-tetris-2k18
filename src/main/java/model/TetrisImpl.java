@@ -43,6 +43,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private Integer punteggio;
 	private String path;
 	private List<Square> tetramino;
+	private List<Square> initialSquare;
 	private boolean gameOver;
 	private List<Square> listHold = new ArrayList<>();
 	private double currentSpeed = 1.0;
@@ -317,16 +318,20 @@ public class TetrisImpl implements Tetris, Controllable {
 		return map;
 	}
 	
+	public void newTetramino(Tetromino t) {
+		tetramino = t.getAllSquares();
+		initialSquare = tetramino;
+	}
+	
 	@Override
 	public void hold() {
 		/* Non puo essere richiamata due volte per lo stesso tetramino*/
 		List<Square> list = new ArrayList<>();
 		if(listHold.isEmpty()) {
-			/*listHold.addAll(tetramino);
-			reset();*/
+			listHold.addAll(initialSquare);
+			/*devo inserire un nuovo tetramino*/
 			/*TODO*/
-		 
-			reset();
+			
 		}
 		else {
 			list.addAll(listHold);

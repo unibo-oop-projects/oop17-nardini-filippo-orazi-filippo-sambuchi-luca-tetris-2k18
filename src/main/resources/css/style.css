@@ -20,7 +20,7 @@
 	-fx-border-width: 2;
 	-fx-text-fill: black;
 	-fx-min-width: 500;
-	-fx-text-overrun: clip ;
+	-fx-font-style: italic ;
 }
 
 .root{

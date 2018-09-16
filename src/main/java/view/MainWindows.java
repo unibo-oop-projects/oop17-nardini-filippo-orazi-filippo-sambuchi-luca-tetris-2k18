@@ -52,7 +52,7 @@ public class MainWindows implements Drawable {
 		for(int i=0 ; i< buttonsList.size() ; i++) {
 			buttonsList.get(i).getStyleClass().add("buttonsMenu");
 			
-			buttonsList.get(i).addEventHandler(eventType, eventHandler);
+			
 		}
 		buttonsList.forEach(b -> cPane.getChildren().add(b));
 		
