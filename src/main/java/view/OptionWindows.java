@@ -57,6 +57,7 @@ public class OptionWindows implements Drawable {
 		cPane.setOrientation(Orientation.HORIZONTAL);
 		Button credits = new Button("Credits");
 		Button back = new Button("Back");
+		cPane.setHgap(width/5);
 		cPane.getChildren().addAll(credits,back);
 		return cPane;
 	}	

@@ -1,20 +1,15 @@
 .button{
-	-fx-background-color: FFD30F;
-	-fx-border-color: white;
+	-fx-background-color: #FFD30F;
+	-fx-border-color: black;
 	-fx-border-radius:1;
 	-fx-border-width: 2;
-	-fx-text-fill: #FFFFFF;
+	-fx-text-fill: black;
 	-fx-min-width: 100;
 }
 
 .button:hover{
-	-fx-background-color: FFD30F;
-	-fx-border-color: black;
-	-fx-border-radius: 4;
-	-fx-border-width: 2;
-	-fx-text-fill: black;
-	-fx-background-radius: 5;
-}
+	-fx-effect: dropshadow(three-pass-box,yellow, 10,0,0,0)
+	}
 
 .root{
 	-fx-background-image: url("bg.jpg");
@@ -31,14 +26,15 @@
 }
 
 .title{
-	-fx-text-fill: #6593F5;
+	-fx-text-fill: #FFD30F;
 	-fx-font-size: 60;
 	-fx-font-weight: bold;
 	-fx-effect: dropshadow(one-pass-box,#FFFFFF,1,1,1,1);	
 	
 }
 
-.text{
+
+#text{
 	-fx-border-color: white;
     -fx-stroke: black;
     -fx-stroke-width: 1;
