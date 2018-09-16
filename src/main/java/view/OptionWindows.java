@@ -42,10 +42,10 @@ public class OptionWindows implements Drawable {
 	
 	
 	private Node titleZone() {
-        FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,width/40,height/30);
+        FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,width/40,height/40);
         tPane.setAlignment(Pos.TOP_CENTER);
 		Label title = new Label("OPTIONS");
-		title.getStyleClass().add("title");	
+		title.getStyleClass().addAll("outline","title");	
 		tPane.getChildren().add(title);
 		return tPane;
 	}
@@ -57,16 +57,21 @@ public class OptionWindows implements Drawable {
 		cPane.setOrientation(Orientation.HORIZONTAL);
 		Button credits = new Button("Credits");
 		Button back = new Button("Back");
+		credits.setOnAction(e -> {
+			 Stage scoreBoard = new Stage();
+			 scoreBoard.setTitle("Score board");
+			 
+			 ScoreboardWindow scoreB= new ScoreboardWindow(scoreBoard);
+			
+			 scoreBoard.setScene(scoreB.getScene());
+			 scoreBoard.show();
+		});
 		cPane.setHgap(width/5);
 		cPane.getChildren().addAll(credits,back);
 		return cPane;
 	}	
-	/*
-	private Node inputZone() {
+
 	
-		return null;
-	}
-	*/
 	private Node musicZone() {
 		final double initValue = 50;
 		GridPane mPane = new GridPane();
@@ -75,7 +80,7 @@ public class OptionWindows implements Drawable {
 		mPane.setHgap(width/40);
 		
 		Label sound= new Label("SOUND");
-		sound.getStyleClass().add("sub-title-label");
+		sound.getStyleClass().addAll("sub-title-label","outline");
 		GridPane.setConstraints(sound, 0, 0);
 		
 		Label soundEffect = new Label("Sound effect");

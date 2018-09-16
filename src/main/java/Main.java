@@ -10,6 +10,6 @@ import main.java.view.ScoreboardWindow;
 public class Main {
 
 	public static void main(String args[]) {
-		Application.launch(ScoreboardWindow.class, args);
+		Application.launch(MainApplication.class, args);
 	}
 }

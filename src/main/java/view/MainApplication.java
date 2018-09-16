@@ -20,7 +20,6 @@ public class MainApplication extends Application {
 
 		Drawable option = new OptionWindows();
 		Scene scene = new Scene(option.getPane(), width, height);
-		/* Non trova piu resources, fixalo please */
 		
 		scene.getStylesheets().add("style.css"); //TODO
 
