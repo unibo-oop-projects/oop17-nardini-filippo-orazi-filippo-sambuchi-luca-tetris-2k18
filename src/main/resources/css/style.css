@@ -7,7 +7,12 @@
 	-fx-min-width: 100;
 	
 }
-
+.textbox{
+	-fx-background-color: blue;
+	-fx-border-color: azure ;
+	-fx-border-image-width: 2;
+	-fx-background-size:30.0%; 
+}
 .button:hover{
 	-fx-effect: dropshadow(three-pass-box,yellow, 10,0,0,0);
 }

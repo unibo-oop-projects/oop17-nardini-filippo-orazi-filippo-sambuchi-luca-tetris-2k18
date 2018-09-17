@@ -9,10 +9,9 @@ public class MainApplication extends Application {
 	@Override
 	public void start(final Stage stage) throws Exception {
 
-		Displayable option = new OptionWindows(stage);
+		Displayable option = new PauseView(stage);
 		stage.setScene(option.getScene());
 		stage.getScene().getStylesheets().add("style.css");
-
 		stage.show();
 
 	}

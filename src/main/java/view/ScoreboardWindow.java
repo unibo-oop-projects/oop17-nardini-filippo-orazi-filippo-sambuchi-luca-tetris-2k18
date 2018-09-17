@@ -15,22 +15,26 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import main.java.model.FileScoreboard;
 
 import com.google.common.collect.ImmutableMap;
 
 public class ScoreboardWindow {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/2.25;	
-	BorderPane layout;
-	Stage stage;
-	Scene scene;
-
+	private BorderPane layout;
+	private Stage stage;
+	private Scene scene;
+	private FileScoreboard file;
+	
+	
 	public ScoreboardWindow(Stage stage) {
 	
 		layout = new BorderPane();
@@ -44,7 +48,7 @@ public class ScoreboardWindow {
 		exitBot();
 		playerPoint();
 		this.scene = new Scene(layout, width, height);
-	
+		file = new FileScoreboard();
 		scene.getStylesheets().add("style.css");
 		stage.setScene(scene);
 		stage.show();
@@ -67,22 +71,28 @@ public class ScoreboardWindow {
 	private void playerPoint() {
 		VBox nameColumn = new VBox();
 		VBox pointColumn = new VBox();
+		/*TODO valutare quale costrutto è migliore
+		file.listCurrent().stream().map(r -> {
+			Label player = new Label(r.getName());
+			Label score = new Label(String.valueOf(r.getScore()));
+			nameColumn.getChildren().add(player);
+			pointColumn.getChildren().add(score);
+			return r;
+			});
+			*/
+		file.listCurrent().forEach(r -> {
+			Label player = new Label(r.getName());
+			Label score = new Label(String.valueOf(r.getScore()));
+			nameColumn.getChildren().add(player);
+			pointColumn.getChildren().add(score);
+		});
 	
-		getTopPlayer().forEach((name, point) ->{
-						Label player = new Label(name);
-						Label score = new Label(point.toString());
-						player.getStyleClass().add("outline");
-						score.getStyleClass().add("outline");
-						nameColumn.getChildren().add(player);
-						pointColumn.getChildren().add(score);
-						});
 		layout.setLeft(nameColumn);
 		layout.setRight(pointColumn);
 	}
 	
 	//used for debug TODO put it as a test
 	private ImmutableMap<String, Integer> getTopPlayer() {
-		// TODO Auto-generated method stub
 		return new ImmutableMap.Builder<String, Integer>().put("fran", 1020).put("lo", 134).put("hola",0).build() ;
 	}
 
