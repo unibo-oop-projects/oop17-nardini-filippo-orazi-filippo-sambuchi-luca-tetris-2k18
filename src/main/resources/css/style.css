@@ -9,10 +9,8 @@
 }
 
 .button:hover{
-	-fx-effect: dropshadow(three-pass-box,yellow, 10,0,0,0)
-	-fx-
-	}
-	
+	-fx-effect: dropshadow(three-pass-box,yellow, 10,0,0,0);
+}
 .buttonsMenu{
  	-fx-background-color: #FFD30F;
 	-fx-border-color: black;
@@ -33,37 +31,34 @@
 
 .label{
 	-fx-text-fill: white;
-	-fx-font-size: 15;
+	-fx-font-size: 18;
 	-fx-font-weight: bold;
 }
 
 .title{
-	-fx-text-fill: #FFD30F;
-	-fx-font-size: 60;
-	-fx-font-weight: bold;
-	-fx-effect: dropshadow(one-pass-box,#FFFFFF,1,1,1,1);	
-	
+	-fx-text-fill: white;
+	-fx-font-size: 90;
+	-fx-font-weight: bold;	
 }
 
 .mainTitle{
 	-fx-text-fill: #FFD30F;
 	-fx-font-size: 100;
-	-fx-font-weight: blond;
+	-fx-font-weight: bold;
 	-fx-font-family: "Times New Roman", Times, serif;
 	-fx-font-style: normal ;
 	-fx-effect: dropshadow(one-pass-box,#FFFFFF,1,1,1,1);	
 }
 
-#text{
-	-fx-border-color: white;
-    -fx-stroke: black;
-    -fx-stroke-width: 1;
+.outline.label .text{
+	-fx-stroke: black;
+    -fx-stroke-width: 2;
 }
 
 
 .sub-title-label{
 	-fx-text-fill: #FAFAFA;
-	-fx-font-size: 32;
+	-fx-font-size: 50;
 	-fx-font-weight: bold;
 }
 

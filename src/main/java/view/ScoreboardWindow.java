@@ -24,15 +24,15 @@ import javafx.stage.Window;
 
 import com.google.common.collect.ImmutableMap;
 
-public class ScoreboardWindow extends Application{
-	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/5;
+public class ScoreboardWindow {
+	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/2.25;	
-	private final char sep = File.separatorChar;
 	BorderPane layout;
 	Stage stage;
+	Scene scene;
 
-	@Override
-	public void start(Stage stage) throws Exception {
+	public ScoreboardWindow(Stage stage) {
+	
 		layout = new BorderPane();
 		layout.setPadding(new Insets(0,width/8,0,width/8));
 		this.stage=stage;
@@ -43,10 +43,8 @@ public class ScoreboardWindow extends Application{
 		layout.setTop(top);		
 		exitBot();
 		playerPoint();
-		Scene scene = new Scene(layout, width, height);/*
-		System.out.println(Paths.get("").toAbsolutePath().toString()+sep+"src"+sep+"main"+sep+"resources"+sep+"css"+sep+"OptionWindowStyle.css");
-		scene.getStylesheets().add(this.getClass().getResource(Paths.get("").toAbsolutePath().toString()+sep+"src"+sep+"main"+sep+"resources"+sep+"css"+sep+"OptionWindowStyle.css").toString()); //TODO
-		*/
+		this.scene = new Scene(layout, width, height);
+	
 		scene.getStylesheets().add("style.css");
 		stage.setScene(scene);
 		stage.show();
@@ -71,8 +69,12 @@ public class ScoreboardWindow extends Application{
 		VBox pointColumn = new VBox();
 	
 		getTopPlayer().forEach((name, point) ->{
-						nameColumn.getChildren().add(new Label(name));
-						pointColumn.getChildren().add(new Label(point.toString()));
+						Label player = new Label(name);
+						Label score = new Label(point.toString());
+						player.getStyleClass().add("outline");
+						score.getStyleClass().add("outline");
+						nameColumn.getChildren().add(player);
+						pointColumn.getChildren().add(score);
 						});
 		layout.setLeft(nameColumn);
 		layout.setRight(pointColumn);
@@ -82,6 +84,10 @@ public class ScoreboardWindow extends Application{
 	private ImmutableMap<String, Integer> getTopPlayer() {
 		// TODO Auto-generated method stub
 		return new ImmutableMap.Builder<String, Integer>().put("fran", 1020).put("lo", 134).put("hola",0).build() ;
+	}
+
+	public Scene getScene() {
+		return scene;
 	}
 
 }

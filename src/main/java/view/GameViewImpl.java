@@ -2,6 +2,11 @@ package main.java.view;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+
+import javax.swing.plaf.ColorUIResource;
+
+import com.google.common.collect.ImmutableMap;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -16,6 +21,7 @@ import main.java.model.Input;
 import main.java.model.Point2D;
 import main.java.model.Shape;
 import main.java.model.Square;
+import main.java.model.SquareColor;
 import main.java.model.Tetromino;
 import main.java.model.TetrominoGenerator;
 
@@ -43,6 +49,23 @@ public class GameViewImpl implements GameView, Displayable {
 	
 	private final List<Input> inputs;
 	
+	private final ColorMapper colorMapper = new ColorMapper() {
+		Map<SquareColor, Color> colors = new ImmutableMap.Builder<SquareColor, Color>()
+				.put(SquareColor.AZURE, Color.AZURE)
+				.put(SquareColor.BLUE, Color.BLUE)
+				.put(SquareColor.GREEN, Color.GREEN)
+				.put(SquareColor.ORANGE, Color.ORANGE)
+				.put(SquareColor.RED, Color.ORANGE)
+				.put(SquareColor.VIOLET, Color.VIOLET)
+				.put(SquareColor.YELLOW, Color.YELLOW)
+				.build();
+
+		@Override
+		public Color map(SquareColor c) {
+			return colors.get(c);
+		}
+	};
+	
 	public GameViewImpl() {
 		this.main = new BorderPane();
 		this.status = new VBox();
@@ -56,7 +79,7 @@ public class GameViewImpl implements GameView, Displayable {
 		Runnable r = () -> {
 			for (int i = 0; i < 20; i++) {
 				List<Square> list = new ArrayList<>();
-				list.add(new Square(5, i, Color.RED));
+				list.add(new Square(5, i, SquareColor.RED));
 				this.updateBoard(list);
 				try {
 					Thread.sleep(1000);
@@ -77,7 +100,7 @@ public class GameViewImpl implements GameView, Displayable {
 		
 		this.next = new Canvas(100,100);
 		this.nextGc = next.getGraphicsContext2D();
-		this.updateNext(Shape.J);
+		//this.updateNext(Shape.J);
 		
 		this.status.getChildren().addAll(next, new Label("Score"), score, new Label("Lines"), lines, new Label("Level"), level);
 		this.main.setCenter(game);
@@ -141,6 +164,7 @@ public class GameViewImpl implements GameView, Displayable {
 	}
 	
 	private void draw(Square square) {
+		System.out.println(square);
 		this.gameGc.setFill(square.getColor());
         this.gameGc.fillRoundRect(square.getCoords().getX() * TILE_LENGTH,
         		square.getCoords().getY() * TILE_LENGTH, TILE_LENGTH, TILE_LENGTH, 10, 10);

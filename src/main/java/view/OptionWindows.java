@@ -20,17 +20,18 @@ import javafx.stage.Stage;
 import java.awt.Toolkit;
 import java.text.NumberFormat;
 
-public class OptionWindows implements Drawable {
+public class OptionWindows implements Displayable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
 	private final BorderPane layout;
-	@Override
-	public Pane getPane() {
+	private Scene goingBackScene,scenary;
+	
+	public Pane getScene() {
 		return layout;
 	}
 
 	
-	public OptionWindows() throws Exception {
+	public OptionWindows(Scene goingBackScene) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
@@ -38,14 +39,15 @@ public class OptionWindows implements Drawable {
 		layout.setCenter(musicZone());
 		//layout.setRight(inputZone());
 		layout.setBottom(bottomZone());
+		this.goingBackScene=goingBackScene;
 		}
 	
 	
 	private Node titleZone() {
-        FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,width/40,height/30);
+        FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,width/40,height/40);
         tPane.setAlignment(Pos.TOP_CENTER);
 		Label title = new Label("OPTIONS");
-		title.getStyleClass().add("title");	
+		title.getStyleClass().addAll("outline","title");	
 		tPane.getChildren().add(title);
 		return tPane;
 	}
@@ -57,16 +59,15 @@ public class OptionWindows implements Drawable {
 		cPane.setOrientation(Orientation.HORIZONTAL);
 		Button credits = new Button("Credits");
 		Button back = new Button("Back");
+		credits.setOnAction(e -> {
+			
+		});
 		cPane.setHgap(width/5);
 		cPane.getChildren().addAll(credits,back);
 		return cPane;
 	}	
-	/*
-	private Node inputZone() {
+
 	
-		return null;
-	}
-	*/
 	private Node musicZone() {
 		final double initValue = 50;
 		GridPane mPane = new GridPane();
@@ -75,7 +76,7 @@ public class OptionWindows implements Drawable {
 		mPane.setHgap(width/40);
 		
 		Label sound= new Label("SOUND");
-		sound.getStyleClass().add("sub-title-label");
+		sound.getStyleClass().addAll("sub-title-label","outline");
 		GridPane.setConstraints(sound, 0, 0);
 		
 		Label soundEffect = new Label("Sound effect");
