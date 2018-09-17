@@ -1,30 +1,23 @@
 package main.java.controller;
-
+import main.java.view.Displayable;
+import main.java.view.GameViewImpl;
 import main.java.model.Tetris;
 
 public class GameLoopImpl implements GameLoop{
 	private static final double frameRate = 1 /60.0;
 
 	private boolean running;
-	private boolean paused = false;
-	double lastKnownTime= System.currentTimeMillis();
+	private boolean paused;
 	final private Tetris game;
-	//private InputHandler iH;
-/*	
- * still not developed TODO
- * 
- * private View view;
- * 
- * 
-*/	
-	GameLoopImpl(Tetris game /*, View view */){
+	final private GameViewImpl view;
+	
+	public GameLoopImpl(Tetris game){
 		this.game = game;
-		//this.view = view; TODO
+		this.view = new GameViewImpl(); 
+		this.paused = false;
 	}
 	
 	public void run() {
-		//double t = 0;			not sure if we need the passed time
-
 		double lastKnownTime= System.currentTimeMillis();
 		while (running)
 		{
@@ -37,11 +30,9 @@ public class GameLoopImpl implements GameLoop{
 				
 				while( elapsed > 0.0) {
 					double delta = Math.min(elapsed, frameRate);
-					/*gameAction = iH.handler();*/
-					game.sendInput(null);
-					game.update(elapsed); 
+					game.sendInput(view.getInputs());
+					game.update(delta); 
 					elapsed -= delta;
-					//t += delta;
 				}
 			 this.renderGame();
 			}	  
@@ -58,24 +49,18 @@ public class GameLoopImpl implements GameLoop{
 	}
 
 	private void gamePaused() {
-		// TODO
+		
 		this.paused=false;
 	}
 
 	private void renderGame() {
-		/*void updateScore(int score);
-		
-		void updateLines(int lines);
-		
-		void updateLevel(int level);
-		*/
+		view.updateScore(game.getScore());
+		view.updateLines(game.getLines());
+		view.updateLevel(game.getCurrentLevel());
+		view.updateBoard(game.getBoard());
+	//	view.updateNext();//TODO
+	//	view.updateHold();//TODO
 	}
-
-	private void inputHandler() {
-		// TODO Auto-generated method stub
-		
-	}
-
 
 	@Override
 	public void start() {
@@ -87,6 +72,10 @@ public class GameLoopImpl implements GameLoop{
 	@Override
 	public void togglePause() {
 		this.paused=!this.paused;
+	}
+	
+	public Displayable getView() {
+		return view;
 	}
 
 }

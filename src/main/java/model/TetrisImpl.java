@@ -55,6 +55,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private int height;
 	private int width;
 	private final AutofillableQueue<Shape> queue;
+	private boolean checkHold = false;
 	
 	/**
 	 * Class constructor.
@@ -355,22 +356,27 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void newTetramino(Tetromino t) {
 		tetramino = t.getAllSquares();
 		initialSquare = tetramino;
+		checkHold = false;
 	}
 	
 	@Override
 	public void hold() {
 		/* Non puo essere richiamata due volte per lo stesso tetramino*/
 		List<Square> list = new ArrayList<>();
-		if(listHold.isEmpty()) {
-			listHold.addAll(initialSquare);
-			/*devo inserire un nuovo tetramino*/
-			/*TODO*/
-			
-		}
-		else {
-			list.addAll(listHold);
-			listHold = tetramino;
-			tetramino = list;
+		if(!checkHold) {
+			checkHold = true;
+			if(listHold.isEmpty()) {
+				listHold.addAll(initialSquare);
+			/*	newTetramino(t);*/
+				/*devo inserire un nuovo tetramino*/
+				/*TODO*/
+				
+			}
+			else {
+				list.addAll(listHold);
+				listHold = tetramino;
+				tetramino = list;
+			}
 		}
 		
 	}
