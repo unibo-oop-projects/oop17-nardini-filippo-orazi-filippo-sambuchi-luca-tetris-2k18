@@ -1,8 +1,16 @@
 package main.java.test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+
 import main.java.model.FileScoreboard;
 import main.java.model.Record;
+import main.java.model.Square;
+import main.java.model.SquareColor;
+import main.java.model.TetrisImpl;
+import main.java.model.Tetromino;
+
 import static org.junit.Assert.*;
 
 public class TestSambu {
@@ -20,7 +28,7 @@ public class TestSambu {
 			return new Pair<>(times,values);
 		} */
 		
-		@org.junit.Test
+	/*	@org.junit.Test
 	    public void testfileScoreboard() {
 	        // Test su fileScoreboard
 			final FileScoreboard fs = new FileScoreboard();
@@ -28,18 +36,18 @@ public class TestSambu {
 			
 			/*fs.writeFile("Giovanni", 10);
 			fs.writeFile("Luca", 20);*/
-			System.out.println(fs.listCurrent().get(0).getName()) , "a");
+			/*System.out.println(fs.listCurrent().get(0).getName()) , "a");
 			assertEquals(fs.listCurrent(), Arrays.asList(new Record("a", 1),new Record("a", 1)));
 			
-	    }	
+	    }*/	
 		
-	/*	@org.junit.Test
+		@org.junit.Test
 	    public void testMoveAndRotate() {
 			final TetrisImpl t = new TetrisImpl(10, 20);
-			final Tetromino t = new TetrominoImpl();
+			/*final Tetromino t = new TetrominoImpl();*/
 			final List<Square> tetromino = new ArrayList<>(Arrays.asList(new Square(4, 0, SquareColor.AZURE) , new Square(5, 0, SquareColor.AZURE) , new Square(6, 0, SquareColor.AZURE) , new Square(7, 0, SquareColor.AZURE))); //pezzo 'I'
 			
-		}*/
+		}
 
 	
 

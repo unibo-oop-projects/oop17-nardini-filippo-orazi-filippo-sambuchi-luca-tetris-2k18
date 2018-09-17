@@ -1,38 +1,74 @@
 package main.java.controller;
+import java.io.*;
+import java.net.URL;
+import javax.sound.sampled.*;
+   
 
-
-
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.Optional;
-
-
-import javafx.scene.media.AudioClip;
-import main.java.controller.GameEvent;
-
-public class Sounds {
-
-	private static Sounds singleton;
-	 private Sounds() {
-	 }
-	 
-	 
-	 public static Sounds getInstance() {
-	        if (Objects.isNull(singleton)) {
-	            singleton = new Sounds();
-	        }
-	        return singleton;
-	 }
-	 
-	 
-	 public Optional<AudioClip> getSound(final GameEvent sound) {
-		 
-	        if (Arrays.asList(GameEvent.values()).contains(sound)) {
-	        	System.out.println("ciao");
-	        	  return Optional.of(new AudioClip(sound.getpath()));
-	        }
-	        return Optional.empty();
-	}
-	 
+public enum Sounds {
+	
+	THEME("src/main/resources/sound/theme.wav"),
+	
+    
+    
+    GAMEOVER("src/main/resources/sound/gameover.wav"),
+    
+    
+    LINE("src/main/resources/sound/line.wav"),
+    
+    
+    MOVE("src/main/resources/sound/move.wav"),
+    
+    
+    ROTATE("src/main/resources/sound/rotate.wav"),
+    
+    
+    TETRIS("src/main/resources/sound/tetris.wav"),
+    
+    
+    DROP("src/main/resources/sound/drop.wav");      
+   
+	
+   public static enum Volume {
+      MUTE, LOW, MEDIUM, HIGH
+   }
+   
+   public static Volume volume = Volume.LOW;
+   
+   
+   private Clip clip;
+   
+   
+   Sounds(String soundFileName) {
+      try {
+         
+    	 File file = new File(soundFileName);
+         AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(file.toURI().toURL());
+         clip = AudioSystem.getClip();
+         clip.open(audioInputStream);
+      } catch (UnsupportedAudioFileException e) {
+         e.printStackTrace();
+      } catch (IOException e) {
+         e.printStackTrace();
+      } catch (LineUnavailableException e) {
+         e.printStackTrace();
+      }
+   }
+   
+   // Play or stop the sounds
+   public void playSound() {
+      if (volume != Volume.MUTE) {
+         clip.setFramePosition(0); 
+         clip.start();     
+      }
+   }
+   
+   
+   public void stopSound() {
+	   clip.stop();
+   }
+   
+   // pre-load all the sound files.
+   static public void init() {
+      values(); // calls the constructor 
+   }
 }
-
