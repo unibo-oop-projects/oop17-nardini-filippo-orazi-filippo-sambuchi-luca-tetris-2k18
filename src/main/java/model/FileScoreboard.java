@@ -10,7 +10,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 
 import java.util.ArrayList;
-
+import java.util.Collections;
 import java.util.List;
 
 
@@ -23,7 +23,7 @@ public class FileScoreboard {
 	private final static int NUMBEROFROWS = 10;
 	
 	public FileScoreboard() {
-		list = new ArrayList<>();
+		list = new ArrayList<>(Collections.EMPTY_LIST);
 		readFile();
 	}
 	
@@ -52,7 +52,7 @@ public class FileScoreboard {
 	}
 	
 	private void readFile(){
-		File f = new File(path);
+		File f = new File(PATH);
 		String name;
 		String score;
 		try(BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f)))){

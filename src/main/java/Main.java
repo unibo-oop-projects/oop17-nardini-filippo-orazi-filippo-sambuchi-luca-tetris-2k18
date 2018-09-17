@@ -1,4 +1,5 @@
 package main.java;
+
 import javafx.application.Application;
 import main.java.view.MainApplication;
 

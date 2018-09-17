@@ -167,9 +167,13 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the queue.
 	 */
 	@Override
-	public List<Shape> getNext() {
-		// TODO Auto-generated method stub
-		return null;
+	public List<Square> getNext() {
+		/*tetramino = generator.newTetromino(position, shape);*/
+		initialSquare = tetramino;
+		checkHold = false;
+				if(checkTouch(tetramino)) {
+					gameOver=true;
+				}
 	}
 
 	/**
@@ -347,14 +351,6 @@ public class TetrisImpl implements Tetris, Controllable {
 		return map;
 	}
 	
-	public void newTetramino() {
-		/*tetramino = generator.newTetromino(position, shape);*/
-		initialSquare = tetramino;
-		checkHold = false;
-				if(checkTouch(tetramino)) {
-					gameOver=true;
-				}
-	}
 	
 	private void hold() {
 		List<Square> list = new ArrayList<>();
