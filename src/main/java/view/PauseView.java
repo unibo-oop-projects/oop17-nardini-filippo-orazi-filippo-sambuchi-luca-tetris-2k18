@@ -1,31 +1,38 @@
 package main.java.view;
 
-import java.awt.Toolkit;
+import static main.java.view.Dimensions.HEIGHT;
+import static main.java.view.Dimensions.WIDTH;
 
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class PauseView implements Displayable{
-	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
-	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
-	
+	private Scene scene;
 	public PauseView(Stage stage){
 		VBox layout = new VBox();
-		layout.setSpacing(height/4);
+		layout.setAlignment(Pos.CENTER);
+		layout.setSpacing(HEIGHT.getValue()/4);
 		Button exit = new Button("Exit Game");
 		exit.setOnAction(e -> {
-			Displayable mainMenu = new MainWindow();		
+			Displayable mainMenu = new MainWindows(stage);		
 			stage.setScene(mainMenu.getScene());
 		});
 		
 		Button resume = new Button("Resume Game");
-	/*	resume.setOnAction(e -> {
+	/*	resume.setOnAction(e -> 
 		}
-*/	}
+	*/	
+		layout.getChildren().addAll(resume,exit);
+		layout.getStyleClass().add("-fx-background-color: rgba(0,0,0,1)");
+		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());
+		scene.getStylesheets().add("style.css");
+	}
+	
 	public Scene getScene() {
-		return null;
+		return scene;
 	}
 
 }

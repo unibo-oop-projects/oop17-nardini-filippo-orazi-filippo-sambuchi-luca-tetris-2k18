@@ -15,8 +15,7 @@ import static main.java.view.Dimensions.*;
 import javafx.scene.Node;
 
 public class MainWindows implements Displayable {
-	/*private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
-	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;*/	
+	
 	private final BorderPane layout;
 	private Stage stage;
 	private Scene scene;

@@ -1,6 +1,9 @@
 package main.java.view;
+
+
 import java.awt.Toolkit;
 import java.text.NumberFormat;
+
 
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
@@ -10,15 +13,23 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+
+
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+
+
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
+
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
 import static main.java.view.Dimensions.*;
-import java.awt.Toolkit;
 import java.text.NumberFormat;
+
 
 
 public class OptionWindows implements Displayable {
@@ -37,7 +48,6 @@ public class OptionWindows implements Displayable {
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
 		layout.setCenter(musicZone());
-		//layout.setRight(inputZone());
 		layout.setBottom(bottomZone());
 		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");
