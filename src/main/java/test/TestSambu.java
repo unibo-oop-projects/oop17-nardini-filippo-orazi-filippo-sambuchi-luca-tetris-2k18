@@ -2,14 +2,19 @@ package main.java.test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import com.sun.prism.paint.Color;
+
 import main.java.model.FileScoreboard;
 import main.java.model.Record;
 import main.java.model.Square;
+import main.java.model.SquareColor;
 import main.java.model.TetrisImpl;
+import main.java.model.TetrominoImpl;
 
 public class TestSambu {
 		
@@ -40,7 +45,8 @@ public class TestSambu {
 		@org.junit.Test
 	    public void testMoveAndRotate() {
 			final TetrisImpl t = new TetrisImpl(10, 20);
-			final List<Square> tetromino = t.getNext();
+			final Tetromino t = new TetrominoImpl();
+			final List<Square> tetromino = new ArrayList<>(Arrays.asList(new Square(4, 0, SquareColor.AZURE) , new Square(5, 0, SquareColor.AZURE) , new Square(6, 0, SquareColor.AZURE) , new Square(7, 0, SquareColor.AZURE))); //pezzo 'I'
 			
 		}
 
