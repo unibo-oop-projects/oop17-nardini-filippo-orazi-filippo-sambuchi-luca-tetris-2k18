@@ -25,6 +25,7 @@ public class FileScoreboard {
 	public FileScoreboard() {
 		list = new ArrayList<Record>(Collections.emptyList());
 		readFile();
+		System.out.println(list.toString());
 	}
 	
 	public void writeFile(String namePlayer , Integer score) {

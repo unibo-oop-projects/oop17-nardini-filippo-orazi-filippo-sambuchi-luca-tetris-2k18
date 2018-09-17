@@ -1,27 +1,17 @@
 package main.java.view;
 
 import java.awt.Toolkit;
-import java.io.File;
-import java.nio.file.Paths;
-import java.util.Map;
-import java.util.stream.Stream;
 
-import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.stage.Window;
 import main.java.model.FileScoreboard;
 
 
@@ -47,10 +37,8 @@ public class ScoreboardWindow {
 		exitBot();
 		playerPoint();
 		this.scene = new Scene(layout, width, height);
-		file = new FileScoreboard();
+		this.file = new FileScoreboard();
 		scene.getStylesheets().add("style.css");
-		stage.setScene(scene);
-		stage.show();
 	}
 	
 	private void exitBot() {

@@ -1,11 +1,16 @@
 package main.java.model;
 
 public class TetrominoGenerator {
-	public Tetromino newTetromino(Point2D position,Shape shape) throws IllegalStateException{
+	private int width;
+	public TetrominoGenerator(int width){
+		this.width = width;
+	}
+	
+	public Tetromino newTetromino(Shape shape) throws IllegalStateException{
 		switch(shape) {
 		case I:
 			return new TetrominoImpl.Builder()
-						.addPosition(position)
+						.addPosition(new Point2D(width/2-2, -1))
 						.addShape(shape)
 						.addColor(SquareColor.BLUE)
 						.addPoint(new Point2D (0,1))
@@ -15,7 +20,7 @@ public class TetrominoGenerator {
 						.build();
 		case L:
 			return new TetrominoImpl.Builder()
-						.addPosition(position)
+						.addPosition(new Point2D(width/2-1, 0))
 						.addShape(shape)
 						.addColor(SquareColor.ORANGE)
 						.addPoint(new Point2D (1,0))
@@ -25,7 +30,7 @@ public class TetrominoGenerator {
 						.build();
 		case J:
 			return new TetrominoImpl.Builder()
-						.addPosition(position)
+						.addPosition(new Point2D(width/2-1, 0))
 						.addShape(shape)
 						.addColor(SquareColor.BLUE)
 						.addPoint(new Point2D (1,0))
@@ -35,7 +40,7 @@ public class TetrominoGenerator {
 						.build();
 		case O:
 			return new TetrominoImpl.Builder()
-						.addPosition(position)
+						.addPosition(new Point2D(width/2-1, 0))
 						.addShape(shape)
 						.addColor(SquareColor.YELLOW)
 						.addPoint(new Point2D (0,0))
@@ -45,7 +50,7 @@ public class TetrominoGenerator {
 						.build();
 		case S:
 			return new  TetrominoImpl.Builder()
-						.addPosition(position)
+						.addPosition(new Point2D(width/2-1, 0))
 						.addShape(shape)
 						.addColor(SquareColor.GREEN)
 						.addPoint(new Point2D (0,1))
@@ -55,7 +60,7 @@ public class TetrominoGenerator {
 						.build();
 		case Z:
 			return new TetrominoImpl.Builder()
-						.addPosition(position)
+						.addPosition(new Point2D(width/2-1, 0))
 						.addShape(shape)
 						.addColor(SquareColor.RED)
 						.addPoint(new Point2D (0,0))
@@ -65,7 +70,7 @@ public class TetrominoGenerator {
 						.build();
 		case T:
 			return new TetrominoImpl.Builder()
-						.addPosition(position)
+						.addPosition(new Point2D(width/2-1, 0))
 						.addShape(shape)
 						.addColor(SquareColor.VIOLET)
 						.addPoint(new Point2D (0,1))
@@ -78,3 +83,5 @@ public class TetrominoGenerator {
 		}
 	}
 }
+
+
