@@ -21,7 +21,7 @@ public enum GameEvent {
 	       TETRIS("/main/resources/tetris.mp3"),
 	       
 	       
-	       THEME("/main/resources/theme.mp3");
+	       THEME("/oop17-tetris-2k18/src/main/resources/sound/theme.mp3");
 	       
 	       
 	       

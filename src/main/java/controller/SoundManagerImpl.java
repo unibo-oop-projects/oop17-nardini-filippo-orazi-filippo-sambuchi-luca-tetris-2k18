@@ -20,12 +20,12 @@ public class SoundManagerImpl implements SoundManager{
 	private float volume ;
 	private final Clip clip ;
 	private GameEvent action;
-    private  final FloatControl control ;
+  /*  private  final FloatControl control ;*/
 		
 	
 	public SoundManagerImpl() throws LineUnavailableException {
 		clip = AudioSystem.getClip();
-		control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+	/*	control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);*/
 	}
 	
 	
@@ -33,9 +33,9 @@ public class SoundManagerImpl implements SoundManager{
 	public void playSound(GameEvent action) {
 		
 		  this.action = action;
-		  if (Sounds.getInstance().getSound(action).isPresent()) {
+		 /* if (Sounds.getInstance().getSound(action).isPresent()) {*/
               Sounds.getInstance().getSound(action).get().play();
-		  }
+		/*  }*/
 		
 	}
 
@@ -46,10 +46,10 @@ public class SoundManagerImpl implements SoundManager{
 
 	@Override
 	public void setVolume(float volume) {
-		 float range = control.getMaximum() - control.getMinimum();
+		/* float range = control.getMaximum() - control.getMinimum();
 		 float effectiveVolume = (range * volume) + control.getMinimum();
 		 control.setValue(effectiveVolume);
-		 this.volume = effectiveVolume;
+		 this.volume = effectiveVolume;*/
 		
 	}
 
@@ -74,6 +74,9 @@ public class SoundManagerImpl implements SoundManager{
          clip.open(ais);
          clip.loop(Clip.LOOP_CONTINUOUSLY);
      }
+
+
+	
 
   /*  public void theme() {
     	final Task theme = new Task() {

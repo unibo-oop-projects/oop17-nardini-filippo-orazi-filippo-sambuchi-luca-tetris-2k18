@@ -2,7 +2,9 @@ package main.java.view;
 import javafx.application.Application;
 
 import javafx.stage.Stage;
-
+import main.java.controller.SoundManager;
+import main.java.controller.SoundManagerImpl;
+import static main.java.controller.GameEvent.*;
 
 public class MainApplication extends Application {
 	
@@ -10,6 +12,9 @@ public class MainApplication extends Application {
 	public void start(final Stage stage) throws Exception {
 
 
+		SoundManager s = new SoundManagerImpl();
+		s.playSound(THEME);
+		
 
 		Displayable mainWindows = new MainWindows(stage);
 		stage.setScene(mainWindows.getScene());
