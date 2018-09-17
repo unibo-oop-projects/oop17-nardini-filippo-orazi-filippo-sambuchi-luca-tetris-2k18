@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.plaf.ColorUIResource;
-
 import com.google.common.collect.ImmutableMap;
 
 import javafx.geometry.Pos;
@@ -17,6 +15,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.stage.Stage;
 import main.java.controller.GameLoop;
 import main.java.model.Input;
 import main.java.model.Point2D;
@@ -28,6 +27,7 @@ import main.java.model.TetrominoGenerator;
 
 public class GameViewImpl implements GameView, Displayable {
 	
+	private final Stage stage;
 	private final BorderPane main;
 	private final VBox status;
 	private final VBox status_left;
@@ -71,7 +71,8 @@ public class GameViewImpl implements GameView, Displayable {
 	
 	private final GameLoop gameLoop;
 	
-	public GameViewImpl(GameLoop gameLoop) {
+	public GameViewImpl(Stage stage, GameLoop gameLoop) {
+		this.stage = stage;
 		this.gameLoop = gameLoop;
 		this.main = new BorderPane();
 		this.status = new VBox();
@@ -198,6 +199,7 @@ public class GameViewImpl implements GameView, Displayable {
 		switch(e.getCode()) {
 		case ESCAPE:
 			this.gameLoop.togglePause();
+			this.pause();
 			break;
 		case LEFT:
 			inputs.add(Input.MOVE_LEFT);
@@ -228,6 +230,10 @@ public class GameViewImpl implements GameView, Displayable {
 			break;
 		default:
 		}
+	}
+	
+	private void pause() {
+		
 	}
 
 }
