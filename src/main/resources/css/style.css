@@ -8,7 +8,7 @@
 }
 
 .button:hover{
-	-fx-effect: dropshadow(three-pass-box,yellow, 10,0,0,0)
+	-fx-effect: dropshadow(three-pass-box,yellow, 20,1,0,0)
 	}
 
 .root{
@@ -26,7 +26,7 @@
 }
 
 .title{
-	-fx-text-fill: #FFD30F;
+	-fx-text-fill: white;
 	-fx-font-size: 90;
 	-fx-font-weight: bold;	
 }
@@ -34,7 +34,7 @@
 
 .outline.label .text{
 	-fx-stroke: black;
-    -fx-stroke-width: 1;
+    -fx-stroke-width: 2;
 }
 
 
