@@ -14,14 +14,15 @@ public class MainApplication extends Application {
 	@Override
 	public void start(final Stage stage) throws Exception {
 
-		Drawable option = new MainWindows();
+/*		Drawable option = new MainWindows();
 		Scene scene = new Scene(option.getPane(), width, height);
 		
 		scene.getStylesheets().add("style.css"); //TODO
 
 
 		stage.setScene(scene);
-/*=======
+		*/
+
 		Button b = new Button("Press me");
 		b.setOnMousePressed(event -> {
 			GameViewImpl gameView = new GameViewImpl();
@@ -30,7 +31,6 @@ public class MainApplication extends Application {
 			stage.setScene(scene);
 		});
 		stage.setScene(new Scene(b, width, height));
->>>>>>> 4e03a73bf7b4f95c8a98f19da1f62af48eb6d52c*/
 		stage.show();
 
 	}
