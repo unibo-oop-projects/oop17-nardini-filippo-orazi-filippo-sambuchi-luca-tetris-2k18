@@ -28,7 +28,7 @@ public class OptionWindows implements Displayable {
 	private Stage stage;
 	
 	
-	public Scene getScene(double width, double height) {
+	public Scene getScene() {
 		return scene;
 	}
 	
@@ -60,9 +60,13 @@ public class OptionWindows implements Displayable {
 		Button credits = new Button("Credits");
 		Button back = new Button("Back");
 		credits.setOnAction(e -> {
-	/*		CreditScene credits = new CreditsScene(stage);
-		stage.setScene(credits.getScene());
+	/*		Displayable credits = new CreditsScene(stage);
+			stage.setScene(credits.getScene());
 	*/		
+		});
+		back.setOnAction(e -> {
+			Displayable mainMenu = new MainScene();
+			stage.setScene(mainMenu.getScene());
 		});
 		cPane.setHgap(width/5);
 		cPane.getChildren().addAll(credits,back);
