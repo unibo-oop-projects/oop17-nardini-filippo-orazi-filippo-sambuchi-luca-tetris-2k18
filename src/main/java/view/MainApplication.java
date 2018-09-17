@@ -1,31 +1,28 @@
 package main.java.view;
-
-import java.awt.Toolkit;
-
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
+
 import javafx.stage.Stage;
 
+
 public class MainApplication extends Application {
-	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
-	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
 	
 	@Override
 	public void start(final Stage stage) throws Exception {
 
 
-		Drawable mainWindows = new MainWindows(stage);
-		Scene scene = new Scene(mainWindows.getPane(), width, height);
+		Displayable mainWindows = new MainWindows(stage);
+		stage.setScene(mainWindows.getScene());
+		
+		stage.getScene().getStylesheets().add("style.css");
 
-		Displayable mainScene = new OptionWindows();
-		Scene scene = new Scene(option.getPane(), width, height);
+		/*Displayable mainScene = new OptionWindows();
+		Scene scene1 = new Scene(.getPane(), width, height);*/
 
 		
-		scene.getStylesheets().add("style.css"); //TODO
+	
 
 
-		stage.setScene(scene);
+	
 /*=======
 		Button b = new Button("Press me");
 		b.setOnMousePressed(event -> {

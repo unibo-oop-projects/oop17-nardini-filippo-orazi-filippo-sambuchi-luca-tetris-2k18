@@ -7,20 +7,20 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 import java.awt.Toolkit;
-import java.util.ArrayList;
-import java.util.List;
+
+import static main.java.view.Dimensions.*;
 import javafx.scene.Node;
 
-public class MainWindows implements Drawable {
-	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight();	
-	private List<Button> buttonsList ;
+public class MainWindows implements Displayable {
+	/*private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
+	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;*/	
 	private final BorderPane layout;
 	private Stage stage;
+	private Scene scene;
+	
 	public MainWindows(Stage stage) {
 		this.stage = stage;
 		layout = new BorderPane();
@@ -30,13 +30,10 @@ public class MainWindows implements Drawable {
 		layout.setCenter(centerZone());
 		//layout.setRight(inputZone());
 		layout.setBottom(null);
+		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());
+		scene.getStylesheets().add("style.css");
 	}
 	
-	@Override
-	public Pane getPane() {
-		// TODO Auto-generated method stub
-		return layout;
-	}
 
 	public Node centerZone() {
 
@@ -45,43 +42,58 @@ public class MainWindows implements Drawable {
 		cPane.setAlignment(Pos.CENTER);
 		cPane.setVgap(25);
 		
-		buttonsList = new ArrayList<>();
-		buttonsList.add(new Button("SINGLE PLAYER"));
-		buttonsList.add(new Button("HIGHSCORE"));
-		buttonsList.add(new Button("OPTIONS"));
-		buttonsList.add(new Button("EXIT"));
-		buttonsList.get(1).setOnAction(e -> {
+		Button singlePlayer = new Button("SINGLE PLAYER");
+		Button highscore = new Button("HIGHSCORE");
+		Button options = new Button("OPTIONS");
+		Button exit = new Button("EXIT");
+		
+		highscore.setOnAction(e -> {
 			 Stage scoreBoard = new Stage();
 			 scoreBoard.setTitle("Score board");
 			 ScoreboardWindow scoreB= new ScoreboardWindow(scoreBoard);	
 			 scoreBoard.setScene(scoreB.getScene());
 			 scoreBoard.show();
 		});
-		for(int i=0 ; i< buttonsList.size() ; i++) {
-			buttonsList.get(i).getStyleClass().add("buttonsMenu");
-		}
-		buttonsList.get(2).setOnAction(e -> {
+		
+		options.setOnAction(e -> {
 			try {
-				stage.setScene(new OptionWindows().getScene(width, height));
+				stage.setScene(new OptionWindows(stage).getScene());
 			} catch (Exception e1) {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
 			}
 		}) ;
-		buttonsList.forEach(b -> cPane.getChildren().add(b));
 		
+		exit.setOnAction(e -> {
+			System.exit(1);
+		});
+		
+		singlePlayer.getStyleClass().add("buttonsMenu");
+		highscore.getStyleClass().add("buttonsMenu");
+		options.getStyleClass().add("buttonsMenu");
+		exit.getStyleClass().add("buttonsMenu");
+		
+		
+		
+		cPane.getChildren().addAll(singlePlayer , highscore , options , exit);
 		
 		return cPane;
 	}
 	
 	
 	public Node titleZone() {
-		    FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,width/40,height/30);
+		    FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,WIDTH.getValue()/40,HEIGHT.getValue()/30);
 	        tPane.setAlignment(Pos.TOP_CENTER);
 			Label title = new Label("TETRIS");
 			title.getStyleClass().add("mainTitle");	
 			tPane.getChildren().add(title);
 			return tPane;
+	}
+
+	@Override
+	public Scene getScene() {
+		// TODO Auto-generated method stub
+		return scene;
 	}
 	
 
