@@ -2,12 +2,15 @@ package main.java.view;
 import javafx.application.Application;
 
 import javafx.stage.Stage;
-import main.java.controller.GameLoopImpl;
-import main.java.controller.SoundManager;
 import main.java.controller.SoundManagerImpl;
-import static main.java.controller.GameEvent.*;
+import main.java.controller.Sounds;
 
-import javax.sound.sampled.LineUnavailableException;
+import static main.java.controller.Sounds.*;
+
+import java.util.Arrays;
+import java.util.concurrent.TimeUnit;
+
+
 
 public class MainApplication extends Application {
 	
@@ -16,12 +19,14 @@ public class MainApplication extends Application {
 
 /*
 		Displayable option = new PauseView(stage);*/
-/*
 
-		SoundManager s = new SoundManagerImpl();
-		s.playSound(THEME);
 		
-*/
+		Sounds.init();
+		SoundManagerImpl sm = new SoundManagerImpl();
+		sm.playAllSounds(Arrays.asList(THEME));
+		
+	
+
 	
 		Displayable mainWindows = new MainWindows(stage);
 		stage.setScene(mainWindows.getScene());
