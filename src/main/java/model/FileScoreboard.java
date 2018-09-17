@@ -18,18 +18,17 @@ import java.util.List;
 
 public class FileScoreboard {
 
-	private  String path;
+	private final static String PATH = "scoreboard.txt";
 	private List<Record> list ;
 	private final static int NUMBEROFROWS = 10;
 	
-	public FileScoreboard(String path) {
-		this.path = path;
+	public FileScoreboard() {
 		list = new ArrayList<>();
 		readFile();
 	}
 	
 	public void writeFile(String namePlayer , Integer score) {
-		File f = new File(path);
+		File f = new File(PATH);
 		list.add(new Record(namePlayer , score));
 		if(list.size() >= NUMBEROFROWS) {
 			list.remove(list.size());
