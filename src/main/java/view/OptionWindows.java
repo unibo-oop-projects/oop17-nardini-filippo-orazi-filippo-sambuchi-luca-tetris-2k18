@@ -1,5 +1,7 @@
 package main.java.view;
-import javafx.application.Application;
+import java.awt.Toolkit;
+import java.text.NumberFormat;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -8,31 +10,25 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
-
-import java.awt.Toolkit;
-import java.text.NumberFormat;
 
 public class OptionWindows implements Displayable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
 	private final BorderPane layout;
-	private Scene scene;
-	private Stage stage;
+	private final Scene scene;
+	private final Stage stage;
 	
 	
 	public Scene getScene() {
 		return scene;
 	}
 	
-	public OptionWindows(Stage stage) throws Exception {
+	public OptionWindows(final Stage stage) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
@@ -40,6 +36,7 @@ public class OptionWindows implements Displayable {
 		//layout.setRight(inputZone());
 		layout.setBottom(bottomZone());
 		scene = new Scene(layout,width,height);
+		this.stage = stage;
 	}
 	
 	
@@ -65,8 +62,8 @@ public class OptionWindows implements Displayable {
 	*/		
 		});
 		back.setOnAction(e -> {
-			Displayable mainMenu = new MainScene();
-			stage.setScene(mainMenu.getScene());
+//			Displayable mainMenu = new Mainwindow();
+//			stage.setScene(mainMenu.getScene());
 		});
 		cPane.setHgap(width/5);
 		cPane.getChildren().addAll(credits,back);

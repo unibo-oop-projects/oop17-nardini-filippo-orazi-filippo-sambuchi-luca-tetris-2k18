@@ -14,13 +14,9 @@ public class MainApplication extends Application {
 	@Override
 	public void start(final Stage stage) throws Exception {
 
-		Displayable mainScene = new OptionWindows();
-		Scene scene = new Scene(option.getPane(), width, height);
-		
-		scene.getStylesheets().add("style.css"); //TODO
-
-
-		stage.setScene(scene);
+		Displayable option = new OptionWindows(stage);
+		stage.setScene(option.getScene());
+		stage.getScene().getStylesheets().add("style.css");
 /*=======
 		Button b = new Button("Press me");
 		b.setOnMousePressed(event -> {
