@@ -24,23 +24,23 @@ public class OptionWindows implements Displayable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
 	private final BorderPane layout;
-	private Scene goingBackScene,scenary;
+	private Scene scene;
+	private Stage stage;
 	
-	public Pane getScene() {
-		return layout;
+	
+	public Scene getScene(double width, double height) {
+		return scene;
 	}
-
 	
-	public OptionWindows(Scene goingBackScene) throws Exception {
+	public OptionWindows(Stage stage) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
-	
 		layout.setCenter(musicZone());
 		//layout.setRight(inputZone());
 		layout.setBottom(bottomZone());
-		this.goingBackScene=goingBackScene;
-		}
+		scene = new Scene(layout,width,height);
+	}
 	
 	
 	private Node titleZone() {
@@ -60,7 +60,9 @@ public class OptionWindows implements Displayable {
 		Button credits = new Button("Credits");
 		Button back = new Button("Back");
 		credits.setOnAction(e -> {
-			
+	/*		CreditScene credits = new CreditsScene(stage);
+		stage.setScene(credits.getScene());
+	*/		
 		});
 		cPane.setHgap(width/5);
 		cPane.getChildren().addAll(credits,back);
@@ -115,5 +117,8 @@ public class OptionWindows implements Displayable {
 		
 		return mPane;
 	}
+
+
+
 
 }
