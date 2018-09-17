@@ -1,6 +1,9 @@
 package main.java.view;
+
+
 import java.awt.Toolkit;
 import java.text.NumberFormat;
+
 
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
@@ -10,13 +13,27 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+
+
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+
+
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
+
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
+<<<<<<< HEAD
 import static main.java.view.Dimensions.*;
+=======
+
+import static main.java.view.Dimensions.*;
+import java.text.NumberFormat;
+>>>>>>> fe9f08f56df2afceb6c866392024e865c1a432ee
 
 
 
