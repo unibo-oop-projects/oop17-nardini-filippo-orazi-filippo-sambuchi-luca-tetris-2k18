@@ -12,19 +12,18 @@ public class MainApplication extends Application {
 
 		Displayable mainWindows = new MainWindows(stage);
 		stage.setScene(mainWindows.getScene());
+
+/*		Drawable option = new MainWindows();
+		Scene scene = new Scene(option.getPane(), width, height);
+>>>>>>> eab8792a9ce3d22f03bc4d1c852675ce8ac4108c
 		
 		stage.getScene().getStylesheets().add("style.css");
 
 		/*Displayable mainScene = new OptionWindows();
 		Scene scene1 = new Scene(.getPane(), width, height);*/
 
-		
-	
 
-
-	
-/*=======
-		Button b = new Button("Press me");
+	/*	Button b = new Button("Press me");
 		b.setOnMousePressed(event -> {
 			GameViewImpl gameView = new GameViewImpl();
 			Scene scene = gameView.getScene(width, height);
@@ -32,8 +31,7 @@ public class MainApplication extends Application {
 			stage.setScene(scene);
 		});
 		stage.setScene(new Scene(b, width, height));
->>>>>>> 4e03a73bf7b4f95c8a98f19da1f62af48eb6d52c*/
-		stage.show();
+		stage.show();*/
 
 	}
 

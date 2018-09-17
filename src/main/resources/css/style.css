@@ -66,14 +66,17 @@
 
 .game-label {
     -fx-border-width: 5;
-    -fx-border-color: yellow;
-    -fx-background-color: white;
-    -fx-text-fill:  black;
+    -fx-border-color: orange;
+    -fx-background-color: black;
+    -fx-text-fill:  white;
     
     -fx-padding: 40 50;
+    -fx-min-width: 200;
+    -fx-alignment: center;
 }
 
 .game-status {
     -fx-spacing: 40;
     -fx-alignment: center;
+    -fx-padding: 50;
 }

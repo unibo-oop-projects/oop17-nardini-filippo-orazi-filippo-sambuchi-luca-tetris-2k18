@@ -2,6 +2,11 @@ package main.java.view;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+
+import javax.swing.plaf.ColorUIResource;
+
+import com.google.common.collect.ImmutableMap;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -16,6 +21,7 @@ import main.java.model.Input;
 import main.java.model.Point2D;
 import main.java.model.Shape;
 import main.java.model.Square;
+import main.java.model.SquareColor;
 import main.java.model.Tetromino;
 import main.java.model.TetrominoGenerator;
 
@@ -23,6 +29,7 @@ public class GameViewImpl implements GameView, Displayable {
 	
 	private final BorderPane main;
 	private final VBox status;
+	private final VBox status_left;
 	
 	private final Canvas game;
 	private final GraphicsContext gameGc;
@@ -37,17 +44,40 @@ public class GameViewImpl implements GameView, Displayable {
 	
 	private final Canvas next;
 	private final GraphicsContext nextGc;
-	private static final int SIDE_TILE_LENGTH = 45;
-	private static final int SIDE_HEIGHT = 20;
-	private static final int SIDE_WIDTH = 10;
+	private final Canvas hold;
+	private final GraphicsContext holdGc;
+	private static final int SIDE_TILE_LENGTH = 20;
+	private static final int SIDE_HEIGHT = 4;
+	private static final int SIDE_WIDTH = 4;
+
 	
 	private final List<Input> inputs;
+	
+	private final ColorMapper colorMapper = new ColorMapper() {
+		Map<SquareColor, Color> colors = new ImmutableMap.Builder<SquareColor, Color>()
+				.put(SquareColor.AZURE, Color.AZURE)
+				.put(SquareColor.BLUE, Color.BLUE)
+				.put(SquareColor.GREEN, Color.GREEN)
+				.put(SquareColor.ORANGE, Color.ORANGE)
+				.put(SquareColor.RED, Color.RED)
+				.put(SquareColor.VIOLET, Color.VIOLET)
+				.put(SquareColor.YELLOW, Color.YELLOW)
+				.build();
+
+		@Override
+		public Color map(SquareColor c) {
+			return colors.get(c);
+		}
+	};
 	
 	public GameViewImpl() {
 		this.main = new BorderPane();
 		this.status = new VBox();
 		this.status.getStyleClass().add("game-status");
 		this.status.setAlignment(Pos.CENTER);
+		this.status_left = new VBox();
+		this.status_left.getStyleClass().add("game-status");
+		
 		this.game = new Canvas(WIDTH * TILE_LENGTH, HEIGHT * TILE_LENGTH);
 		this.gameGc = game.getGraphicsContext2D();
 		this.gameGc.setFill(BG_COLOR);
@@ -56,10 +86,13 @@ public class GameViewImpl implements GameView, Displayable {
 		Runnable r = () -> {
 			for (int i = 0; i < 20; i++) {
 				List<Square> list = new ArrayList<>();
-				list.add(new Square(5, i, Color.RED));
+				list.add(new Square(5, i, SquareColor.RED));
+				list.add(new Square(4, i, SquareColor.RED));
+				list.add(new Square(3, i, SquareColor.RED));
+				list.add(new Square(2, i, SquareColor.RED));
 				this.updateBoard(list);
 				try {
-					Thread.sleep(1000);
+					Thread.sleep(500);
 				} catch (InterruptedException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
@@ -68,20 +101,25 @@ public class GameViewImpl implements GameView, Displayable {
 		};
 		new Thread(r).start();
 		///////////////////////////////////
-		this.score = new Label("EEEEEEEEEEE");
+		this.score = new Label("10");
 		this.score.getStyleClass().add("game-label");
-		this.lines = new Label("IIIIIIIII");
+		this.lines = new Label("1000000");
 		this.lines.getStyleClass().add("game-label");
-		this.level = new Label("AAAAAAAAA");
+		this.level = new Label("9");
 		this.level.getStyleClass().add("game-label");
 		
-		this.next = new Canvas(100,100);
+		this.next = new Canvas(SIDE_WIDTH * SIDE_TILE_LENGTH, SIDE_HEIGHT * SIDE_TILE_LENGTH);
 		this.nextGc = next.getGraphicsContext2D();
-		this.updateNext(Shape.J);
+		this.hold = new Canvas(SIDE_WIDTH * SIDE_TILE_LENGTH, SIDE_HEIGHT * SIDE_TILE_LENGTH);
+		this.holdGc = hold.getGraphicsContext2D();
+		this.updateHold(Shape.I);
+		this.updateNext(Shape.O);
 		
-		this.status.getChildren().addAll(next, new Label("Score"), score, new Label("Lines"), lines, new Label("Level"), level);
+		this.status.getChildren().addAll(new Label("Next"), next, new Label("Score"), score, new Label("Lines"), lines, new Label("Level"), level);
+		this.status_left.getChildren().add(hold);
 		this.main.setCenter(game);
 		this.main.setRight(status);
+		this.main.setLeft(status_left);
 		
 		this.inputs = new ArrayList<>();
 	}
@@ -124,12 +162,12 @@ public class GameViewImpl implements GameView, Displayable {
 	}
 
 	@Override
-	public void updateNext(Shape next) {
+	public void updateNext(Shape shape) {
 		this.nextGc.setFill(BG_COLOR);
 		this.nextGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
-		Tetromino t = new TetrominoGenerator().newTetromino(new Point2D(3,3), Shape.J);
+		Tetromino t = new TetrominoGenerator().newTetromino(new Point2D(1, 1), shape);
 		t.getAllSquares().forEach(s -> {
-			this.nextGc.setFill(s.getColor());
+			this.nextGc.setFill(colorMapper.map(s.getColor()));
 			this.nextGc.fillRoundRect(s.getCoords().getX() * SIDE_TILE_LENGTH,
         		s.getCoords().getY() * SIDE_TILE_LENGTH, SIDE_TILE_LENGTH, SIDE_TILE_LENGTH, 10, 10);
 		});
@@ -137,11 +175,19 @@ public class GameViewImpl implements GameView, Displayable {
 
 	@Override
 	public void updateHold(Shape shape) {
-
+		this.holdGc.setFill(BG_COLOR);
+		this.holdGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
+		Tetromino t = new TetrominoGenerator().newTetromino(new Point2D(1, 1), shape);
+		t.getAllSquares().forEach(s -> {
+			this.holdGc.setFill(colorMapper.map(s.getColor()));
+			this.holdGc.fillRoundRect(s.getCoords().getX() * SIDE_TILE_LENGTH,
+        		s.getCoords().getY() * SIDE_TILE_LENGTH, SIDE_TILE_LENGTH, SIDE_TILE_LENGTH, 10, 10);
+		});
 	}
 	
 	private void draw(Square square) {
-		this.gameGc.setFill(square.getColor());
+		System.out.println(square);
+		this.gameGc.setFill(colorMapper.map(square.getColor()));
         this.gameGc.fillRoundRect(square.getCoords().getX() * TILE_LENGTH,
         		square.getCoords().getY() * TILE_LENGTH, TILE_LENGTH, TILE_LENGTH, 10, 10);
     }
