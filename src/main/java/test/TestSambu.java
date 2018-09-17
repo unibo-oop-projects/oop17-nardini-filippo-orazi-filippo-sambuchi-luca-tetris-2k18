@@ -1,20 +1,9 @@
 package main.java.test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
-import com.sun.prism.paint.Color;
-
 import main.java.model.FileScoreboard;
 import main.java.model.Record;
-import main.java.model.Square;
-import main.java.model.SquareColor;
-import main.java.model.TetrisImpl;
-import main.java.model.TetrominoImpl;
+import static org.junit.Assert.*;
 
 public class TestSambu {
 		
@@ -33,22 +22,24 @@ public class TestSambu {
 		
 		@org.junit.Test
 	    public void testfileScoreboard() {
-	        // Test su creazione discrete
+	        // Test su fileScoreboard
 			final FileScoreboard fs = new FileScoreboard();
-			assertEquals(fs.listCurrent(), Collections.EMPTY_LIST);
-			fs.writeFile("Giovanni", 10);
-			fs.writeFile("Luca", 20);
-			assertEquals(fs.listCurrent(), Arrays.asList(new Record("Giovanni", 10),new Record("Luca", 20)));
+			/*assertEquals(fs.listCurrent(), Collections.EMPTY_LIST);*/
+			
+			/*fs.writeFile("Giovanni", 10);
+			fs.writeFile("Luca", 20);*/
+			System.out.println(fs.listCurrent().get(0).getName()) , "a");
+			assertEquals(fs.listCurrent(), Arrays.asList(new Record("a", 1),new Record("a", 1)));
 			
 	    }	
 		
-		@org.junit.Test
+	/*	@org.junit.Test
 	    public void testMoveAndRotate() {
 			final TetrisImpl t = new TetrisImpl(10, 20);
 			final Tetromino t = new TetrominoImpl();
 			final List<Square> tetromino = new ArrayList<>(Arrays.asList(new Square(4, 0, SquareColor.AZURE) , new Square(5, 0, SquareColor.AZURE) , new Square(6, 0, SquareColor.AZURE) , new Square(7, 0, SquareColor.AZURE))); //pezzo 'I'
 			
-		}
+		}*/
 
 	
 

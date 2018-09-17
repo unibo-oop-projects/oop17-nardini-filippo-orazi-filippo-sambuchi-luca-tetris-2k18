@@ -18,13 +18,14 @@ import java.util.List;
 
 public class FileScoreboard {
 
-	private final static String PATH = "scoreboard.txt";
+	private final static String PATH = "src/main/resource/file/scoreboard.txt";
 	private List<Record> list ;
 	private final static int NUMBEROFROWS = 10;
 	
 	public FileScoreboard() {
 		list = new ArrayList<Record>(Collections.emptyList());
 		readFile();
+		
 	}
 	
 	public void writeFile(String namePlayer , Integer score) {
@@ -55,16 +56,22 @@ public class FileScoreboard {
 		File f = new File(PATH);
 		String name;
 		String score;
+		
 		try(BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f)))){
+			
 			while((name = br.readLine()) != null) {
+				System.out.println(name);
 				if((score = br.readLine()) != null) {
+					System.out.println(score);
 					list.add(new Record(name, Integer.parseInt(score)));
 				}
+				
 			}
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			System.out.println("s");
 		}
+		
 		
 	}
 	
