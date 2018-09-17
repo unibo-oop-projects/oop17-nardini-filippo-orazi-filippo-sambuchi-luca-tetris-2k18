@@ -20,10 +20,11 @@ import javafx.stage.Stage;
 import java.awt.Toolkit;
 import java.text.NumberFormat;
 
-public class OptionWindows implements Drawable {
+public class OptionWindows implements Drawable , Displayable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
 	private final BorderPane layout;
+	
 	@Override
 	public Pane getPane() {
 		return layout;
@@ -118,6 +119,13 @@ public class OptionWindows implements Drawable {
 		mPane.getChildren().addAll(sound,audio,soundP,soundEffect,music,musicSlide,musicP,apply);
 		
 		return mPane;
+	}
+
+
+	@Override
+	public Scene getScene(double width, double height) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

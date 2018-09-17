@@ -20,8 +20,9 @@ public class MainWindows implements Drawable {
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight();	
 	private List<Button> buttonsList ;
 	private final BorderPane layout;
-	
-	public MainWindows() {
+	private Stage stage;
+	public MainWindows(Stage stage) {
+		this.stage = stage;
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
@@ -51,9 +52,15 @@ public class MainWindows implements Drawable {
 		buttonsList.add(new Button("EXIT"));
 		for(int i=0 ; i< buttonsList.size() ; i++) {
 			buttonsList.get(i).getStyleClass().add("buttonsMenu");
-			
-			
 		}
+		buttonsList.get(2).setOnAction(e -> {
+			try {
+				stage.setScene(new OptionWindows().getScene(width, height));
+			} catch (Exception e1) {
+				// TODO Auto-generated catch block
+				e1.printStackTrace();
+			}
+		}) ;
 		buttonsList.forEach(b -> cPane.getChildren().add(b));
 		
 		

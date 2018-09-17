@@ -14,8 +14,8 @@ public class MainApplication extends Application {
 	@Override
 	public void start(final Stage stage) throws Exception {
 
-		Drawable option = new OptionWindows();
-		Scene scene = new Scene(option.getPane(), width, height);
+		Drawable mainWindows = new MainWindows(stage);
+		Scene scene = new Scene(mainWindows.getPane(), width, height);
 		
 		scene.getStylesheets().add("style.css"); //TODO
 
