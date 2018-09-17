@@ -32,10 +32,11 @@ public class SoundManagerImpl implements SoundManager{
 	@Override
 	public void playSound(GameEvent action) {
 		
+		if (Sounds.getInstance().getSound(action).isPresent()) {
+            Sounds.getInstance().getSound(action).get().play();
+		  }
 		  this.action = action;
-		 /* if (Sounds.getInstance().getSound(action).isPresent()) {*/
-              Sounds.getInstance().getSound(action).get().play();
-		/*  }*/
+		  
 		
 	}
 

@@ -28,6 +28,7 @@ public class Sounds {
 	 public Optional<AudioClip> getSound(final GameEvent sound) {
 		 
 	        if (Arrays.asList(GameEvent.values()).contains(sound)) {
+	        	System.out.println("ciao");
 	        	  return Optional.of(new AudioClip(sound.getpath()));
 	        }
 	        return Optional.empty();
