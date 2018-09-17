@@ -23,7 +23,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import com.google.common.collect.ImmutableMap;
-import com.oracle.tools.packager.Platform;
 
 public class ScoreboardWindow {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;

@@ -5,11 +5,21 @@
 	-fx-border-width: 2;
 	-fx-text-fill: black;
 	-fx-min-width: 100;
+	
 }
 
 .button:hover{
-	-fx-effect: dropshadow(three-pass-box,yellow, 20,1,0,0)
-	}
+	-fx-effect: dropshadow(three-pass-box,yellow, 20,1,0,0);
+}
+.buttonsMenu{
+ 	-fx-background-color: #FFD30F;
+	-fx-border-color: black;
+	-fx-border-radius:1;
+	-fx-border-width: 2;
+	-fx-text-fill: black;
+	-fx-min-width: 500;
+	-fx-font-style: italic ;
+}
 
 .root{
 	-fx-background-image: url("bg.jpg");
@@ -31,6 +41,14 @@
 	-fx-font-weight: bold;	
 }
 
+.mainTitle{
+	-fx-text-fill: #FFD30F;
+	-fx-font-size: 100;
+	-fx-font-weight: blond;
+	-fx-font-family: "Times New Roman", Times, serif;
+	-fx-font-style: normal ;
+	-fx-effect: dropshadow(one-pass-box,#FFFFFF,1,1,1,1);	
+}
 
 .outline.label .text{
 	-fx-stroke: black;
@@ -42,4 +60,20 @@
 	-fx-text-fill: #FAFAFA;
 	-fx-font-size: 50;
 	-fx-font-weight: bold;
+}
+
+/* GAME STYLE */
+
+.game-label {
+    -fx-border-width: 5;
+    -fx-border-color: yellow;
+    -fx-background-color: white;
+    -fx-text-fill:  black;
+    
+    -fx-padding: 40 50;
+}
+
+.game-status {
+    -fx-spacing: 40;
+    -fx-alignment: center;
 }

@@ -43,6 +43,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private Integer punteggio;
 	private String path;
 	private List<Square> tetramino;
+	private List<Square> initialSquare;
 	private boolean gameOver;
 	private List<Square> listHold = new ArrayList<>();
 	private double currentSpeed = 1.0;
@@ -188,7 +189,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		if (!(checkTouch(app) || isOutOfBounds(app))) {
 			t.rotate(r);
 		}
-		lineElimination(checkEliminationLine());
+
 		
 	}
 	
@@ -202,15 +203,16 @@ public class TetrisImpl implements Tetris, Controllable {
 		temp.move(d);
 		app=temp.getAllSquares();
 		
-		if(checkTouch(app)) {
+		if(checkTouch(app) && d == Direction.DOWN) {
 			matrix.addAll(t.getAllSquares());/*Ancoro il pezzo*/
+			lineElimination(checkEliminationLine());
 			tetramino.clear();
 		}
 		else if(!isOutOfBounds(app)) {
 			t.move(d);
 		}
 		
-		lineElimination(checkEliminationLine());
+		
 			
 			
 		
@@ -316,16 +318,20 @@ public class TetrisImpl implements Tetris, Controllable {
 		return map;
 	}
 	
+	public void newTetramino(Tetromino t) {
+		tetramino = t.getAllSquares();
+		initialSquare = tetramino;
+	}
+	
 	@Override
 	public void hold() {
 		/* Non puo essere richiamata due volte per lo stesso tetramino*/
 		List<Square> list = new ArrayList<>();
 		if(listHold.isEmpty()) {
-			/*listHold.addAll(tetramino);
-			reset();*/
+			listHold.addAll(initialSquare);
+			/*devo inserire un nuovo tetramino*/
 			/*TODO*/
-		 
-			reset();
+			
 		}
 		else {
 			list.addAll(listHold);

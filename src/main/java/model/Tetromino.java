@@ -24,7 +24,7 @@ public interface Tetromino {
 	 * 
 	 * @returns the Color of The Tetromino
 	 */
-	public Color getColor();
+	public SquareColor getColor();
 	
 	/*Returns all the squares that make up the Tetromino
 	 * as a List.
