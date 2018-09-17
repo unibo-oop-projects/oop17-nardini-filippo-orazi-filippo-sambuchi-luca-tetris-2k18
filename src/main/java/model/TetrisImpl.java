@@ -59,11 +59,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	/**
 	 * Class constructor.
-	 */
-		
-		
-		/*queue= new TetrisQueue(() -> Shape.I.get(), size);*/
-	
+	 */	
 	public TetrisImpl(int height, int width) {
 		
 		tetramino= t.getAllSquares();

@@ -15,13 +15,11 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
-<<<<<<< HEAD
-=======
+
 import static main.java.view.Dimensions.*;
 import java.awt.Toolkit;
 import java.text.NumberFormat;
 
->>>>>>> a8e3f98dc092c929e631660a02f0cb2116724286
 
 public class OptionWindows implements Displayable {
 	private final BorderPane layout;

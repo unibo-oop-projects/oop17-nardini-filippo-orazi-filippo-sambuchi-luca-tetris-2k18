@@ -47,7 +47,7 @@ public class GameViewImpl implements GameView, Displayable {
 	private final GraphicsContext nextGc;
 	private final Canvas hold;
 	private final GraphicsContext holdGc;
-	private static final int SIDE_TILE_LENGTH = 20;
+	private static final int SIDE_TILE_LENGTH = 30;
 	private static final int SIDE_HEIGHT = 4;
 	private static final int SIDE_WIDTH = 4;
 	
@@ -71,7 +71,7 @@ public class GameViewImpl implements GameView, Displayable {
 	
 	private final GameLoop gameLoop;
 	
-	public GameViewImpl(Stage stage, GameLoop gameLoop) {
+	public GameViewImpl(GameLoop gameLoop, Stage stage) {
 		this.stage = stage;
 		this.gameLoop = gameLoop;
 		this.main = new BorderPane();
@@ -86,23 +86,23 @@ public class GameViewImpl implements GameView, Displayable {
 		this.gameGc.setFill(BG_COLOR);
 		this.gameGc.fillRect(0, 0, game.getWidth(), game.getHeight());
 		//////////////////////////////////
-		Runnable r = () -> {
-			for (int i = 0; i < 20; i++) {
-				List<Square> list = new ArrayList<>();
-				list.add(new Square(5, i, SquareColor.RED));
-				list.add(new Square(4, i, SquareColor.RED));
-				list.add(new Square(3, i, SquareColor.RED));
-				list.add(new Square(2, i, SquareColor.RED));
-				this.updateBoard(list);
-				try {
-					Thread.sleep(500);
-				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-			}
-		};
-		new Thread(r).start();
+//		Runnable r = () -> {
+//			for (int i = 0; i < 20; i++) {
+//				List<Square> list = new ArrayList<>();
+//				list.add(new Square(5, i, SquareColor.RED));
+//				list.add(new Square(4, i, SquareColor.RED));
+//				list.add(new Square(3, i, SquareColor.RED));
+//				list.add(new Square(2, i, SquareColor.RED));
+//				this.updateBoard(list);
+//				try {
+//					Thread.sleep(500);
+//				} catch (InterruptedException e) {
+//					// TODO Auto-generated catch block
+//					e.printStackTrace();
+//				}
+//			}
+//		};
+//		new Thread(r).start();
 		///////////////////////////////////
 		this.score = new Label("10");
 		this.score.getStyleClass().add("game-label");
@@ -113,13 +113,19 @@ public class GameViewImpl implements GameView, Displayable {
 		
 		this.next = new Canvas(SIDE_WIDTH * SIDE_TILE_LENGTH, SIDE_HEIGHT * SIDE_TILE_LENGTH);
 		this.nextGc = next.getGraphicsContext2D();
+		this.nextGc.setFill(BG_COLOR);
+		this.nextGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
 		this.hold = new Canvas(SIDE_WIDTH * SIDE_TILE_LENGTH, SIDE_HEIGHT * SIDE_TILE_LENGTH);
 		this.holdGc = hold.getGraphicsContext2D();
-		this.updateHold(Shape.I);
-		this.updateNext(Shape.O);
+		this.holdGc.setFill(BG_COLOR);
+		this.holdGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
+
+		//this.updateHold(Shape.I);
+		//this.updateNext(Shape.O);
 		
 		this.status.getChildren().addAll(new Label("Next"), next, new Label("Score"), score, new Label("Lines"), lines, new Label("Level"), level);
-		this.status_left.getChildren().add(hold);
+		this.status_left.getChildren().addAll(new Label("Hold"), hold);
+		this.main.setTop(null);
 		this.main.setCenter(game);
 		this.main.setRight(status);
 		this.main.setLeft(status_left);
@@ -188,8 +194,9 @@ public class GameViewImpl implements GameView, Displayable {
 		});
 	}
 	
+	
+	
 	private void draw(Square square) {
-		System.out.println(square);
 		this.gameGc.setFill(colorMapper.map(square.getColor()));
         this.gameGc.fillRoundRect(square.getCoords().getX() * TILE_LENGTH,
         		square.getCoords().getY() * TILE_LENGTH, TILE_LENGTH, TILE_LENGTH, 10, 10);
@@ -233,7 +240,9 @@ public class GameViewImpl implements GameView, Displayable {
 	}
 	
 	private void pause() {
-		
+		errore_cosi_non_compila();
+		/* qui va la schermata di pausa di filo */
+		this.stage.setScene(value);
 	}
 
 }

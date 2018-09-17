@@ -65,7 +65,7 @@
 /* GAME STYLE */
 
 .game-label {
-    -fx-border-width: 5;
+    -fx-border-width: 2;
     -fx-border-color: orange;
     -fx-background-color: black;
     -fx-text-fill:  white;
@@ -78,5 +78,5 @@
 .game-status {
     -fx-spacing: 40;
     -fx-alignment: center;
-    -fx-padding: 50;
+    -fx-padding: 0 0;
 }

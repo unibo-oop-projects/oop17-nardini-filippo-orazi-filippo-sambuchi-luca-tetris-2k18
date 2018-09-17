@@ -1,6 +1,7 @@
 package main.java.controller;
 import main.java.view.Displayable;
 import main.java.view.GameViewImpl;
+import javafx.stage.Stage;
 import main.java.model.Tetris;
 
 public class GameLoopImpl implements GameLoop{
@@ -11,9 +12,9 @@ public class GameLoopImpl implements GameLoop{
 	final private Tetris game;
 	final private GameViewImpl view;
 	
-	public GameLoopImpl(Tetris game){
+	public GameLoopImpl(Tetris game, Stage stage){
 		this.game = game;
-		this.view = new GameViewImpl(); 
+		this.view = new GameViewImpl(this, stage);
 		this.paused = false;
 	}
 	
