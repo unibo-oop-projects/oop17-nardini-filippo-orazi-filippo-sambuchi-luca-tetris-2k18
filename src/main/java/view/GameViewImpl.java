@@ -17,6 +17,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import main.java.controller.GameLoop;
 import main.java.model.Input;
 import main.java.model.Point2D;
 import main.java.model.Shape;
@@ -49,10 +50,8 @@ public class GameViewImpl implements GameView, Displayable {
 	private static final int SIDE_TILE_LENGTH = 20;
 	private static final int SIDE_HEIGHT = 4;
 	private static final int SIDE_WIDTH = 4;
-
 	
 	private final List<Input> inputs;
-	
 	private final ColorMapper colorMapper = new ColorMapper() {
 		Map<SquareColor, Color> colors = new ImmutableMap.Builder<SquareColor, Color>()
 				.put(SquareColor.AZURE, Color.AZURE)
@@ -70,7 +69,10 @@ public class GameViewImpl implements GameView, Displayable {
 		}
 	};
 	
-	public GameViewImpl() {
+	private final GameLoop gameLoop;
+	
+	public GameViewImpl(GameLoop gameLoop) {
+		this.gameLoop = gameLoop;
 		this.main = new BorderPane();
 		this.status = new VBox();
 		this.status.getStyleClass().add("game-status");
@@ -147,7 +149,7 @@ public class GameViewImpl implements GameView, Displayable {
 	}
 
 	@Override
-	public Scene getScene(double width, double height) {
+	public Scene getScene() {
 		Scene s = new Scene(main, TILE_LENGTH * HEIGHT, TILE_LENGTH * HEIGHT);
 		s.setOnKeyPressed(this::resolveKeyPressed);
 		s.setOnKeyReleased(this::resolveKeyReleased);
@@ -194,6 +196,9 @@ public class GameViewImpl implements GameView, Displayable {
 	
 	private void resolveKeyPressed(KeyEvent e) {
 		switch(e.getCode()) {
+		case ESCAPE:
+			this.gameLoop.togglePause();
+			break;
 		case LEFT:
 			inputs.add(Input.MOVE_LEFT);
 			break;
