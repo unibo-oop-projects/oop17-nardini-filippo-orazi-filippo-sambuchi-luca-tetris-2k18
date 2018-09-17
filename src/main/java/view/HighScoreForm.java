@@ -1,0 +1,50 @@
+package main.java.view;
+
+import javafx.scene.control.TextField;
+
+import static main.java.view.Dimensions.*;
+
+import com.sun.xml.internal.bind.util.Which;
+
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import main.java.model.FileScoreboard;
+
+public class HighScoreForm implements Displayable{
+	private Scene scene;
+	private VBox layout;
+	
+	public HighScoreForm (Stage stage, int score) {
+		layout = new VBox();
+		Label title = new Label("NEW HIGH SCORE");
+		title.getStyleClass().addAll("title","newhighscore","-fx-font-size: 100");
+		Label point = new Label(String.valueOf(score));
+		Label msg = new Label("Insert your name!");
+		Button apply = new Button("Apply");
+		TextField text = new TextField();
+		apply.setOnAction(e -> {
+			FileScoreboard f = new FileScoreboard();
+			f.writeFile(text.getText(), score);
+			stage.setScene(new GameOverWindow(stage).getScene());
+		});
+		point.getStyleClass().add("sub-title-label");
+		text.setMaxWidth(WIDTH.getValue()/5);
+		text.setPromptText("eg: Bazinga!");
+		layout.setSpacing(HEIGHT.getValue()/20);
+		layout.setAlignment(Pos.TOP_CENTER);
+		layout.setPadding(new Insets(HEIGHT.getValue()/10,0 ,HEIGHT.getValue() /3,0 ));
+		layout.getChildren().addAll(title,point,msg,text,apply);
+		scene = new Scene(layout, WIDTH.getValue(), HEIGHT.getValue());
+		scene.getStylesheets().add("style.css");
+	}
+	
+	public Scene getScene() {
+		return scene;
+	}
+
+}

@@ -11,7 +11,6 @@ import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 import java.awt.Toolkit;
 
-import static main.java.view.Dimensions.*;
 import javafx.scene.Node;
 
 public class MainWindows implements Displayable {

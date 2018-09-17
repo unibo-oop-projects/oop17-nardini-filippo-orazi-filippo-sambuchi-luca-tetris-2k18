@@ -15,7 +15,7 @@ import javafx.stage.Stage;
 import main.java.model.FileScoreboard;
 
 
-public class ScoreboardWindow {
+public class ScoreboardWindow implements Displayable{
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/2.25;	
 	private BorderPane layout;
@@ -29,6 +29,7 @@ public class ScoreboardWindow {
 		layout = new BorderPane();
 		layout.setPadding(new Insets(0,width/8,0,width/8));
 		this.stage=stage;
+		this.file = new FileScoreboard();
 		Label title = new Label("Top Scores");
 		title.getStyleClass().add("sub-title-label");
 		TilePane top = new TilePane(title);
@@ -37,7 +38,8 @@ public class ScoreboardWindow {
 		exitBot();
 		playerPoint();
 		this.scene = new Scene(layout, width, height);
-		this.file = new FileScoreboard();
+		System.out.println("cicoa");
+
 		scene.getStylesheets().add("style.css");
 	}
 	
@@ -58,8 +60,9 @@ public class ScoreboardWindow {
 	private void playerPoint() {
 		VBox nameColumn = new VBox();
 		VBox pointColumn = new VBox();
-
 		file.listCurrent().forEach(r -> {
+			System.out.println("cicoa");
+
 			Label player = new Label(r.getName());
 			Label score = new Label(String.valueOf(r.getScore()));
 			nameColumn.getChildren().add(player);
@@ -72,6 +75,10 @@ public class ScoreboardWindow {
 
 	public Scene getScene() {
 		return scene;
+	}
+	
+	public BorderPane getLayout() {
+		return layout;
 	}
 
 }

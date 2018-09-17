@@ -49,13 +49,14 @@ public class TetrisImpl implements Tetris, Controllable {
 	private int width;
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
-	private TetrominoGenerator generator = new TetrominoGenerator();
+	private TetrominoGenerator generator ;
 	
 	/**
 	 * Class constructor.
 	 */	
 	public TetrisImpl(int height, int width) {
 		
+		generator = new TetrominoGenerator(width);
 		tetramino= current.getAllSquares();
 		gameOver=false;
 		
@@ -168,8 +169,8 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public List<Square> getNext() {
-		/*tetramino = generator.newTetromino(position, shape);*/
-		initialSquare = tetramino;
+		current = generator.newTetromino(queue.getNext());
+		initialSquare = current.getAllSquares();
 		checkHold = false;
 				if(checkTouch(tetramino)) {
 					gameOver=true;

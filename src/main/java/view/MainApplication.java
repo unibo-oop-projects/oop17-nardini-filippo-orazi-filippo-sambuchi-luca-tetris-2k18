@@ -23,7 +23,7 @@ public class MainApplication extends Application {
 		
 */
 	
-		Displayable mainWindows = new MainWindows(stage);
+		Displayable mainWindows = new HighScoreForm(stage, 150);
 		stage.setScene(mainWindows.getScene());
 		stage.getScene().getStylesheets().add("style.css");
 		
