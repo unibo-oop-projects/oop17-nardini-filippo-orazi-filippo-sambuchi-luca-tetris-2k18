@@ -9,7 +9,7 @@
 }
 
 .button:hover{
-	-fx-effect: dropshadow(three-pass-box,yellow, 20,1,0,0);
+	-fx-effect: dropshadow(three-pass-box,yellow, 10,0,0,0);
 }
 .buttonsMenu{
  	-fx-background-color: #FFD30F;
@@ -44,7 +44,7 @@
 .mainTitle{
 	-fx-text-fill: #FFD30F;
 	-fx-font-size: 100;
-	-fx-font-weight: blond;
+	-fx-font-weight: bold;
 	-fx-font-family: "Times New Roman", Times, serif;
 	-fx-font-style: normal ;
 	-fx-effect: dropshadow(one-pass-box,#FFFFFF,1,1,1,1);	

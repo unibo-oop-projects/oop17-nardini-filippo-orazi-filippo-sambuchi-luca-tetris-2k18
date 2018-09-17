@@ -20,17 +20,18 @@ import javafx.stage.Stage;
 import java.awt.Toolkit;
 import java.text.NumberFormat;
 
-public class OptionWindows implements Drawable {
+public class OptionWindows implements Displayable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
 	private final BorderPane layout;
-	@Override
-	public Pane getPane() {
+	private Scene goingBackScene,scenary;
+	
+	public Pane getScene() {
 		return layout;
 	}
 
 	
-	public OptionWindows() throws Exception {
+	public OptionWindows(Scene goingBackScene) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
@@ -38,6 +39,7 @@ public class OptionWindows implements Drawable {
 		layout.setCenter(musicZone());
 		//layout.setRight(inputZone());
 		layout.setBottom(bottomZone());
+		this.goingBackScene=goingBackScene;
 		}
 	
 	
@@ -58,13 +60,7 @@ public class OptionWindows implements Drawable {
 		Button credits = new Button("Credits");
 		Button back = new Button("Back");
 		credits.setOnAction(e -> {
-			 Stage scoreBoard = new Stage();
-			 scoreBoard.setTitle("Score board");
-			 
-			 ScoreboardWindow scoreB= new ScoreboardWindow(scoreBoard);
 			
-			 scoreBoard.setScene(scoreB.getScene());
-			 scoreBoard.show();
 		});
 		cPane.setHgap(width/5);
 		cPane.getChildren().addAll(credits,back);
