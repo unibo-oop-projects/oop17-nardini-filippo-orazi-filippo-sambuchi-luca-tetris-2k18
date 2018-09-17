@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
-	<classpathentry excluding="main/resources/css/|main/resources/image/|main/resources/sound/" kind="src" path="src"/>
-	<classpathentry kind="src" path="src/main/resources/css"/>
+	<classpathentry excluding="main/resources/css/|main/resources/image/|main/resources/sound/|main/resources/css/|main/resources/" kind="src" path="src"/>
 	<classpathentry kind="src" path="src/main/resources/image"/>
 	<classpathentry kind="src" path="src/main/resources/sound"/>
+	<classpathentry kind="src" path="src/main/resources/css"/>
+	<classpathentry excluding="image/|sound/|css/" kind="src" path="src/main/resources"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
 		<attributes>
 			<attribute name="module" value="true"/>

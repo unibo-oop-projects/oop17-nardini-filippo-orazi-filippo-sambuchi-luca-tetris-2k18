@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 import java.awt.Toolkit;
 import java.text.NumberFormat;
 
+<<<<<<< HEAD
 public class OptionWindows implements Drawable , Displayable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
@@ -28,18 +29,29 @@ public class OptionWindows implements Drawable , Displayable {
 	@Override
 	public Pane getPane() {
 		return layout;
-	}
-
+=======
+public class OptionWindows implements Displayable {
+	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/1.5;
+	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.25;	
+	private final BorderPane layout;
+	private Scene scene;
+	private Stage stage;
 	
-	public OptionWindows() throws Exception {
+	
+	public Scene getScene() {
+		return scene;
+>>>>>>> 8eba02396b017f1e9d704ca64efb0c0db40d6dea
+	}
+	
+	public OptionWindows(Stage stage) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
-	
 		layout.setCenter(musicZone());
 		//layout.setRight(inputZone());
 		layout.setBottom(bottomZone());
-		}
+		scene = new Scene(layout,width,height);
+	}
 	
 	
 	private Node titleZone() {
@@ -59,13 +71,13 @@ public class OptionWindows implements Drawable , Displayable {
 		Button credits = new Button("Credits");
 		Button back = new Button("Back");
 		credits.setOnAction(e -> {
-			 Stage scoreBoard = new Stage();
-			 scoreBoard.setTitle("Score board");
-			 
-			 ScoreboardWindow scoreB= new ScoreboardWindow(scoreBoard);
-			
-			 scoreBoard.setScene(scoreB.getScene());
-			 scoreBoard.show();
+	/*		Displayable credits = new CreditsScene(stage);
+			stage.setScene(credits.getScene());
+	*/		
+		});
+		back.setOnAction(e -> {
+			Displayable mainMenu = new MainScene();
+			stage.setScene(mainMenu.getScene());
 		});
 		cPane.setHgap(width/5);
 		cPane.getChildren().addAll(credits,back);
@@ -122,10 +134,8 @@ public class OptionWindows implements Drawable , Displayable {
 	}
 
 
-	@Override
-	public Scene getScene(double width, double height) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+
+
+>>>>>>> 8eba02396b017f1e9d704ca64efb0c0db40d6dea
 
 }

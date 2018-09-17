@@ -50,6 +50,13 @@ public class MainWindows implements Drawable {
 		buttonsList.add(new Button("HIGHSCORE"));
 		buttonsList.add(new Button("OPTIONS"));
 		buttonsList.add(new Button("EXIT"));
+		buttonsList.get(1).setOnAction(e -> {
+			 Stage scoreBoard = new Stage();
+			 scoreBoard.setTitle("Score board");
+			 ScoreboardWindow scoreB= new ScoreboardWindow(scoreBoard);	
+			 scoreBoard.setScene(scoreB.getScene());
+			 scoreBoard.show();
+		});
 		for(int i=0 ; i< buttonsList.size() ; i++) {
 			buttonsList.get(i).getStyleClass().add("buttonsMenu");
 		}
