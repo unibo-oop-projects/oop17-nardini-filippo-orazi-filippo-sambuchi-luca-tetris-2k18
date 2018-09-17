@@ -34,7 +34,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final InputManager<Controllable> inputManager;
 	
 	private Tetromino current;
-	private final List<Square> board;
 	private int lines;
 	private int currentScore;
 	
@@ -56,6 +55,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private int width;
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
+	private TetrominoGenerator generator = new TetrominoGenerator();
 	
 	/**
 	 * Class constructor.
@@ -68,9 +68,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		
 		tetramino= t.getAllSquares();
 		gameOver=false;
-		if(checkTouch(tetramino)) {
-			gameOver=true;
-		}
+		
 		this.height = height;
 		this.width = width;
 		
@@ -340,6 +338,7 @@ public class TetrisImpl implements Tetris, Controllable {
 				list.add(e.getKey());
 			}
 		});
+		addPoints(list.size());
 		return list;
 		
 	}
@@ -358,10 +357,13 @@ public class TetrisImpl implements Tetris, Controllable {
 		return map;
 	}
 	
-	public void newTetramino(Tetromino t) {
-		tetramino = t.getAllSquares();
+	public void newTetramino() {
+		tetramino = generator.newTetromino(position, shape);
 		initialSquare = tetramino;
 		checkHold = false;
+				if(checkTouch(tetramino)) {
+					gameOver=true;
+				}
 	}
 	
 	@Override
@@ -373,7 +375,7 @@ public class TetrisImpl implements Tetris, Controllable {
 			checkHold = true;
 			if(listHold.isEmpty()) {
 				listHold.addAll(initialSquare);
-			/*	newTetramino(t);*/		
+				newTetramino();	
 			}
 			else {
 				list.addAll(listHold);

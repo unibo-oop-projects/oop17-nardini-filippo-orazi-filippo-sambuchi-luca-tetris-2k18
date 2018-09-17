@@ -77,9 +77,7 @@ public interface Tetris {
 	 * 
 	 */
 	
-	void hold();
 	
-	void newTetramino(Tetromino t);
 	
 	
 	
