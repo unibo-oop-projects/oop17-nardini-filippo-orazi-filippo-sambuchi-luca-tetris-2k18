@@ -27,9 +27,13 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
+<<<<<<< HEAD
+import static main.java.view.Dimensions.*;
+=======
 
 import static main.java.view.Dimensions.*;
 import java.text.NumberFormat;
+>>>>>>> fe9f08f56df2afceb6c866392024e865c1a432ee
 
 
 
@@ -49,7 +53,6 @@ public class OptionWindows implements Displayable {
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
 		layout.setCenter(musicZone());
-		//layout.setRight(inputZone());
 		layout.setBottom(bottomZone());
 		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");

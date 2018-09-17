@@ -11,6 +11,9 @@ public class MainApplication extends Application {
 	@Override
 	public void start(final Stage stage) throws Exception {
 
+<<<<<<< HEAD
+		Displayable option = new PauseView(stage);
+/*
 
 		SoundManager s = new SoundManagerImpl();
 		s.playSound(THEME);
@@ -38,13 +41,14 @@ public class MainApplication extends Application {
 			stage.setScene(scene);
 		});
 		stage.setScene(new Scene(b, width, height));
-		*/stage.show();
-		/* */
+		stage.show();
+		/* 
 
 		Displayable option = new OptionWindows(stage);
+>>>>>>> fe9f08f56df2afceb6c866392024e865c1a432ee
+*/
 		stage.setScene(option.getScene());
 		stage.getScene().getStylesheets().add("style.css");
-
 		stage.show();
 
 
