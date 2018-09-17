@@ -87,7 +87,13 @@ public class TetrisImpl implements Tetris, Controllable {
 		};
 		this.levelManager = lines -> lines / 10 + 1;
 		this.gravityManager = level -> { 
-			return gravity(level);
+			double speedChange;
+			if(this.level == 0 || this.level != level) {
+				this.level = level;
+				speedChange = currentSpeed/3;
+				return currentSpeed -= speedChange;
+			}
+			return currentSpeed;
 		};
 		this.inputManager = new InputManager<Controllable>() {
 
@@ -203,7 +209,6 @@ public class TetrisImpl implements Tetris, Controllable {
 		List<Square> app= new ArrayList<>();
 		temp.move(d);
 		app=temp.getAllSquares();
-		
 		if(checkTouch(app) && d == Direction.DOWN) {
 			matrix.addAll(t.getAllSquares());/*Ancoro il pezzo*/
 			lineElimination(checkEliminationLine());
@@ -284,11 +289,11 @@ public class TetrisImpl implements Tetris, Controllable {
 	@Override
 	public void lineElimination(List<Integer> list) {
 		if(!list.isEmpty()) {
-			for(Square s: matrix) {
+			matrix.forEach(s ->{
 				if(list.contains(s.getCoords().getY())) {
 					matrix.remove(s);
 				}
-			}
+			});
 		}
 	}
 	
@@ -296,11 +301,11 @@ public class TetrisImpl implements Tetris, Controllable {
 	private List<Integer> checkEliminationLine() {
 		List<Integer> list = new ArrayList<>();
 		Map<Integer , Integer> map = fillingMap();/*creo una map che ha come key il numero della riga e come values il numero di celle occupate in quella riga*/
-		for(Entry<Integer, Integer> e : map.entrySet()) {
+		map.entrySet().forEach(e -> {
 			if(e.getValue() == width) {
 				list.add(e.getKey());
 			}
-		}
+		});
 		return list;
 		
 	}
@@ -327,16 +332,14 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	@Override
 	public void hold() {
-		/* Non puo essere richiamata due volte per lo stesso tetramino*/
 		List<Square> list = new ArrayList<>();
+		
 		if(!checkHold) {
+			
 			checkHold = true;
 			if(listHold.isEmpty()) {
 				listHold.addAll(initialSquare);
-			/*	newTetramino(t);*/
-				/*devo inserire un nuovo tetramino*/
-				/*TODO*/
-				
+			/*	newTetramino(t);*/		
 			}
 			else {
 				list.addAll(listHold);
@@ -344,17 +347,6 @@ public class TetrisImpl implements Tetris, Controllable {
 				tetramino = list;
 			}
 		}
-		
-	}
-	
-	private double gravity(int level) {
-		double speedChange;
-		if(this.level == 0 || this.level != level) {
-			this.level = level;
-			speedChange = currentSpeed/3;
-			return currentSpeed -= speedChange;
-		}
-		return currentSpeed;
 	}
 	
 	

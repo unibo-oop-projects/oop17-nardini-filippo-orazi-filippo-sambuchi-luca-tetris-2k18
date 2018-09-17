@@ -12,12 +12,13 @@ public class MainApplication extends Application {
 
 		Displayable mainWindows = new MainWindows(stage);
 		stage.setScene(mainWindows.getScene());
+		stage.getScene().getStylesheets().add("style.css");
 
 /*		Drawable option = new MainWindows();
 		Scene scene = new Scene(option.getPane(), width, height);
 >>>>>>> eab8792a9ce3d22f03bc4d1c852675ce8ac4108c
 		
-		stage.getScene().getStylesheets().add("style.css");
+		
 
 		/*Displayable mainScene = new OptionWindows();
 		Scene scene1 = new Scene(.getPane(), width, height);*/
@@ -31,7 +32,8 @@ public class MainApplication extends Application {
 			stage.setScene(scene);
 		});
 		stage.setScene(new Scene(b, width, height));
-		stage.show();*/
+		*/stage.show();
+		/* */
 
 	}
 

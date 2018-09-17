@@ -147,7 +147,7 @@ public class GameViewImpl implements GameView, Displayable {
 	}
 
 	@Override
-	public Scene getScene(double width, double height) {
+	public Scene getScene() {
 		Scene s = new Scene(main, TILE_LENGTH * HEIGHT, TILE_LENGTH * HEIGHT);
 		s.setOnKeyPressed(this::resolveKeyPressed);
 		s.setOnKeyReleased(this::resolveKeyReleased);
