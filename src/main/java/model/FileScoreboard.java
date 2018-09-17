@@ -23,7 +23,7 @@ public class FileScoreboard {
 	private final static int NUMBEROFROWS = 10;
 	
 	public FileScoreboard() {
-		list = new ArrayList<>(Collections.EMPTY_LIST);
+		list = new ArrayList<Record>(Collections.emptyList());
 		readFile();
 	}
 	
@@ -63,7 +63,7 @@ public class FileScoreboard {
 			}
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.out.println("s");
 		}
 		
 	}

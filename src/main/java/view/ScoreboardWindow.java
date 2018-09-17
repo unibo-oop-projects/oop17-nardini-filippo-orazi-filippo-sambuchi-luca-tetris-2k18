@@ -24,7 +24,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 import main.java.model.FileScoreboard;
 
-import com.google.common.collect.ImmutableMap;
 
 public class ScoreboardWindow {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
@@ -71,15 +70,7 @@ public class ScoreboardWindow {
 	private void playerPoint() {
 		VBox nameColumn = new VBox();
 		VBox pointColumn = new VBox();
-		/*TODO valutare quale costrutto è migliore
-		file.listCurrent().stream().map(r -> {
-			Label player = new Label(r.getName());
-			Label score = new Label(String.valueOf(r.getScore()));
-			nameColumn.getChildren().add(player);
-			pointColumn.getChildren().add(score);
-			return r;
-			});
-			*/
+
 		file.listCurrent().forEach(r -> {
 			Label player = new Label(r.getName());
 			Label score = new Label(String.valueOf(r.getScore()));
@@ -89,11 +80,6 @@ public class ScoreboardWindow {
 	
 		layout.setLeft(nameColumn);
 		layout.setRight(pointColumn);
-	}
-	
-	//used for debug TODO put it as a test
-	private ImmutableMap<String, Integer> getTopPlayer() {
-		return new ImmutableMap.Builder<String, Integer>().put("fran", 1020).put("lo", 134).put("hola",0).build() ;
 	}
 
 	public Scene getScene() {

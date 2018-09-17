@@ -23,7 +23,7 @@ public class PauseView implements Displayable{
 		
 		Button resume = new Button("Resume Game");
 	/*	resume.setOnAction(e -> 
-		}
+		}TODO
 	*/	
 		layout.getChildren().addAll(resume,exit);
 		layout.getStyleClass().add("-fx-background-color: rgba(0,0,0,1)");

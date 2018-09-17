@@ -49,8 +49,5 @@ public class MainApplication extends Application {
 */
 		
 		stage.show();
-
-
->>>>>>> d71c7a120a383b15bebd219d67ede4c8a10d9d0b
 	}
 }
