@@ -10,6 +10,7 @@ public class MainApplication extends Application {
 	public void start(final Stage stage) throws Exception {
 
 
+
 		Displayable mainWindows = new MainWindows(stage);
 		stage.setScene(mainWindows.getScene());
 		stage.getScene().getStylesheets().add("style.css");
@@ -34,6 +35,13 @@ public class MainApplication extends Application {
 		stage.setScene(new Scene(b, width, height));
 		*/stage.show();
 		/* */
+
+		Displayable option = new OptionWindows(stage);
+		stage.setScene(option.getScene());
+		stage.getScene().getStylesheets().add("style.css");
+
+		stage.show();
+
 
 	}
 

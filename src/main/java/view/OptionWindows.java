@@ -1,5 +1,10 @@
 package main.java.view;
 
+
+import java.awt.Toolkit;
+import java.text.NumberFormat;
+
+
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -9,20 +14,29 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 
+
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
+
+
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
+
+
 import static main.java.view.Dimensions.*;
 import java.text.NumberFormat;
 
 
+
 public class OptionWindows implements Displayable {
 	private final BorderPane layout;
-	private Scene scene;
-	private Stage stage;
+	private final Scene scene;
+	private final Stage stage;
 	
 	
 	public Scene getScene() {
@@ -30,7 +44,7 @@ public class OptionWindows implements Displayable {
 
 	}
 	
-	public OptionWindows(Stage stage) throws Exception {
+	public OptionWindows(final Stage stage) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setLeft(null);

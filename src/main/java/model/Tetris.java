@@ -32,6 +32,16 @@ public interface Tetris {
 	 * Getter for the game board.
 	 */
 	List<Square> getBoard(); //TODO merge board with current tetromino
+	
+	/**
+	 * Getter for the queue.
+	 */
+	List<Shape> getNext();
+	
+	/**
+	 * Getter for the held tetromino.
+	 */
+	Shape getHold();
 		
 	/**
 	 * Sends the input to the game.

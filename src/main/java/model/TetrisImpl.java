@@ -1,11 +1,15 @@
 package main.java.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Random;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
+
 import com.google.common.collect.ImmutableMap;
 
 import main.java.model.Tetromino.Direction;
@@ -50,7 +54,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private int level = 0;
 	private int height;
 	private int width;
-	private AutofillableQueue<Shape> queue;
+	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
 	
 	/**
@@ -114,6 +118,15 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 			
 		};
+		this.queue = new AutofillableQueue<>(new Supplier<Shape>() {
+			
+			private final List<Shape> shapes = Arrays.asList(Shape.values());
+			private final Random rng = new Random();
+			@Override
+			public Shape get() {
+				return shapes.get(rng.nextInt(shapes.size()));
+			}
+		}, 1);
 		this.inputs = new ArrayList<>();
 		this.board = new ArrayList<>();
 		this.accumulator = 0;
@@ -157,8 +170,29 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public List<Square> getBoard() {
-		return board;
+		List<Square> t = new ArrayList<>(board);
+		t.addAll(current.getAllSquares());
+		return t;
 	}
+	
+	/**
+	 * Getter for the queue.
+	 */
+	@Override
+	public List<Shape> getNext() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/**
+	 * Getter for the held tetromino.
+	 */
+	@Override
+	public Shape getHold() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 	
 	/**
 	 * Sends the input to the game.
@@ -313,7 +347,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	private Map<Integer , Integer> fillingMap(){
 		Map<Integer , Integer> map = new HashMap<>();
-		Integer numberOfSquare = 1;/*per eliminare una riga devo avere "width" celle occupate in quella riga, numberSquare è quel numero*/
+		Integer numberOfSquare = 1;/*per eliminare una riga devo avere "width" celle occupate in quella riga, numberSquare ï¿½ quel numero*/
 
 		for(int i = 0 ; i < height * width ; i++) {
 			if( map.containsKey(matrix.get(i).getCoords().getX())) {
@@ -348,6 +382,5 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		}
 	}
-	
-	
+
 }
