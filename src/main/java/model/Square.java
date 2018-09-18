@@ -43,4 +43,7 @@ public class Square {
 		return color;
 	}
 	
+	public String toString() {
+		return this.coords.getX() + " " + this.coords.getY();
+	}
 }

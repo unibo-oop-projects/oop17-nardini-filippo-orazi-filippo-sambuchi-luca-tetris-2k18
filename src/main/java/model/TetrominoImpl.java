@@ -8,7 +8,7 @@ import java.util.List;
 
 public class TetrominoImpl implements Tetromino, Cloneable {
 	private Point2D position;
-	private final List<Point2D> tetrom;
+	private List<Point2D> tetrom;
 	private final SquareColor color;
 	private int grid = 0;
 	private Shape shape;
@@ -28,7 +28,7 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 
 	public List<Square> getAllSquares() {
 		List<Square> l= new LinkedList<>();
-		tetrom.forEach(s -> l.add(new Square(s.getX()+position.getX(),s.getY()+position.getX(),this.color)));
+		tetrom.forEach(s -> l.add(new Square(s.getX(),s.getY(),this.color)));
 		return l;
 	}	
 	
@@ -37,9 +37,15 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 	}
 	
 	public void move(Direction dir) {
+		List<Point2D> app = new ArrayList<>();
 		switch (dir) {  //TODO
 		case DOWN:
-			position = new Point2D(position.getX(), position.getY()+1);
+			tetrom.forEach(sq -> app.add(new Point2D(sq.getX(), sq.getY()+1))	
+			);
+				
+			
+			tetrom = app;
+			/*position = new Point2D(position.getX(), position.getY()+1);*/
 			break;
 		case LEFT:
 			position = new Point2D(position.getX()-1, position.getY());

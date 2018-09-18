@@ -38,7 +38,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private int lines;
 	private int currentScore;
 	private List<Square> board = new ArrayList<>(); //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
-	private Tetromino current;
+	private Tetromino current ;
 	private List<Square> tetramino;
 	private List<Square> initialSquare;
 	private boolean gameOver;
@@ -270,7 +270,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	private boolean isOutOfBounds(List<Square> app) {
 		return app.stream()
-				.filter(y -> y.getCoords().getX() > height && y.getCoords().getY() > width)
+				.filter(y -> y.getCoords().getX() >= height && y.getCoords().getY() >= width)
 				.count() > 0;
 	}
 

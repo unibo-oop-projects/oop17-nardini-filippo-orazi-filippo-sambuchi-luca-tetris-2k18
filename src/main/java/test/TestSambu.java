@@ -47,13 +47,15 @@ public class TestSambu {
 	    public void testMoveAndRotate() {
 			final TetrisImpl t = new TetrisImpl(10, 20);
 			/*final Tetromino t = new TetrominoImpl();*/
-			System.out.println("ciao");
+			
 
 	    	List<Square> tetromino = new ArrayList<>(); 
 	    	List<Square> app = new ArrayList<>();
 
 			app = t.getCurrentTetromino().getAllSquares();
 
+			System.out.println(t.getCurrentTetromino().getAllSquares());
+			t.move(DOWN);
 			System.out.println(t.getCurrentTetromino().getAllSquares());
 			t.move(DOWN);
 			System.out.println(t.getCurrentTetromino().getAllSquares());
