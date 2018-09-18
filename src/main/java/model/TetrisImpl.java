@@ -251,10 +251,11 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 	
 	
-	private boolean is
+/*	private boolean is*/
 	private void getTetromino() {
 		this.current = generator.newTetromino(queue.getNext());
-		initialSquare = current.getAllSquares();
+		tetramino = current.getAllSquares();
+		initialSquare = tetramino;
 		checkHold = false;
 		if(checkTouch(tetramino)) {
 			gameOver=true;
