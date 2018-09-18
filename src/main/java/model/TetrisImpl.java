@@ -122,7 +122,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.board = new ArrayList<>();
 		this.accumulator = 0;
 		this.softDrop = false;
-		this.current = generator.newTetromino(queue.getNext());
+		getTetromino();
 		current.getAllSquares().forEach(t -> {
 			System.out.println(t.getCoords().getX() + " " + t.getCoords().getY());
 		});
@@ -176,11 +176,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	@Override
 	public List<Shape> getNext() {
 		/*current = generator.newTetromino(queue.getNext());
-		initialSquare = current.getAllSquares();
-		checkHold = false;
-				if(checkTouch(tetramino)) {
-					gameOver=true;
-				}
+		
 		*/
 		return this.queue.getQueue();
 	}
@@ -247,17 +243,25 @@ public class TetrisImpl implements Tetris, Controllable {
 		if(checkTouch(app) && d == Direction.DOWN) {
 			board.addAll(current.getAllSquares());/*Ancoro il pezzo*/
 			lineElimination(checkEliminationLine());
-			tetramino.clear();
+			getTetromino();
 		}
-		else if(!isOutOfBounds(app)) {
+		else if(!(isOutOfBounds(app) || checkTouch(app)) ) {
 			current.move(d);
-		}
-		
-		
-			
-			
-		
+		}	
 	}
+	
+	
+/*	private boolean is*/
+	private void getTetromino() {
+		this.current = generator.newTetromino(queue.getNext());
+		tetramino = current.getAllSquares();
+		initialSquare = tetramino;
+		checkHold = false;
+		if(checkTouch(tetramino)) {
+			gameOver=true;
+		}
+	}
+	
 	
 	private boolean checkTouch(List<Square> app) {
 		boolean b = app.stream().filter(y -> board.contains(y)).count() > 0 ;

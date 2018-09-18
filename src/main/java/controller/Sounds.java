@@ -67,6 +67,9 @@ public enum Sounds {
 	   clip.stop();
    }
    
+   public void loopSound() {
+	   clip.loop(Clip.LOOP_CONTINUOUSLY);
+   }
    // pre-load all the sound files.
    static public void init() {
       values(); // calls the constructor 

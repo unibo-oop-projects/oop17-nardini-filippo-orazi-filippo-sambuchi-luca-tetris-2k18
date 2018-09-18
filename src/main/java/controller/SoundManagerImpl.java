@@ -28,6 +28,11 @@ public class SoundManagerImpl implements SoundManager{
 		  
 		
 	}
+	
+	
+	public void loopSound(Sounds action) {
+		      action.loopSound();	
+		}
 
 	/*@Override
 	public float getVolume() {

@@ -23,12 +23,12 @@ public class MainApplication extends Application {
 		
 		Sounds.init();
 		SoundManagerImpl sm = new SoundManagerImpl();
-		sm.playAllSounds(Arrays.asList(THEME));
+		sm.loopSound(THEME);
 		
 	
-
 	
 		Displayable mainWindows = new HighScoreForm(stage, 150);
+
 		stage.setScene(mainWindows.getScene());
 		stage.getScene().getStylesheets().add("style.css");
 		
