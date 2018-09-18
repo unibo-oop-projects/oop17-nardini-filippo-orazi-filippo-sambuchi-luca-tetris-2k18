@@ -4,13 +4,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.sun.javafx.scene.traversal.Direction;
+
 import main.java.model.FileScoreboard;
 import main.java.model.Record;
 import main.java.model.Square;
 import main.java.model.SquareColor;
 import main.java.model.TetrisImpl;
 import main.java.model.Tetromino;
-
+import static main.java.model.Tetromino.Direction.*;
 import static org.junit.Assert.*;
 
 public class TestSambu {
@@ -45,8 +47,17 @@ public class TestSambu {
 	    public void testMoveAndRotate() {
 			final TetrisImpl t = new TetrisImpl(10, 20);
 			/*final Tetromino t = new TetrominoImpl();*/
-			final List<Square> tetromino = new ArrayList<>(Arrays.asList(new Square(4, 0, SquareColor.AZURE) , new Square(5, 0, SquareColor.AZURE) , new Square(6, 0, SquareColor.AZURE) , new Square(7, 0, SquareColor.AZURE))); //pezzo 'I'
-			
+			System.out.println("ciao");
+
+	    	List<Square> tetromino = new ArrayList<>(); 
+	    	List<Square> app = new ArrayList<>();
+
+			app = t.getCurrentTetromino().getAllSquares();
+
+			System.out.println(t.getCurrentTetromino().getAllSquares());
+			t.move(DOWN);
+			System.out.println(t.getCurrentTetromino().getAllSquares());
+			/*assertEquals(t.getCurrentTetromino().getAllSquares(), Arrays.asList());*/
 		}
 
 	

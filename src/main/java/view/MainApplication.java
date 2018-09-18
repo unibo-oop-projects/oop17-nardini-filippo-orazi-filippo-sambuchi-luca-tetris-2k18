@@ -23,10 +23,8 @@ public class MainApplication extends Application {
 		
 		Sounds.init();
 		SoundManagerImpl sm = new SoundManagerImpl();
-		sm.playAllSounds(Arrays.asList(THEME));
+		sm.loopSound(THEME);
 		
-	
-
 	
 		Displayable mainWindows = new MainWindows(stage);
 		stage.setScene(mainWindows.getScene());
