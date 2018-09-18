@@ -28,7 +28,7 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 
 	public List<Square> getAllSquares() {
 		List<Square> l= new LinkedList<>();
-		tetrom.forEach(s -> l.add(new Square(s.getX(),s.getY(),this.color)));
+		tetrom.forEach(s -> l.add(new Square(s.getX()+position.getX(),s.getY()+position.getY(),this.color)));
 		return l;
 	}	
 	
@@ -40,12 +40,7 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 		List<Point2D> app = new ArrayList<>();
 		switch (dir) {  //TODO
 		case DOWN:
-			tetrom.forEach(sq -> app.add(new Point2D(sq.getX(), sq.getY()+1))	
-			);
-				
-			
-			tetrom = app;
-			/*position = new Point2D(position.getX(), position.getY()+1);*/
+			position = new Point2D(position.getX(), position.getY()+1);
 			break;
 		case LEFT:
 			position = new Point2D(position.getX()-1, position.getY());

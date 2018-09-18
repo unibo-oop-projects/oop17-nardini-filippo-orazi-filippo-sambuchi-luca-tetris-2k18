@@ -12,6 +12,7 @@ import java.util.concurrent.TimeUnit;
 
 
 
+
 public class MainApplication extends Application {
 	
 	@Override
@@ -27,7 +28,7 @@ public class MainApplication extends Application {
 		
 	
 	
-		Displayable mainWindows = new HighScoreForm(stage, 150);
+		Displayable mainWindows = new MainWindows(stage);
 
 		stage.setScene(mainWindows.getScene());
 		stage.getScene().getStylesheets().add("style.css");
