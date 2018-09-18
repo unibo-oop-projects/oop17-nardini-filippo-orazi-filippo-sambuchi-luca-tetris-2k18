@@ -1,11 +1,14 @@
 package main.java.controller;
 import main.java.view.Displayable;
+import main.java.view.GameOverWindow;
 import main.java.view.GameViewImpl;
+import main.java.view.HighScoreForm;
 
 import java.util.List;
 
 import javafx.application.Platform;
 import javafx.stage.Stage;
+import main.java.model.FileScoreboard;
 import main.java.model.Input;
 import main.java.model.Tetris;
 
@@ -16,12 +19,14 @@ public class GameLoopImpl extends Thread implements GameLoop{
 	private boolean paused;
 	final private Tetris game;
 	final private GameViewImpl view;
+	final Stage stage;
 	
 	public GameLoopImpl(Tetris game, Stage stage){
 		super();
 		this.game = game;
 		this.view = new GameViewImpl(this, stage);
 		this.paused = false;
+		this.stage = stage;
 	}
 	
 	public void run() {
@@ -49,9 +54,22 @@ public class GameLoopImpl extends Thread implements GameLoop{
 				}
 			}	  
 		}
+		gameOver();
 	}
 	
 	
+	private void gameOver() {
+		if(new FileScoreboard().listCurrent()
+								.stream()
+								.filter(t -> t.getScore()<game.getScore())
+								.count() < 10) {
+			stage.setScene(new HighScoreForm(stage, game.getScore()).getScene());
+		}else {
+			stage.setScene(new GameOverWindow(stage).getScene());
+		}
+		this.interrupt();
+	}
+
 	public boolean isPaused() {
 		return this.paused;
 	}

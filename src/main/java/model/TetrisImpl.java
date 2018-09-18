@@ -224,9 +224,9 @@ public class TetrisImpl implements Tetris, Controllable {
 		Tetromino temp = current.clone();
 		temp.rotate(r);
 		app = temp.getAllSquares();
-		if (!(checkTouch(app) || isOutOfBounds(app))) {
+	//	if (!(checkTouch(app) || isOutOfBounds(app))) {
 			current.rotate(r);
-		}
+	//	}
 
 		
 	}
