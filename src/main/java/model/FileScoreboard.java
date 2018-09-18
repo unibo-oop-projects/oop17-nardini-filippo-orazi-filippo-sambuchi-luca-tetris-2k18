@@ -38,7 +38,7 @@ public class FileScoreboard {
 			for(Record r : list) {
 				bw.write(r.getName());
 				bw.newLine();
-				bw.write(r.getScore());
+				bw.write(String.valueOf(r.getScore()));
 				bw.newLine();
 			}
 		} catch (IOException e) {

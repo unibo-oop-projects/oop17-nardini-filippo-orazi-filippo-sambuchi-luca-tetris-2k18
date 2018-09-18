@@ -85,3 +85,7 @@
     -fx-alignment: center;
     -fx-padding: 0 0;
 }
+
+.temp{
+	-fx-opacity: 1;
+}

@@ -264,7 +264,8 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	
 	private boolean checkTouch(List<Square> app) {
-		return app.stream().filter(y -> board.contains(y)).count() > 0 ;
+		boolean b = app.stream().filter(y -> board.contains(y)).count() > 0 ;
+		return b;
 	}
 	
 	
