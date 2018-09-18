@@ -166,13 +166,14 @@ public class GameViewImpl implements GameView, Displayable {
 
 	@Override
 	public void updateBoard(List<Square> board) {
-		System.out.println("BOARD:");
-		board.forEach((s) -> {
-			System.out.println(s.getCoords().getX() + ":" + s.getCoords().getY());
-		});
+		//sSystem.out.println("---------BOARD:");
+		//board.forEach((s) -> {
+		//	System.out.println(s.getCoords().getX() + ":" + s.getCoords().getY());
+		//});
 		this.gameGc.setFill(BG_COLOR);
 		this.gameGc.fillRect(0, 0, this.game.getWidth(), this.game.getHeight());
 		board.forEach(this::draw);
+		//System.out.println("---------END BOARD");
 	}
 
 	@Override
@@ -228,9 +229,9 @@ public class GameViewImpl implements GameView, Displayable {
 		case F:
 			inputs.add(Input.ROTATE_CW);
 			break;
-		case SPACE:
-			inputs.add(Input.HOLD);
-			break;
+		//case SPACE:
+			//inputs.add(Input.HOLD);
+			//break;
 		default:
 		}
 	}

@@ -1,11 +1,16 @@
 package main.java.controller;
 import main.java.view.Displayable;
 import main.java.view.GameViewImpl;
+
+import java.util.List;
+
+import javafx.application.Platform;
 import javafx.stage.Stage;
+import main.java.model.Input;
 import main.java.model.Tetris;
 
 public class GameLoopImpl extends Thread implements GameLoop{
-	private static final double frameRate = 1 /60.0;
+	private static final double frameRate = 1000.0 / 60;
 
 	private boolean running;
 	private boolean paused;
@@ -21,7 +26,7 @@ public class GameLoopImpl extends Thread implements GameLoop{
 	
 	public void run() {
 		//System.out.println("RUN!");
-		double lastKnownTime= System.currentTimeMillis();
+		double lastKnownTime = System.currentTimeMillis();
 		while (running) {
 			//System.out.println("RUNNING!");
 			if (isPaused()) {
@@ -29,17 +34,19 @@ public class GameLoopImpl extends Thread implements GameLoop{
 			}else {
 				double thisTime = System.currentTimeMillis();
 				double elapsed = thisTime - lastKnownTime;
-				lastKnownTime = thisTime;  
-				
+				lastKnownTime = thisTime;
+					
 				//System.out.println(elapsed);
-				while( elapsed > 0.0) {
-					System.out.println("CICLO IMPORTANTE!");
-					double delta = Math.min(elapsed, frameRate);
-					game.sendInput(view.getInputs());
-					game.update(delta); 
-					elapsed -= delta;
+				while( elapsed > 1 / frameRate) {
+					//System.out.println("CICLO IMPORTANTE!");
+					//double delta = Math.min(elapsed, frameRate);
+					List<Input> inputs = view.getInputs();
+					inputs.forEach(i -> System.out.println(i.name()));
+					game.sendInput(inputs);
+					game.update(1 / frameRate); 
+					elapsed -= (1 / frameRate);
+					this.renderGame();
 				}
-				this.renderGame();
 			}	  
 		}
 	}
@@ -59,12 +66,14 @@ public class GameLoopImpl extends Thread implements GameLoop{
 	}
 
 	private void renderGame() {
-		view.updateScore(game.getScore());
-		view.updateLines(game.getLines());
-		view.updateLevel(game.getCurrentLevel());
-		view.updateBoard(game.getBoard());
-		view.updateNext(game.getNext().get(0));
-	//	view.updateHold();//TODO
+		Platform.runLater(() -> {
+			view.updateScore(game.getScore());
+			view.updateLines(game.getLines());
+			view.updateLevel(game.getCurrentLevel());
+			view.updateBoard(game.getBoard());
+			view.updateNext(game.getNext().get(0));
+			//	view.updateHold();//TODO
+		});
 	}
 
 	@Override

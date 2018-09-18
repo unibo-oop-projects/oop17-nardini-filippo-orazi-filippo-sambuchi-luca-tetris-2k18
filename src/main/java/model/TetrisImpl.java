@@ -113,7 +113,9 @@ public class TetrisImpl implements Tetris, Controllable {
 			private final Random rng = new Random();
 			@Override
 			public Shape get() {
-				return shapes.get(rng.nextInt(shapes.size()));
+				Shape s = shapes.get(rng.nextInt(shapes.size()));
+				System.out.println(s.name());
+				return s;
 			}
 		}, 1);
 		this.inputs = new ArrayList<>();
@@ -121,6 +123,9 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.accumulator = 0;
 		this.softDrop = false;
 		this.current = generator.newTetromino(queue.getNext());
+		current.getAllSquares().forEach(t -> {
+			System.out.println(t.getCoords().getX() + " " + t.getCoords().getY());
+		});
 	}
 
 	/**
@@ -207,7 +212,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		double p;
 		
 		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
-			System.out.println("Tetris update");
+			System.out.println("Tetris update: " + p);
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 			

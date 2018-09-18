@@ -32,7 +32,7 @@ public class TetrominoGenerator {
 			return new TetrominoImpl.Builder()
 						.addPosition(new Point2D(width/2-1, 0))
 						.addShape(shape)
-						.addColor(SquareColor.BLUE)
+						.addColor(SquareColor.AZURE)
 						.addPoint(new Point2D (1,0))
 						.addPoint(new Point2D (1,1))
 						.addPoint(new Point2D (1,2))

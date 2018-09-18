@@ -55,16 +55,6 @@ public class MainWindows implements Displayable {
 			GameLoopImpl gL = new GameLoopImpl(t, stage);
 			stage.setScene(gL.getView().getScene());
 			gL.start();
-			Runnable r = () -> {
-				try {
-					Thread.sleep(5000);
-					gL.stop();
-				} catch (InterruptedException ex) {
-					// TODO Auto-generated catch block
-					ex.printStackTrace();
-				}
-			};
-			new Thread(r).start();
 		});
 		
 		highscore.setOnAction(e -> {
