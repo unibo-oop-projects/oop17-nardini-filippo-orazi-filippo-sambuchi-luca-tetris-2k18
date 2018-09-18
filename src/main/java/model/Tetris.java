@@ -36,7 +36,7 @@ public interface Tetris {
 	/**
 	 * Getter for the queue.
 	 */
-	List<Square> getNext();
+	List<Shape> getNext();
 	
 	/**
 	 * Getter for the held tetromino.

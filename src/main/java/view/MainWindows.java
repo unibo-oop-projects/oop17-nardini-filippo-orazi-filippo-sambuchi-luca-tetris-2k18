@@ -1,5 +1,4 @@
 package main.java.view;
-import javafx.application.Application;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -9,7 +8,13 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
-import java.awt.Toolkit;
+import main.java.controller.GameLoop;
+import main.java.controller.GameLoopImpl;
+import main.java.model.Tetris;
+import main.java.model.TetrisImpl;
+
+import static main.java.view.Dimensions.HEIGHT;
+import static main.java.view.Dimensions.WIDTH;
 
 import javafx.scene.Node;
 
@@ -44,6 +49,23 @@ public class MainWindows implements Displayable {
 		Button highscore = new Button("HIGHSCORE");
 		Button options = new Button("OPTIONS");
 		Button exit = new Button("EXIT");
+		
+		singlePlayer.setOnAction(e -> {
+			Tetris t = new TetrisImpl(10, 20);
+			GameLoopImpl gL = new GameLoopImpl(t, stage);
+			stage.setScene(gL.getView().getScene());
+			gL.start();
+			Runnable r = () -> {
+				try {
+					Thread.sleep(5000);
+					gL.stop();
+				} catch (InterruptedException ex) {
+					// TODO Auto-generated catch block
+					ex.printStackTrace();
+				}
+			};
+			new Thread(r).start();
+		});
 		
 		highscore.setOnAction(e -> {
 			 Stage scoreBoard = new Stage();

@@ -23,12 +23,6 @@ public class AutofillableQueue<T> {
 		this.queue = new LinkedList<>(Stream.of(this.supplier.get())
 			.limit(size)
 			.collect(Collectors.toList()));
-		/*for version:
-		
-		this.queue = new LinkedList<>();
-		for (int i = 0; i < size; i++) {
-			this.queue.add(this.supplier.get());
-		}*/
 	}
 	
 	public List<T> getQueue() {

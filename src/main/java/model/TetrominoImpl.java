@@ -28,7 +28,7 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 
 	public List<Square> getAllSquares() {
 		List<Square> l= new LinkedList<>();
-		tetrom.forEach(s -> l.add(new Square(s.getX(),s.getY(),this.color)));
+		tetrom.forEach(s -> l.add(new Square(s.getX()+position.getX(),s.getY()+position.getX(),this.color)));
 		return l;
 	}	
 	

@@ -54,10 +54,10 @@ public class TetrisImpl implements Tetris, Controllable {
 	/**
 	 * Class constructor.
 	 */	
-	public TetrisImpl(int height, int width) {
+	public TetrisImpl(int width, int height) {
 		
 		generator = new TetrominoGenerator(width);
-		tetramino= current.getAllSquares();
+		//tetramino= current.getAllSquares();
 		gameOver=false;
 		
 		this.height = height;
@@ -120,6 +120,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.board = new ArrayList<>();
 		this.accumulator = 0;
 		this.softDrop = false;
+		this.current = generator.newTetromino(queue.getNext());
 	}
 
 	/**
@@ -168,13 +169,15 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the queue.
 	 */
 	@Override
-	public List<Square> getNext() {
-		current = generator.newTetromino(queue.getNext());
+	public List<Shape> getNext() {
+		/*current = generator.newTetromino(queue.getNext());
 		initialSquare = current.getAllSquares();
 		checkHold = false;
 				if(checkTouch(tetramino)) {
 					gameOver=true;
 				}
+		*/
+		return this.queue.getQueue();
 	}
 
 	/**
@@ -182,7 +185,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public Shape getHold() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 	
@@ -205,6 +207,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		double p;
 		
 		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
+			System.out.println("Tetris update");
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 			
@@ -282,7 +285,8 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the gravity value.
 	 */
 	private double getPeriod() {
-		return 1 / gravityManager.get(getCurrentLevel());
+		return 1000;
+		//return 1 / gravityManager.get(getCurrentLevel()); //TODO
 	}
 	
 	/**
@@ -361,7 +365,7 @@ public class TetrisImpl implements Tetris, Controllable {
 			checkHold = true;
 			if(listHold.isEmpty()) {
 				listHold.addAll(initialSquare);
-				newTetramino();	
+				//newTetramino(); //TODO	
 			}
 			else {
 				list.addAll(listHold);

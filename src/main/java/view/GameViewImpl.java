@@ -158,6 +158,7 @@ public class GameViewImpl implements GameView, Displayable {
 	@Override
 	public Scene getScene() {
 		Scene s = new Scene(main, TILE_LENGTH * HEIGHT, TILE_LENGTH * HEIGHT);
+		s.getStylesheets().add("style.css");
 		s.setOnKeyPressed(this::resolveKeyPressed);
 		s.setOnKeyReleased(this::resolveKeyReleased);
         return s;
@@ -165,6 +166,10 @@ public class GameViewImpl implements GameView, Displayable {
 
 	@Override
 	public void updateBoard(List<Square> board) {
+		System.out.println("BOARD:");
+		board.forEach((s) -> {
+			System.out.println(s.getCoords().getX() + ":" + s.getCoords().getY());
+		});
 		this.gameGc.setFill(BG_COLOR);
 		this.gameGc.fillRect(0, 0, this.game.getWidth(), this.game.getHeight());
 		board.forEach(this::draw);
@@ -174,7 +179,7 @@ public class GameViewImpl implements GameView, Displayable {
 	public void updateNext(Shape shape) {
 		this.nextGc.setFill(BG_COLOR);
 		this.nextGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
-		Tetromino t = new TetrominoGenerator().newTetromino(new Point2D(1, 1), shape);
+		Tetromino t = new TetrominoGenerator(4).newTetromino(shape);
 		t.getAllSquares().forEach(s -> {
 			this.nextGc.setFill(colorMapper.map(s.getColor()));
 			this.nextGc.fillRoundRect(s.getCoords().getX() * SIDE_TILE_LENGTH,
@@ -186,7 +191,7 @@ public class GameViewImpl implements GameView, Displayable {
 	public void updateHold(Shape shape) {
 		this.holdGc.setFill(BG_COLOR);
 		this.holdGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
-		Tetromino t = new TetrominoGenerator().newTetromino(new Point2D(1, 1), shape);
+		Tetromino t = new TetrominoGenerator(4).newTetromino(shape);
 		t.getAllSquares().forEach(s -> {
 			this.holdGc.setFill(colorMapper.map(s.getColor()));
 			this.holdGc.fillRoundRect(s.getCoords().getX() * SIDE_TILE_LENGTH,
@@ -240,9 +245,8 @@ public class GameViewImpl implements GameView, Displayable {
 	}
 	
 	private void pause() {
-		errore_cosi_non_compila();
 		/* qui va la schermata di pausa di filo */
-		this.stage.setScene(value);
+		this.stage.setScene(new PauseView(stage).getScene()); //TODO
 	}
 
 }
