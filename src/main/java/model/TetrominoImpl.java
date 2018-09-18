@@ -105,12 +105,6 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 			if(tetrom.size() != 4) {
 				throw new IllegalStateException();
 			}
-			tetrom.forEach(t -> {
-				System.out.println(t.getX() + " " + t.getY());
-			});
-			System.out.println(position);
-			System.out.println(color);
-			System.out.println(shape);
 			return new TetrominoImpl(tetrom, position, color, shape);
 		}
 		

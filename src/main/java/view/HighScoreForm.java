@@ -1,16 +1,14 @@
 package main.java.view;
 
-import javafx.scene.control.TextField;
-
-import static main.java.view.Dimensions.*;
-
-import com.sun.xml.internal.bind.util.Which;
+import static main.java.view.Dimensions.HEIGHT;
+import static main.java.view.Dimensions.WIDTH;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main.java.model.FileScoreboard;
@@ -29,7 +27,7 @@ public class HighScoreForm implements Displayable{
 		TextField text = new TextField();
 		apply.setOnAction(e -> {
 			FileScoreboard f = new FileScoreboard();
-			f.writeFile(text.getText(), score);
+		//	f.writeFile(text.getText(), score);
 			stage.setScene(new GameOverWindow(stage).getScene());
 		});
 		point.getStyleClass().add("sub-title-label");
