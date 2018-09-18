@@ -18,7 +18,7 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 		this.position = new Point2D(position.getX(),position.getY());
 		this.color = color;
 		this.shape=shape;
-		tetrom.forEach(p -> this.grid = Math.max(p.getX(),Math.max(p.getX(),grid)));
+		tetrom.forEach(p -> this.grid = Math.max(p.getX(),Math.max(p.getY(),grid)));
 		this.grid++;
 	}
 	
@@ -37,7 +37,6 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 	}
 	
 	public void move(Direction dir) {
-		List<Point2D> app = new ArrayList<>();
 		switch (dir) {  //TODO
 		case DOWN:
 			position = new Point2D(position.getX(), position.getY()+1);
@@ -58,11 +57,15 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 	public void rotate(RotationSense rotSense) {
 		switch (rotSense) {
 		case CLOCKWISE:
-			tetrom.stream().map(p->new Point2D((1-p.getY()-grid+2), p.getX()));
+			List<Point2D> temp = new LinkedList<>();
+			tetrom.forEach(p -> {
+				temp.add(new Point2D(1-(p.getY()-(grid - 2)), p.getX()));
+			});
+			tetrom = temp;
 			break;
 		case COUNTERCLOCKWISE:	// TODO
 			for(int i=0;i<3;i++) {
-				tetrom.stream().map(p->new Point2D((1-p.getY()-grid+2), p.getX()));
+				this.rotate(rotSense.CLOCKWISE);
 			}
 		}
 	}

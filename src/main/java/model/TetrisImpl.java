@@ -208,9 +208,8 @@ public class TetrisImpl implements Tetris, Controllable {
 		double p;
 		
 		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
-			System.out.println("Tetris update: " + p);
 			this.accumulator -= p;
-			this.move(Direction.DOWN);
+	//f		this.move(Direction.DOWN);
 			
 		}
 	}
@@ -224,9 +223,9 @@ public class TetrisImpl implements Tetris, Controllable {
 		Tetromino temp = current.clone();
 		temp.rotate(r);
 		app = temp.getAllSquares();
-	//	if (!(checkTouch(app) || isOutOfBounds(app))) {
+		if (!(checkTouch(app) || isOutOfBounds(app))) {
 			current.rotate(r);
-	//	}
+		}
 
 		
 	}
