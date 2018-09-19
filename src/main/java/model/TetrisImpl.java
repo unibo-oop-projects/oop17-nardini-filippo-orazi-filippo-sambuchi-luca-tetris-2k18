@@ -372,7 +372,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		return map;
 	}
 	
-	private void shift_lines(List<Integer> lines) {
+	private void shiftLines(List<Integer> lines) {
 		lines.forEach((l) -> {
 			this.board.stream()
 			.filter(s -> s.getCoords().getY() < l)
