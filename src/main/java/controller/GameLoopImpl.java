@@ -97,8 +97,8 @@ public class GameLoopImpl extends Thread implements GameLoop{
 	private void gameOver() {
 		if(new FileScoreboard().listCurrent()
 								.stream()
-								.filter(t -> t.getScore()<game.getScore())
-								.count() > 10) {
+								.filter(t -> t.getScore()>game.getScore())
+								.count() < 10) {
 			Platform.runLater(() -> stage.setScene(new HighScoreForm(stage, game.getScore()).getScene()));
 		}else {
 			Platform.runLater(()->stage.setScene(new GameOverWindow(stage).getScene()));

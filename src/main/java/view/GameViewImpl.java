@@ -13,6 +13,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -32,6 +33,7 @@ public class GameViewImpl implements GameView, Displayable {
 	private final BorderPane main;
 	private final VBox status;
 	private final VBox status_left;
+	private final HBox mainTest;
 	
 	private final Canvas game;
 	private final GraphicsContext gameGc;
@@ -55,7 +57,7 @@ public class GameViewImpl implements GameView, Displayable {
 	private final List<Input> inputs;
 	private final ColorMapper colorMapper = new ColorMapper() {
 		Map<SquareColor, Color> colors = new ImmutableMap.Builder<SquareColor, Color>()
-				.put(SquareColor.AZURE, Color.AZURE)
+				.put(SquareColor.AZURE, Color.LIGHTBLUE)
 				.put(SquareColor.BLUE, Color.BLUE)
 				.put(SquareColor.GREEN, Color.GREEN)
 				.put(SquareColor.ORANGE, Color.ORANGE)
@@ -86,25 +88,6 @@ public class GameViewImpl implements GameView, Displayable {
 		this.gameGc = game.getGraphicsContext2D();
 		this.gameGc.setFill(BG_COLOR);
 		this.gameGc.fillRect(0, 0, game.getWidth(), game.getHeight());
-		//////////////////////////////////
-//		Runnable r = () -> {
-//			for (int i = 0; i < 20; i++) {
-//				List<Square> list = new ArrayList<>();
-//				list.add(new Square(5, i, SquareColor.RED));
-//				list.add(new Square(4, i, SquareColor.RED));
-//				list.add(new Square(3, i, SquareColor.RED));
-//				list.add(new Square(2, i, SquareColor.RED));
-//				this.updateBoard(list);
-//				try {
-//					Thread.sleep(500);
-//				} catch (InterruptedException e) {
-//					// TODO Auto-generated catch block
-//					e.printStackTrace();
-//				}
-//			}
-//		};
-//		new Thread(r).start();
-		///////////////////////////////////
 		this.score = new Label("10");
 		this.score.getStyleClass().add("game-label");
 		this.lines = new Label("1000000");
@@ -119,17 +102,19 @@ public class GameViewImpl implements GameView, Displayable {
 		this.hold = new Canvas(SIDE_WIDTH * SIDE_TILE_LENGTH, SIDE_HEIGHT * SIDE_TILE_LENGTH);
 		this.holdGc = hold.getGraphicsContext2D();
 		this.holdGc.setFill(BG_COLOR);
-		this.holdGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
-
-		//this.updateHold(Shape.I);
-		//this.updateNext(Shape.O);
+		this.holdGc.fillRect(0, 0, this.hold.getWidth(), this.hold.getHeight());
 		
 		this.status.getChildren().addAll(new Label("Next"), next, new Label("Score"), score, new Label("Lines"), lines, new Label("Level"), level);
 		this.status_left.getChildren().addAll(new Label("Hold"), hold);
-		this.main.setTop(null);
+		
+		this.mainTest = new HBox(50);
+		
 		this.main.setCenter(game);
 		this.main.setRight(status);
 		this.main.setLeft(status_left);
+		
+		this.mainTest.getChildren().addAll(status_left, game, status);
+		this.mainTest.setAlignment(Pos.CENTER);
 		
 		this.inputs = new ArrayList<>();
 	}
@@ -158,7 +143,11 @@ public class GameViewImpl implements GameView, Displayable {
 
 	@Override
 	public Scene getScene() {
-		Scene s = new Scene(main, TILE_LENGTH * HEIGHT, TILE_LENGTH * HEIGHT);
+		//Scene s = new Scene(mainTest, TILE_LENGTH * HEIGHT, TILE_LENGTH * HEIGHT);
+		HBox hbox = new HBox();
+		hbox.setAlignment(Pos.CENTER);
+		hbox.getChildren().add(mainTest);
+		Scene s = new Scene(hbox, WIDTH * TILE_LENGTH * 3, HEIGHT * TILE_LENGTH * 1.5);
 		s.getStylesheets().add("style.css");
 		s.setOnKeyPressed(this::resolveKeyPressed);
 		s.setOnKeyReleased(this::resolveKeyReleased);
@@ -230,9 +219,9 @@ public class GameViewImpl implements GameView, Displayable {
 		case F:
 			inputs.add(Input.ROTATE_CW);
 			break;
-		//case SPACE:
-			//inputs.add(Input.HOLD);
-			//break;
+		case SPACE:
+			inputs.add(Input.HOLD);
+			break;
 		default:
 		}
 	}
