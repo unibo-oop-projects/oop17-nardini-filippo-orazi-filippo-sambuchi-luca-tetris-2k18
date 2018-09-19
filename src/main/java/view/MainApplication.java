@@ -22,9 +22,9 @@ public class MainApplication extends Application {
 		Displayable option = new PauseView(stage);*/
 
 		
-		Sounds.init();
-		SoundManagerImpl sm = new SoundManagerImpl();
-		sm.loopSound(THEME);
+		//Sounds.init();
+		//SoundManagerImpl sm = new SoundManagerImpl();
+		//sm.loopSound(THEME);
 		
 	
 	
