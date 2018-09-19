@@ -32,6 +32,8 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 		return l;
 	}	
 	
+	
+	
 	public SquareColor getColor() {
 		return this.color;
 	}
