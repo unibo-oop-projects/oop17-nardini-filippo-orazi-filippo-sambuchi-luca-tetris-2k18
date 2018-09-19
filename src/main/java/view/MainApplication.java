@@ -32,6 +32,9 @@ public class MainApplication extends Application {
 
 		stage.setScene(mainWindows.getScene());
 		stage.getScene().getStylesheets().add("style.css");
+		stage.setOnCloseRequest((e) -> {
+			System.exit(0);
+		});
 		
 
 
