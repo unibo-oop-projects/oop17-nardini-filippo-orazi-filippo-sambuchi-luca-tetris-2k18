@@ -19,7 +19,7 @@ import java.util.List;
 
 public class FileScoreboard {
 
-	private final static String PATH = "src/main/resource/file/scoreboard.txt";
+	private final static String PATH = System.getProperty("user.home")+System.getProperty("file.separator")+"scoreboard.txt";
 	private List<Record> list ;
 	private final static int NUMBEROFROWS = 10;
 	private final File f;
