@@ -1,6 +1,5 @@
 package main.java.controller;
 import java.io.*;
-import java.net.URL;
 import javax.sound.sampled.*;
    
 
@@ -28,13 +27,10 @@ public enum Sounds {
     DROP("src/main/resources/sound/drop.wav");      
    
 	
-   public static enum Volume {
-      MUTE, LOW, MEDIUM, HIGH
-   }
    
-   private Volume volume = Volume.LOW;
+   private float volume = 50;
    
-   
+   private FloatControl control;
    private Clip clip;
    
    
@@ -45,6 +41,8 @@ public enum Sounds {
          AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(file.toURI().toURL());
          clip = AudioSystem.getClip();
          clip.open(audioInputStream);
+         FloatControl control = (FloatControl)clip.getControl(FloatControl.Type.MASTER_GAIN);
+        
       } catch (UnsupportedAudioFileException e) {
          e.printStackTrace();
       } catch (IOException e) {
@@ -56,7 +54,7 @@ public enum Sounds {
    
    // Play or stop the sounds
    public void playSound() {
-      if (volume != Volume.MUTE) {
+      if (volume > control.getMinimum()) {
          clip.setFramePosition(0); 
          clip.start();     
       }
@@ -71,9 +69,22 @@ public enum Sounds {
 	   clip.loop(Clip.LOOP_CONTINUOUSLY);
    }
    
-   public void setVolume(Volume v) {
-	   this.volume = v;
+   
+   public void setVolume(float level) {
+	   
+	   control.setValue((volume=limit(control,level)));
    }
+   
+   public float getVolume() {
+	   return this.volume;
+   }
+   
+   private float limit(FloatControl control,float level)
+   {
+	   return Math.min(control.getMaximum(), Math.max(control.getMinimum(), level));
+   }
+
+
    // pre-load all the sound files.
    static public void init() {
       values(); // calls the constructor 

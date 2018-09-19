@@ -1,9 +1,11 @@
 package main.java.model;
 
+import java.util.Comparator;
+
 /**simple class used to store the information of the Players
  * 
  */
-public class Record{
+public class Record {
 	private final int score;
 	private final String name;
 	

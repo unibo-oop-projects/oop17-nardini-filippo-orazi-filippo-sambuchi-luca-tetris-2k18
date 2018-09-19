@@ -11,6 +11,7 @@ import java.io.OutputStreamWriter;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 
@@ -18,7 +19,7 @@ import java.util.List;
 
 public class FileScoreboard {
 
-	private final static String PATH = "src/main/resource/file/scoreboard.txt";
+	private final static String PATH = System.getProperty("user.home")+System.getProperty("file.separator")+"scoreboard.txt";
 	private List<Record> list ;
 	private final static int NUMBEROFROWS = 10;
 	private final File f;
@@ -30,9 +31,11 @@ public class FileScoreboard {
 	}
 	
 	public void writeFile(String namePlayer , Integer score) {
-		list.add(new Record(namePlayer , score));
+		
 		if(list.size() >= NUMBEROFROWS) {
 			list.remove(list.size()-1);
+			list.add(new Record(namePlayer , score));
+			list.sort((a,b) -> b.getScore()-a.getScore());
 		}
 		try(BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(f),"UTF-8"))){
 			for(Record r : list) {
