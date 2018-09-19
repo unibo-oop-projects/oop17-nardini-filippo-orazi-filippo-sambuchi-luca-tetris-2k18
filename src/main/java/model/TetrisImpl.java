@@ -53,6 +53,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
 	private TetrominoGenerator generator ;
+	private final static int CONSTANT = 1;
 	
 	/**
 	 * Class constructor.
@@ -82,14 +83,9 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		};
 		this.levelManager = lines -> lines / 10 + 1;
+		
 		this.gravityManager = level -> { 
-			double speedChange;
-			if(this.level == 0 || this.level != level) {
-				this.level = level;
-				speedChange = currentSpeed/3;
-				return currentSpeed -= speedChange;
-			}
-			return currentSpeed;
+			return (CONSTANT * (4/3))^level;
 		};
 		
 		this.inputManager = new InputManager<Controllable>() {
