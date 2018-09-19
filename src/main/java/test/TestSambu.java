@@ -55,7 +55,7 @@ public class TestSambu {
 			app = t.getCurrentTetromino().getAllSquares();
 
 			System.out.println(t.getCurrentTetromino().getAllSquares());
-			t.move(DOWN);
+			t.move(RIGHT);
 			System.out.println(t.getCurrentTetromino().getAllSquares());
 			t.move(DOWN);
 			System.out.println(t.getCurrentTetromino().getAllSquares());

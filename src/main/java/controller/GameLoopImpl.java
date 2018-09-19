@@ -55,7 +55,6 @@ public class GameLoopImpl extends Thread implements GameLoop{
 					//System.out.println("CICLO IMPORTANTE!");
 					//double delta = Math.min(elapsed, frameRate);
 					List<Input> inputs = view.getInputs();
-					inputs.forEach(i -> System.out.println(i.name()));
 					game.sendInput(inputs);
 					game.update(1 / frameRate); 
 					elapsed -= (1 / frameRate);
