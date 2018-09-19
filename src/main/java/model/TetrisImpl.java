@@ -275,6 +275,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		return app.stream()
 				.filter(y -> y.getCoords().getY() >= height|| y.getCoords().getX() < 0 || y.getCoords().getX() >= width)
 				.count() > 0;
+
 	}
 	
 	

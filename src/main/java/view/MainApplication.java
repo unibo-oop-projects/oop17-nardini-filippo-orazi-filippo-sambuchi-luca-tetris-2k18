@@ -28,7 +28,7 @@ public class MainApplication extends Application {
 		
 	
 	
-		Displayable mainWindows = new MainWindows(stage);
+		Displayable mainWindows = new GameOverWindow(stage);
 
 		stage.setScene(mainWindows.getScene());
 		stage.getScene().getStylesheets().add("style.css");

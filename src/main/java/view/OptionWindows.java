@@ -27,6 +27,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
+import main.java.controller.SoundManagerImpl;
 
 import static main.java.view.Dimensions.*;
 import java.text.NumberFormat;
@@ -118,10 +119,12 @@ public class OptionWindows implements Displayable {
 		musicSlide.valueProperty().addListener((obs, oldval, newVal) -> musicSlide.setValue(newVal.intValue()));
 		musicSlide.setLabelFormatter(converter());
 		musicSlide.setShowTickLabels(true);
-		musicSlide.getStylesheets().add(".label");
+		
 		Button apply = new Button("Apply");
 		GridPane.setConstraints(apply, 1, 3);
-		/* TODO the effect of the button */
+		apply.setOnAction(e -> {
+			
+		});
 		
 		mPane.getChildren().addAll(sound,audio,soundEffect,music,musicSlide,apply);
 		
