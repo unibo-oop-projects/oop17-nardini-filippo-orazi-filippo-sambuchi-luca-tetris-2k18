@@ -7,10 +7,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
 import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.Optional;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -181,9 +183,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the held tetromino.
 	 */
 	@Override
-	public Shape getHold() {
+	public Optional<Shape> getHold() {
 
-		return shapeHold;
+		return Optional.ofNullable(shapeHold);
 
 	}
 	

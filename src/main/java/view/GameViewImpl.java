@@ -23,6 +23,7 @@ import main.java.model.Shape;
 import main.java.model.Square;
 import main.java.model.SquareColor;
 import main.java.model.Tetromino;
+import main.java.view.Dimensions;
 import main.java.model.TetrominoGenerator;
 
 public class GameViewImpl implements GameView, Displayable {
@@ -35,9 +36,9 @@ public class GameViewImpl implements GameView, Displayable {
 	private final Canvas game;
 	private final GraphicsContext gameGc;
 	private static final Color BG_COLOR = Color.BLACK;
-	private static final int TILE_LENGTH = 45 ;
 	private static final int HEIGHT = 20;
 	private static final int WIDTH = 10;
+	private static final int TILE_LENGTH = 30;
 
 	private final Label score;
 	private final Label lines;

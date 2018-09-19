@@ -1,6 +1,7 @@
 package main.java.model;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Interface of the Tetris game. It is the core of the model part of the
@@ -41,7 +42,7 @@ public interface Tetris {
 	/**
 	 * Getter for the held tetromino.
 	 */
-	Shape getHold();
+	Optional<Shape> getHold();
 		
 	/**
 	 * Sends the input to the game.
