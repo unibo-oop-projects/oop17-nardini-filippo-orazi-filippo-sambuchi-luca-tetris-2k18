@@ -35,7 +35,7 @@ public class FileScoreboard {
 		if(list.size() >= NUMBEROFROWS) {
 			list.remove(list.size()-1);
 			list.add(new Record(namePlayer , score));
-			list.sort((a,b) -> a.getScore()-b.getScore());
+			list.sort((a,b) -> b.getScore()-a.getScore());
 		}
 		try(BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(f),"UTF-8"))){
 			for(Record r : list) {
