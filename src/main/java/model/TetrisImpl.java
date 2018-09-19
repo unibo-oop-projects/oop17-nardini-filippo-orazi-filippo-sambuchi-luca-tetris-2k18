@@ -2,17 +2,14 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
-import java.util.Optional;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -326,6 +323,7 @@ public class TetrisImpl implements Tetris, Controllable {
 			board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
 					         .collect(Collectors.toList()));	
 			shiftLines(list);	
+			lines += list.size();
 		}		
 	}
 	
