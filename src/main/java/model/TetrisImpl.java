@@ -284,7 +284,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the gravity value.
 	 */
 	private double getPeriod() {
-
 		return 1000 / gravityManager.get(getCurrentLevel()); //TODO
 
 	}

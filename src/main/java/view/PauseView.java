@@ -24,8 +24,11 @@ public class PauseView implements Displayable{
 		
 		Button resume = new Button("Resume Game");
 			resume.setOnAction(e -> {
-				stage.setScene(new GameViewImpl(loop,stage).getScene());
+				GameViewImpl s = new GameViewImpl(loop,stage);
+				stage.setScene(s.getScene());
+				loop.setView(s);
 				loop.togglePause();
+				
 			});
 		
 		layout.getChildren().addAll(resume,exit);

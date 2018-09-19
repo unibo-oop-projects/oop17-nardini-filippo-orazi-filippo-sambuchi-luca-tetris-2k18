@@ -27,7 +27,7 @@ public class HighScoreForm implements Displayable{
 		TextField text = new TextField();
 		apply.setOnAction(e -> {
 			FileScoreboard f = new FileScoreboard();
-		//	f.writeFile(text.getText(), score);
+			f.writeFile(text.getText(), score);
 			stage.setScene(new GameOverWindow(stage).getScene());
 		});
 		point.getStyleClass().add("sub-title-label");
