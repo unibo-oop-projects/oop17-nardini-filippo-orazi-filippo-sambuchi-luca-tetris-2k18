@@ -13,6 +13,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -32,13 +33,14 @@ public class GameViewImpl implements GameView, Displayable {
 	private final BorderPane main;
 	private final VBox status;
 	private final VBox status_left;
+	private final HBox mainTest;
 	
 	private final Canvas game;
 	private final GraphicsContext gameGc;
 	private static final Color BG_COLOR = Color.BLACK;
 	private static final int HEIGHT = 20;
 	private static final int WIDTH = 10;
-	private static final int TILE_LENGTH = 20;
+	private static final int TILE_LENGTH = 30;
 
 	private final Label score;
 	private final Label lines;
@@ -100,14 +102,19 @@ public class GameViewImpl implements GameView, Displayable {
 		this.hold = new Canvas(SIDE_WIDTH * SIDE_TILE_LENGTH, SIDE_HEIGHT * SIDE_TILE_LENGTH);
 		this.holdGc = hold.getGraphicsContext2D();
 		this.holdGc.setFill(BG_COLOR);
-		this.holdGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
+		this.holdGc.fillRect(0, 0, this.hold.getWidth(), this.hold.getHeight());
 		
 		this.status.getChildren().addAll(new Label("Next"), next, new Label("Score"), score, new Label("Lines"), lines, new Label("Level"), level);
 		this.status_left.getChildren().addAll(new Label("Hold"), hold);
-		this.main.setTop(null);
+		
+		this.mainTest = new HBox(50);
+		
 		this.main.setCenter(game);
 		this.main.setRight(status);
 		this.main.setLeft(status_left);
+		
+		this.mainTest.getChildren().addAll(status_left, game, status);
+		this.mainTest.setAlignment(Pos.CENTER);
 		
 		this.inputs = new ArrayList<>();
 	}
@@ -136,7 +143,11 @@ public class GameViewImpl implements GameView, Displayable {
 
 	@Override
 	public Scene getScene() {
-		Scene s = new Scene(main, TILE_LENGTH * HEIGHT, TILE_LENGTH * HEIGHT);
+		//Scene s = new Scene(mainTest, TILE_LENGTH * HEIGHT, TILE_LENGTH * HEIGHT);
+		HBox hbox = new HBox();
+		hbox.setAlignment(Pos.CENTER);
+		hbox.getChildren().add(mainTest);
+		Scene s = new Scene(hbox, WIDTH * TILE_LENGTH * 3, HEIGHT * TILE_LENGTH * 1.5);
 		s.getStylesheets().add("style.css");
 		s.setOnKeyPressed(this::resolveKeyPressed);
 		s.setOnKeyReleased(this::resolveKeyReleased);
@@ -208,9 +219,9 @@ public class GameViewImpl implements GameView, Displayable {
 		case F:
 			inputs.add(Input.ROTATE_CW);
 			break;
-		//case SPACE:
-			//inputs.add(Input.HOLD);
-			//break;
+		case SPACE:
+			inputs.add(Input.HOLD);
+			break;
 		default:
 		}
 	}
