@@ -43,9 +43,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	private List<Square> board = new ArrayList<>(); //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
 	private Tetromino current ;
 	private List<Square> tetramino;
-	private List<Square> initialSquare;
+	private Shape shapeCurrent;
 	private boolean gameOver;
-	private List<Square> listHold = new ArrayList<>();
+	private Shape shapeHold = null;
 	private double currentSpeed = 1.0;
 	private int level = 0;
 	private int height;
@@ -182,7 +182,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public Shape getHold() {
-		return Shape.L;
+
+		return shapeHold;
+
 	}
 	
 	
@@ -249,7 +251,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private void getTetromino() {
 		this.current = generator.newTetromino(queue.getNext());
 		tetramino = current.getAllSquares();
-		initialSquare = tetramino;
+		shapeCurrent = current.getShape();
 		checkHold = false;
 		if(collisionaManager.check(board, current , height)) {
 			gameOver=true;
@@ -378,21 +380,25 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 	
 	public void hold() {
-		List<Square> list = new ArrayList<>();
 		
 		if(!checkHold) {
-			
 			checkHold = true;
-			if(listHold.isEmpty()) {
-				listHold.addAll(initialSquare);
-				//newTetramino(); //TODO	
+			if(shapeHold == null) {
+				shapeHold = shapeCurrent;	
 			}
 			else {
-				list.addAll(listHold);
-				listHold = tetramino;
-				tetramino = list;
+				swap(shapeHold , shapeCurrent);
 			}
 		}
+	}
+	
+	
+	private void swap(Shape s1 , Shape s2) {
+		Shape shapeTemp ;
+		
+		shapeTemp = s1;
+		s1 = s2;
+		s2 = shapeTemp;
 	}
 
 }
