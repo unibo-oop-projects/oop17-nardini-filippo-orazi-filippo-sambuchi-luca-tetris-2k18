@@ -2,6 +2,7 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,6 +10,7 @@ import java.util.Map.Entry;
 import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -267,7 +269,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	private boolean checkTouch(List<Square> app) {
 		
-		return app.stream().filter(y -> y.getCoords().getY() >= 20).count() > 0 ;
+		return app.stream().filter(y -> y.getCoords().getY() >= 20 || (containsSquare(y))).count() > 0 ;
 		
 	}
 	
@@ -277,6 +279,14 @@ public class TetrisImpl implements Tetris, Controllable {
 				.filter(y -> y.getCoords().getY() >= height|| y.getCoords().getX() < 0 || y.getCoords().getX() >= width)
 				.count() > 0;
 
+	}
+	
+	
+	private boolean containsSquare(Square s) {
+		return board.stream()
+				.filter(b -> b.getCoords().getX() == s.getCoords().getX() && b.getCoords().getY() == s.getCoords().getY())
+				.count() > 0;
+		
 	}
 
 	/**
@@ -333,13 +343,19 @@ public class TetrisImpl implements Tetris, Controllable {
 
 	@Override
 	public void lineElimination(List<Integer> list) {
+		List<Square> temp = new ArrayList<>();
 		if(!list.isEmpty()) {
-			board.forEach(s ->{
+			/*board.forEach(s ->{
 				if(list.contains(s.getCoords().getY())) {
-					board.remove(s);
+					temp.add(s);
+					
 				}
-			});
+			});*/
+			board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
+					         .collect(Collectors.toList()));
+			
 		}
+		
 	}
 	
 	/*ritorna  le linee da eliminare*/
@@ -348,6 +364,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		Map<Integer , Integer> map = fillingMap();/*creo una map che ha come key il numero della riga e come values il numero di celle occupate in quella riga*/
 
 		map.entrySet().forEach(e -> {
+			System.out.println(e.getValue());
 			if(e.getValue() == width) {
 				list.add(e.getKey());
 			}
@@ -365,10 +382,11 @@ public class TetrisImpl implements Tetris, Controllable {
 		Integer numberOfSquare = 1;/*per eliminare una riga devo avere "width" celle occupate in quella riga, numberSquare � quel numero*/
 
 		for(int i = 0 ; i < board.size() ; i++) {
-			if( map.containsKey(board.get(i).getCoords().getX())) {
-				numberOfSquare = map.get(board.get(i).getCoords().getX())+1;
+			numberOfSquare = 1;
+			if( map.containsKey(board.get(i).getCoords().getY())) {
+				numberOfSquare = map.get(board.get(i).getCoords().getY())+1;
 			}
-			map.put(board.get(i).getCoords().getX(), numberOfSquare);
+			map.put(board.get(i).getCoords().getY() , numberOfSquare);
 		}
 		return map;
 	}
