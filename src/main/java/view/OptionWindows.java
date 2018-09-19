@@ -1,9 +1,12 @@
 package main.java.view;
 
 
-import java.awt.Toolkit;
-import java.text.NumberFormat;
+import static main.java.view.Dimensions.HEIGHT;
+import static main.java.view.Dimensions.WIDTH;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.text.NumberFormat;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
@@ -13,24 +16,14 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
-
-
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
-
-
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.GridPane;
-
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
-import javafx.util.StringConverter;
-import main.java.controller.SoundManagerImpl;
-
-import static main.java.view.Dimensions.*;
-import java.text.NumberFormat;
+import main.java.controller.SoundManager;
 
 
 
@@ -38,8 +31,7 @@ public class OptionWindows implements Displayable {
 	private final BorderPane layout;
 	private final Scene scene;
 	private final Stage stage;
-
-	private static double sliderInitValue = 2;
+	private static double sliderInitValue;
 	
 	public Scene getScene() {
 		return scene;
@@ -51,10 +43,12 @@ public class OptionWindows implements Displayable {
 		layout.setTop(titleZone());;
 		layout.setLeft(null);
 		layout.setCenter(musicZone());
+		layout.setRight(commandZone());
 		layout.setBottom(bottomZone());
 		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");
 		this.stage=stage;
+		sliderInitValue = 2 ;//soundManager.getVolume(); 
 	}
 	
 	
@@ -65,6 +59,29 @@ public class OptionWindows implements Displayable {
 		title.getStyleClass().addAll("outline","title");	
 		tPane.getChildren().add(title);
 		return tPane;
+	}
+	
+	private Node commandZone() {
+		FlowPane rPane = new FlowPane(Orientation.HORIZONTAL);
+		rPane.setAlignment(Pos.CENTER);
+		FileInputStream input;
+		try {
+			
+			input = new FileInputStream("src/main/resources/image/comandi.png");
+			final ImageView imv = new ImageView();
+	        final Image image2 = new Image(input);
+	        imv.setImage(image2);
+	        imv.setPreserveRatio(true);
+	        imv.setFitHeight(HEIGHT.getValue()/2);
+	        rPane.getChildren().add(imv);
+	        
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			System.out.println("immage not found");
+		}
+	
+        
+        return rPane;
 	}
 	
 	private Node bottomZone() {
@@ -102,14 +119,15 @@ public class OptionWindows implements Displayable {
 		GridPane.setConstraints(soundEffect, 0, 1);
 		
 		Slider audio = new Slider();
-		audio.setMax(4);
 		audio.setValue(sliderInitValue);
 		GridPane.setConstraints(audio, 1, 1);
 		audio.valueProperty().addListener((obs, oldval, newVal) -> audio.setValue(newVal.intValue()));
-		audio.setLabelFormatter(converter());
-		audio.setShowTickLabels(true);
-		
-		Label music= new Label("Music");
+	
+		Label audioLabel = new Label();
+		audioLabel.textProperty().bindBidirectional(audio.valueProperty(), NumberFormat.getNumberInstance());
+		GridPane.setConstraints(audioLabel, 2, 1);
+
+	/*	Label music= new Label("Music");
 		GridPane.setConstraints(music, 0, 2);
 		
 		Slider musicSlide = new Slider();
@@ -117,20 +135,23 @@ public class OptionWindows implements Displayable {
 		musicSlide.setMax(4);
 		GridPane.setConstraints(musicSlide, 1, 2);
 		musicSlide.valueProperty().addListener((obs, oldval, newVal) -> musicSlide.setValue(newVal.intValue()));
-		musicSlide.setLabelFormatter(converter());
-		musicSlide.setShowTickLabels(true);
-		
+	//	musicSlide.setLabelFormatter(converter());
+	//	musicSlide.setShowTickLabels(true);
+	*/	
 		Button apply = new Button("Apply");
+		apply.setOnAction(e -> {
+	//		soundManager.setVolume(audio.getValue()/100);
+		});
 		GridPane.setConstraints(apply, 1, 3);
 		apply.setOnAction(e -> {
 			
 		});
 		
-		mPane.getChildren().addAll(sound,audio,soundEffect,music,musicSlide,apply);
+		mPane.getChildren().addAll(sound,audio,soundEffect,audioLabel,apply);
 		
 		return mPane;
 	}
-	private StringConverter<Double> converter(){
+/*	private StringConverter<Double> converter(){
 		return new StringConverter<Double>() {
         
 			@Override
@@ -158,7 +179,7 @@ public class OptionWindows implements Displayable {
 	            }
 	        }
 		};
-	}
+	}*/
 
 
 
