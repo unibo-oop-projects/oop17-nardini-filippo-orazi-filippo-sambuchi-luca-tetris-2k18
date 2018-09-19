@@ -376,7 +376,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		});
 	}
 	
-	private void hold() {
+	public void hold() {
 		List<Square> list = new ArrayList<>();
 		
 		if(!checkHold) {
