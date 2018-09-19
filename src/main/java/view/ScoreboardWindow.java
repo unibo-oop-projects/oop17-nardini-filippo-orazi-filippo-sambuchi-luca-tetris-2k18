@@ -17,7 +17,7 @@ import main.java.model.FileScoreboard;
 
 public class ScoreboardWindow implements Displayable{
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
-	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/2.25;	
+	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/2.0;	
 	private BorderPane layout;
 	private Stage stage;
 	private Scene scene;
