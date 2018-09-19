@@ -37,11 +37,11 @@ public class SoundManagerImpl implements SoundManager{
 		}
 
 	public void setAllVolume(float level) {
-		Arrays.asList(Sounds.values()).forEach(s -> s.setVolume(v));
+		Arrays.asList(Sounds.values()).forEach(s -> s.setVolume(level));
 	}
 	
 	public void setVolumeSound(float level, Sounds s) {
-		s.setVolume(float);
+		s.setVolume( level);
 	}
 	/*@Override
 	public float getVolume() {

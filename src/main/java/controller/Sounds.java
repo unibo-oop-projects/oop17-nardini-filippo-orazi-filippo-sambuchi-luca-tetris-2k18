@@ -56,6 +56,7 @@ public enum Sounds {
    public void playSound() {
       if (volume > control.getMinimum()) {
          clip.setFramePosition(0); 
+       
          clip.start();     
       }
    }
