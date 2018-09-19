@@ -270,7 +270,11 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	private boolean isOutOfBounds(List<Square> app) {
 		return app.stream()
+<<<<<<< HEAD
 				.filter(y -> y.getCoords().getY() >= height|| y.getCoords().getX() < 0 || y.getCoords().getX() >= width)
+=======
+				.filter(y -> y.getCoords().getY() >= height || y.getCoords().getX() >= width || y.getCoords().getX() < 0)
+>>>>>>> 00ffb597d4f154fb540b332a9c70724d69403466
 				.count() > 0;
 	}
 
