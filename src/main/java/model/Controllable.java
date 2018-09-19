@@ -23,4 +23,9 @@ public interface Controllable {
 	 * Setter for the soft-drop mode.
 	 */
 	void setSoftDrop(boolean activated);
+
+	/**
+	 * Activates hold power-up.
+	 */
+	void hold();
 }

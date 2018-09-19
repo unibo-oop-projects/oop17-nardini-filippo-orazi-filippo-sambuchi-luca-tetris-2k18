@@ -53,7 +53,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
 	private TetrominoGenerator generator ;
-	private final static int CONSTANT = 1;
+	private final static int GRAVITY_K = 1;
 	
 	/**
 	 * Class constructor.
@@ -83,11 +83,7 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		};
 		this.levelManager = lines -> lines / 10 + 1;
-		
-		this.gravityManager = level -> { 
-			return (CONSTANT * (4/3))^level;
-		};
-		
+		this.gravityManager = level -> GRAVITY_K * (4/3) ^ level;
 		this.inputManager = new InputManager<Controllable>() {
 
 			private final Map<Input, Consumer<Controllable>> inputs =
@@ -98,7 +94,7 @@ public class TetrisImpl implements Tetris, Controllable {
 					.put(Input.ROTATE_CCW, t -> t.rotate(RotationSense.COUNTERCLOCKWISE))
 					.put(Input.SOFT_DROP_ON, t -> t.setSoftDrop(true))
 					.put(Input.SOFT_DROP_OFF, t -> t.setSoftDrop(false))
-				  //.put(Input.HOLD, t -> t.hold())
+					.put(Input.HOLD, t -> t.hold())
 					.build();
 			
 			@Override
@@ -186,7 +182,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public Shape getHold() {
+
 		return shapeHold;
+
 	}
 	
 	
@@ -297,8 +295,8 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the gravity value.
 	 */
 	private double getPeriod() {
-		return 500;
-		//return 1 / gravityManager.get(getCurrentLevel()); //TODO
+		//return 1000;
+		return 1000 / gravityManager.get(getCurrentLevel()); //TODO
 	}
 	
 	/**
@@ -372,8 +370,15 @@ public class TetrisImpl implements Tetris, Controllable {
 		return map;
 	}
 	
+	private void shiftLines(List<Integer> lines) {
+		lines.forEach((l) -> {
+			this.board.stream()
+			.filter(s -> s.getCoords().getY() < l)
+			.forEach(s -> s.setCoords(new Point2D(s.getCoords().getX(), s.getCoords().getY() + 1)));
+		});
+	}
 	
-	private void hold() {
+	public void hold() {
 		
 		if(!checkHold) {
 			checkHold = true;
