@@ -75,16 +75,22 @@
     -fx-background-color: black;
     -fx-text-fill:  white;
     
-    -fx-padding: 40 50;
+    /*
+    -fx-padding: 10 20;
     -fx-min-width: 200;
+    */
     -fx-alignment: center;
 }
 
 .game-status {
+    -fx-background-color: red;
+    
     -fx-spacing: 40;
     -fx-alignment: center;
     -fx-padding: 0 0;
 }
+
+/* END GAME STYLE */
 
 .temp{
 	-fx-opacity: 1;

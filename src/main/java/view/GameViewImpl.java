@@ -38,7 +38,7 @@ public class GameViewImpl implements GameView, Displayable {
 	private static final Color BG_COLOR = Color.BLACK;
 	private static final int HEIGHT = 20;
 	private static final int WIDTH = 10;
-	private static final int TILE_LENGTH = 30;
+	private static final int TILE_LENGTH = 20;
 
 	private final Label score;
 	private final Label lines;
@@ -55,7 +55,7 @@ public class GameViewImpl implements GameView, Displayable {
 	private final List<Input> inputs;
 	private final ColorMapper colorMapper = new ColorMapper() {
 		Map<SquareColor, Color> colors = new ImmutableMap.Builder<SquareColor, Color>()
-				.put(SquareColor.AZURE, Color.AZURE)
+				.put(SquareColor.AZURE, Color.LIGHTBLUE)
 				.put(SquareColor.BLUE, Color.BLUE)
 				.put(SquareColor.GREEN, Color.GREEN)
 				.put(SquareColor.ORANGE, Color.ORANGE)
@@ -86,25 +86,6 @@ public class GameViewImpl implements GameView, Displayable {
 		this.gameGc = game.getGraphicsContext2D();
 		this.gameGc.setFill(BG_COLOR);
 		this.gameGc.fillRect(0, 0, game.getWidth(), game.getHeight());
-		//////////////////////////////////
-//		Runnable r = () -> {
-//			for (int i = 0; i < 20; i++) {
-//				List<Square> list = new ArrayList<>();
-//				list.add(new Square(5, i, SquareColor.RED));
-//				list.add(new Square(4, i, SquareColor.RED));
-//				list.add(new Square(3, i, SquareColor.RED));
-//				list.add(new Square(2, i, SquareColor.RED));
-//				this.updateBoard(list);
-//				try {
-//					Thread.sleep(500);
-//				} catch (InterruptedException e) {
-//					// TODO Auto-generated catch block
-//					e.printStackTrace();
-//				}
-//			}
-//		};
-//		new Thread(r).start();
-		///////////////////////////////////
 		this.score = new Label("10");
 		this.score.getStyleClass().add("game-label");
 		this.lines = new Label("1000000");
@@ -120,9 +101,6 @@ public class GameViewImpl implements GameView, Displayable {
 		this.holdGc = hold.getGraphicsContext2D();
 		this.holdGc.setFill(BG_COLOR);
 		this.holdGc.fillRect(0, 0, this.next.getWidth(), this.next.getHeight());
-
-		//this.updateHold(Shape.I);
-		//this.updateNext(Shape.O);
 		
 		this.status.getChildren().addAll(new Label("Next"), next, new Label("Score"), score, new Label("Lines"), lines, new Label("Level"), level);
 		this.status_left.getChildren().addAll(new Label("Hold"), hold);
