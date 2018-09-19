@@ -1,12 +1,28 @@
 package main.java.controller;
 
 public interface GameLoop {
+	
+	/**starts the GameLoop thread
+	 */
 	void start();
 	
+	/**when called changes the status of the game from going to pause
+	 * and viceversa TODO?
+	 */
 	void togglePause();
 	
+	/**when called returns true if the game is in pause,
+	 * false if is going 
+	 *
+	 * @return the current state of the game
+	 */
 	boolean isPaused();
 	
+	/**when called returns true if the gameLoop is runnig, 
+	 * false if it's not yet started
+	 *
+	 * @returns the current state of the gameLoop
+	 */
 	boolean isRunning();
 	
 }

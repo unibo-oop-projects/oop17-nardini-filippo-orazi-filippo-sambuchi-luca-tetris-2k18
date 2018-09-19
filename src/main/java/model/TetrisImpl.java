@@ -209,7 +209,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		
 		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
 			this.accumulator -= p;
-	//f		this.move(Direction.DOWN);
+			this.move(Direction.DOWN);
 			
 		}
 	}

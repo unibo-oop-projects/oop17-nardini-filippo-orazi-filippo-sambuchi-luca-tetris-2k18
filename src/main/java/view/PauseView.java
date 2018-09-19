@@ -8,10 +8,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import main.java.controller.GameLoop;
 
 public class PauseView implements Displayable{
 	private Scene scene;
-	public PauseView(Stage stage){
+	public PauseView(Stage stage, GameLoop loop){
 		VBox layout = new VBox();
 		layout.setAlignment(Pos.CENTER);
 		layout.setSpacing(HEIGHT.getValue()/4);
@@ -22,9 +23,11 @@ public class PauseView implements Displayable{
 		});
 		
 		Button resume = new Button("Resume Game");
-	/*	resume.setOnAction(e -> 
-		}TODO
-	*/	
+			resume.setOnAction(e -> {
+				stage.setScene(new GameViewImpl(loop,stage).getScene());
+				loop.togglePause();
+			});
+		
 		layout.getChildren().addAll(resume,exit);
 		layout.getStyleClass().add("-fx-background-color: rgba(0,0,0,1)");
 		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());

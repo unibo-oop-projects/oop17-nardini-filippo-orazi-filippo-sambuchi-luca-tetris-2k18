@@ -35,7 +35,7 @@ public class GameViewImpl implements GameView, Displayable {
 	private final Canvas game;
 	private final GraphicsContext gameGc;
 	private static final Color BG_COLOR = Color.BLACK;
-	private static final int TILE_LENGTH = 45;
+	private static final int TILE_LENGTH =30 ;
 	private static final int HEIGHT = 20;
 	private static final int WIDTH = 10;
 
@@ -247,7 +247,7 @@ public class GameViewImpl implements GameView, Displayable {
 	
 	private void pause() {
 		/* qui va la schermata di pausa di filo */
-		this.stage.setScene(new PauseView(stage).getScene()); //TODO
+		this.stage.setScene(new PauseView(stage,gameLoop).getScene()); //TODO
 	}
 
 }
