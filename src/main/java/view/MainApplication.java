@@ -18,8 +18,6 @@ public class MainApplication extends Application {
 	@Override
 	public void start(final Stage stage) throws Exception {
 
-/*
-		Displayable option = new PauseView(stage);*/
 
 		
 		//Sounds.init();
