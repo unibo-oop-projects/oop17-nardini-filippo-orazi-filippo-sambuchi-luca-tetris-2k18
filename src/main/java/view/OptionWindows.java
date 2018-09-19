@@ -26,6 +26,7 @@ import javafx.scene.layout.GridPane;
 
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
 
 import static main.java.view.Dimensions.*;
 import java.text.NumberFormat;
@@ -36,7 +37,8 @@ public class OptionWindows implements Displayable {
 	private final BorderPane layout;
 	private final Scene scene;
 	private final Stage stage;
-	
+
+	private static double sliderInitValue = 2;
 	
 	public Scene getScene() {
 		return scene;
@@ -86,7 +88,6 @@ public class OptionWindows implements Displayable {
 
 	
 	private Node musicZone() {
-		final double initValue = 50;
 		GridPane mPane = new GridPane();
 		mPane.setPadding(new Insets(HEIGHT.getValue()/10,HEIGHT.getValue()/60,HEIGHT.getValue()/40,HEIGHT.getValue()/60)); 
 		mPane.setVgap(HEIGHT.getValue()/40);
@@ -100,40 +101,61 @@ public class OptionWindows implements Displayable {
 		GridPane.setConstraints(soundEffect, 0, 1);
 		
 		Slider audio = new Slider();
-		audio.setValue(initValue);
+		audio.setMax(4);
+		audio.setValue(sliderInitValue);
 		GridPane.setConstraints(audio, 1, 1);
 		audio.valueProperty().addListener((obs, oldval, newVal) -> audio.setValue(newVal.intValue()));
-
-		Label soundP = new Label();
-		soundP.setText(String.valueOf(initValue));
-		soundP.setMaxWidth(40);
-		soundP.textProperty().bindBidirectional(audio.valueProperty(), NumberFormat.getNumberInstance());
-		GridPane.setConstraints(soundP, 2, 1);
-		//TODO
+		audio.setLabelFormatter(converter());
+		audio.setShowTickLabels(true);
+		
 		Label music= new Label("Music");
 		GridPane.setConstraints(music, 0, 2);
 		
 		Slider musicSlide = new Slider();
-		musicSlide.setValue(initValue);
+		musicSlide.setValue(sliderInitValue);
+		musicSlide.setMax(4);
 		GridPane.setConstraints(musicSlide, 1, 2);
 		musicSlide.valueProperty().addListener((obs, oldval, newVal) -> musicSlide.setValue(newVal.intValue()));
-		
-		Label musicP = new Label();
-		musicP.setText(String.valueOf(initValue));
-		musicP.setMaxWidth(40);
-		musicP.textProperty().bindBidirectional(musicSlide.valueProperty(), NumberFormat.getNumberInstance());
-		GridPane.setConstraints(musicP, 2, 2);
-		
+		musicSlide.setLabelFormatter(converter());
+		musicSlide.setShowTickLabels(true);
+		musicSlide.getStylesheets().add(".label");
 		Button apply = new Button("Apply");
 		GridPane.setConstraints(apply, 1, 3);
 		/* TODO the effect of the button */
 		
-		mPane.getChildren().addAll(sound,audio,soundP,soundEffect,music,musicSlide,musicP,apply);
+		mPane.getChildren().addAll(sound,audio,soundEffect,music,musicSlide,apply);
 		
 		return mPane;
 	}
-
-
+	private StringConverter<Double> converter(){
+		return new StringConverter<Double>() {
+        
+			@Override
+	        public String toString(Double n) {
+	            if (n < 0.5) return "mute";
+	            if (n < 1.5) return "low";
+	            if (n < 2.5) return "middle";
+	
+	            return "max";
+	        }
+	
+	        @Override
+	        public Double fromString(String s) {
+	            switch (s) {
+	                case "mute":
+	                    return 0d;
+	                case "low":
+	                    return 1d;
+	                case "middle":
+	                    return 2d;
+	                case "expert":
+	                    return 3d;
+	                default:
+	                    return 3d;
+	            }
+	        }
+		};
+	}
 
 
 
