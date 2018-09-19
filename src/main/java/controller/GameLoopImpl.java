@@ -115,7 +115,9 @@ public class GameLoopImpl extends Thread implements GameLoop{
 			view.updateLevel(game.getCurrentLevel());
 			view.updateBoard(game.getBoard());
 			view.updateNext(game.getNext().get(0));
-			//	view.updateHold();//TODO
+			if (game.getHold().isPresent()) {
+				view.updateHold(game.getHold().get());//TODO
+			}
 		});
 	}
 

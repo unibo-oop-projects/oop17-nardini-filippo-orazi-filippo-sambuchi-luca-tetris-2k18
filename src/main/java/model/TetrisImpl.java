@@ -7,10 +7,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
 import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.Optional;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -34,6 +36,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final LevelManager levelManager;
 	private final GravityManager gravityManager;
 	private final InputManager<Controllable> inputManager;
+	private final CollisionManager collisionaManager;
 	private final List<Input> inputs;
 	private double accumulator;
 	private boolean softDrop;
@@ -42,9 +45,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	private List<Square> board = new ArrayList<>(); //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
 	private Tetromino current ;
 	private List<Square> tetramino;
-	private List<Square> initialSquare;
+	private Shape shapeCurrent;
 	private boolean gameOver;
-	private List<Square> listHold = new ArrayList<>();
+	private Shape shapeHold = null;
 	private double currentSpeed = 1.0;
 	private int level = 0;
 	private int height;
@@ -52,6 +55,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
 	private TetrominoGenerator generator ;
+	private final static double GRAVITY_K = 1.50;
 	
 	/**
 	 * Class constructor.
@@ -64,7 +68,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		
 		this.height = height;
 		this.width = width;
-		
+		this.collisionaManager = new CollisionManagerImpl();
 		this.scoreManager = new ScoreManager() {
 
 			private final Map<Integer, Integer> points =
@@ -81,15 +85,7 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		};
 		this.levelManager = lines -> lines / 10 + 1;
-		this.gravityManager = level -> { 
-			double speedChange;
-			if(this.level == 0 || this.level != level) {
-				this.level = level;
-				speedChange = currentSpeed/3;
-				return currentSpeed -= speedChange;
-			}
-			return currentSpeed;
-		};
+		this.gravityManager = level -> GRAVITY_K * Math.pow(4/3, level);
 		this.inputManager = new InputManager<Controllable>() {
 
 			private final Map<Input, Consumer<Controllable>> inputs =
@@ -100,7 +96,7 @@ public class TetrisImpl implements Tetris, Controllable {
 					.put(Input.ROTATE_CCW, t -> t.rotate(RotationSense.COUNTERCLOCKWISE))
 					.put(Input.SOFT_DROP_ON, t -> t.setSoftDrop(true))
 					.put(Input.SOFT_DROP_OFF, t -> t.setSoftDrop(false))
-				  //.put(Input.HOLD, t -> t.hold())
+					.put(Input.HOLD, t -> t.hold())
 					.build();
 			
 			@Override
@@ -187,8 +183,10 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the held tetromino.
 	 */
 	@Override
-	public Shape getHold() {
-		return null;
+	public Optional<Shape> getHold() {
+
+		return Optional.ofNullable(shapeHold);
+
 	}
 	
 	
@@ -221,11 +219,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public void rotate(RotationSense r) {
-		List<Square> app = new ArrayList<>();
 		Tetromino temp = current.clone();
 		temp.rotate(r);
-		app = temp.getAllSquares();
-		if (!(checkTouch(app) || isOutOfBounds(app))) {
+		if (!(collisionaManager.check(board, temp, height) || isOutOfBounds(temp.getAllSquares()))) {
 			current.rotate(r);
 		}
 
@@ -238,16 +234,15 @@ public class TetrisImpl implements Tetris, Controllable {
 	@Override
 	public void move(Direction d) {
 		Tetromino temp = current.clone();
-		List<Square> app= new ArrayList<>();
 		temp.move(d);
-		app=temp.getAllSquares();
-		if((checkTouch(app) && d == Direction.DOWN)) {
+		if(collisionaManager.check(board, temp , height) && (d == Direction.DOWN)) {
 			anchor();
 		}
-		else if(!(isOutOfBounds(app) || checkTouch(app)) ) {
+		else if(!(isOutOfBounds(temp.getAllSquares()) || collisionaManager.check(board, temp , height)) ) {
 			current.move(d);
 		}	
 	}
+	
 	
 	private void anchor() {
 		board.addAll(current.getAllSquares());/*Ancoro il pezzo*/
@@ -255,23 +250,21 @@ public class TetrisImpl implements Tetris, Controllable {
 		getTetromino();
 	}
 	
-/*	private boolean is*/
 	private void getTetromino() {
 		this.current = generator.newTetromino(queue.getNext());
 		tetramino = current.getAllSquares();
-		initialSquare = tetramino;
+		shapeCurrent = current.getShape();
 		checkHold = false;
-		if(checkTouch(tetramino)) {
+		if(collisionaManager.check(board, current , height)) {
 			gameOver=true;
 		}
 	}
 	
 	
-	private boolean checkTouch(List<Square> app) {
+/*	private boolean checkTouch(List<Square> app) {
+		return app.stream().filter(y -> y.getCoords().getY() >= height || (containsSquare(y))).count() > 0 ;
 		
-		return app.stream().filter(y -> y.getCoords().getY() >= 20 || (containsSquare(y))).count() > 0 ;
-		
-	}
+	}*/
 	
 	
 	private boolean isOutOfBounds(List<Square> app) {
@@ -282,12 +275,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 	
 	
-	private boolean containsSquare(Square s) {
-		return board.stream()
-				.filter(b -> b.getCoords().getX() == s.getCoords().getX() && b.getCoords().getY() == s.getCoords().getY())
-				.count() > 0;
-		
-	}
+	
 
 	/**
 	 * Setter for the soft-drop mode.
@@ -309,8 +297,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the gravity value.
 	 */
 	private double getPeriod() {
-		return 50;
-		//return 1 / gravityManager.get(getCurrentLevel()); //TODO
+		return 1000 / gravityManager.get(getCurrentLevel()); //TODO
 	}
 	
 	/**
@@ -345,12 +332,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void lineElimination(List<Integer> list) {
 		List<Square> temp = new ArrayList<>();
 		if(!list.isEmpty()) {
-			/*board.forEach(s ->{
-				if(list.contains(s.getCoords().getY())) {
-					temp.add(s);
-					
-				}
-			});*/
 			board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
 					         .collect(Collectors.toList()));
 			
@@ -364,7 +345,6 @@ public class TetrisImpl implements Tetris, Controllable {
 		Map<Integer , Integer> map = fillingMap();/*creo una map che ha come key il numero della riga e come values il numero di celle occupate in quella riga*/
 
 		map.entrySet().forEach(e -> {
-			System.out.println(e.getValue());
 			if(e.getValue() == width) {
 				list.add(e.getKey());
 			}
@@ -391,23 +371,34 @@ public class TetrisImpl implements Tetris, Controllable {
 		return map;
 	}
 	
+	private void shiftLines(List<Integer> lines) {
+		lines.forEach((l) -> {
+			this.board.stream()
+			.filter(s -> s.getCoords().getY() < l)
+			.forEach(s -> s.setCoords(new Point2D(s.getCoords().getX(), s.getCoords().getY() + 1)));
+		});
+	}
 	
-	private void hold() {
-		List<Square> list = new ArrayList<>();
+	public void hold() {
 		
 		if(!checkHold) {
-			
 			checkHold = true;
-			if(listHold.isEmpty()) {
-				listHold.addAll(initialSquare);
-				//newTetramino(); //TODO	
+			if(shapeHold == null) {
+				shapeHold = shapeCurrent;	
 			}
 			else {
-				list.addAll(listHold);
-				listHold = tetramino;
-				tetramino = list;
+				swap(shapeHold , shapeCurrent);
 			}
 		}
+	}
+	
+	
+	private void swap(Shape s1 , Shape s2) {
+		Shape shapeTemp ;
+		
+		shapeTemp = s1;
+		s1 = s2;
+		s2 = shapeTemp;
 	}
 
 }
