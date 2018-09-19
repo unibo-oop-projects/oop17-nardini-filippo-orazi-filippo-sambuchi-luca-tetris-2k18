@@ -1,5 +1,7 @@
 package main.java.controller;
 
+import main.java.view.GameViewImpl;
+
 public interface GameLoop {
 	
 	/**starts the GameLoop thread
@@ -25,4 +27,5 @@ public interface GameLoop {
 	 */
 	boolean isRunning();
 	
+	void setView(GameViewImpl s);
 }

@@ -85,7 +85,9 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		};
 		this.levelManager = lines -> lines / 10 + 1;
+
 		this.gravityManager = level -> GRAVITY_K * Math.pow(4/3, level);
+
 		this.inputManager = new InputManager<Controllable>() {
 
 			private final Map<Input, Consumer<Controllable>> inputs =
@@ -173,9 +175,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public List<Shape> getNext() {
-		/*current = generator.newTetromino(queue.getNext());
-		
-		*/
 		return this.queue.getQueue();
 	}
 
@@ -250,6 +249,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		getTetromino();
 	}
 	
+	
 	private void getTetromino() {
 		this.current = generator.newTetromino(queue.getNext());
 		tetramino = current.getAllSquares();
@@ -260,13 +260,6 @@ public class TetrisImpl implements Tetris, Controllable {
 		}
 	}
 	
-	
-/*	private boolean checkTouch(List<Square> app) {
-		return app.stream().filter(y -> y.getCoords().getY() >= height || (containsSquare(y))).count() > 0 ;
-		
-	}*/
-	
-	
 	private boolean isOutOfBounds(List<Square> app) {
 		return app.stream()
 				.filter(y -> y.getCoords().getY() >= height|| y.getCoords().getX() < 0 || y.getCoords().getX() >= width)
@@ -274,9 +267,6 @@ public class TetrisImpl implements Tetris, Controllable {
 
 	}
 	
-	
-	
-
 	/**
 	 * Setter for the soft-drop mode.
 	 */
@@ -297,9 +287,8 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the gravity value.
 	 */
 	private double getPeriod() {
-		//return 1000;
-		System.out.println(1000 / gravityManager.get(getCurrentLevel()));
 		return 1000 / gravityManager.get(getCurrentLevel()); //TODO
+
 	}
 	
 	/**
@@ -332,13 +321,11 @@ public class TetrisImpl implements Tetris, Controllable {
 
 	@Override
 	public void lineElimination(List<Integer> list) {
-		List<Square> temp = new ArrayList<>();
 		if(!list.isEmpty()) {
 			board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
-					         .collect(Collectors.toList()));
-			
-		}
-		
+					         .collect(Collectors.toList()));	
+			shiftLines(list);	
+		}		
 	}
 	
 	/*ritorna  le linee da eliminare*/
