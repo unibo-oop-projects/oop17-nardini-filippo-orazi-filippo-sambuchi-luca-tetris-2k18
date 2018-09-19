@@ -32,7 +32,7 @@ public enum Sounds {
       MUTE, LOW, MEDIUM, HIGH
    }
    
-   public static Volume volume = Volume.LOW;
+   private Volume volume = Volume.LOW;
    
    
    private Clip clip;
@@ -69,6 +69,10 @@ public enum Sounds {
    
    public void loopSound() {
 	   clip.loop(Clip.LOOP_CONTINUOUSLY);
+   }
+   
+   public void setVolume(Volume v) {
+	   this.volume = v;
    }
    // pre-load all the sound files.
    static public void init() {
