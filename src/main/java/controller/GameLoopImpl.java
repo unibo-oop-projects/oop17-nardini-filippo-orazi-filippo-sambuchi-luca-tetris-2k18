@@ -24,7 +24,7 @@ public class GameLoopImpl extends Thread implements GameLoop{
 	private boolean running;
 	private boolean paused;
 	final private Tetris game;
-	final private GameViewImpl view;
+	private GameViewImpl view;
 	final Stage stage;
 	
 	/**class constructor
@@ -44,21 +44,21 @@ public class GameLoopImpl extends Thread implements GameLoop{
 		//System.out.println("RUN!");
 		double lastKnownTime = System.currentTimeMillis();
 		while (running) {
-			//System.out.println("RUNNING!");
-			if (!isPaused()) {
-				double thisTime = System.currentTimeMillis();
-				double elapsed = thisTime - lastKnownTime;
-				lastKnownTime = thisTime;
-					
-				//System.out.println(elapsed);
-				while( elapsed > 1 / frameRate) {
-					//System.out.println("CICLO IMPORTANTE!");
-					//double delta = Math.min(elapsed, frameRate);
-					List<Input> inputs = view.getInputs();
-					game.sendInput(inputs);
-					game.update(1 / frameRate); 
-					elapsed -= (1 / frameRate);
-					this.renderGame();
+			
+			double thisTime = System.currentTimeMillis();
+			double elapsed = thisTime - lastKnownTime;
+			lastKnownTime = thisTime;
+			if(this.isPaused()) {
+				elapsed=0;
+			}
+			while(elapsed > 1 / frameRate) {
+				List<Input> inputs = view.getInputs();
+				game.sendInput(inputs);
+				game.update(1 / frameRate); 
+				elapsed -= (1 / frameRate);
+				this.renderGame();
+				if(game.isGameOver()) {
+					running=false;
 				}
 			}	  
 		}
@@ -98,10 +98,10 @@ public class GameLoopImpl extends Thread implements GameLoop{
 		if(new FileScoreboard().listCurrent()
 								.stream()
 								.filter(t -> t.getScore()<game.getScore())
-								.count() < 10) {
-			stage.setScene(new HighScoreForm(stage, game.getScore()).getScene());
+								.count() > 10) {
+			Platform.runLater(() -> stage.setScene(new HighScoreForm(stage, game.getScore()).getScene()));
 		}else {
-			stage.setScene(new GameOverWindow(stage).getScene());
+			Platform.runLater(()->stage.setScene(new GameOverWindow(stage).getScene()));
 		}
 		this.interrupt();
 	}
@@ -117,5 +117,10 @@ public class GameLoopImpl extends Thread implements GameLoop{
 			view.updateNext(game.getNext().get(0));
 			//	view.updateHold();//TODO
 		});
+	}
+
+	@Override
+	public void setView(GameViewImpl s) {
+		this.view = s;		
 	}
 }
