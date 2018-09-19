@@ -7,10 +7,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
 import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.Optional;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -53,7 +55,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
 	private TetrominoGenerator generator ;
-	private final static int GRAVITY_K = 1;
+	private final static double GRAVITY_K = 1.50;
 	
 	/**
 	 * Class constructor.
@@ -83,7 +85,9 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		};
 		this.levelManager = lines -> lines / 10 + 1;
-		this.gravityManager = level -> GRAVITY_K * Math.pow((4/3), level);;
+
+		this.gravityManager = level -> GRAVITY_K * Math.pow(4/3, level);
+
 		this.inputManager = new InputManager<Controllable>() {
 
 			private final Map<Input, Consumer<Controllable>> inputs =
@@ -178,9 +182,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the held tetromino.
 	 */
 	@Override
-	public Shape getHold() {
+	public Optional<Shape> getHold() {
 
-		return shapeHold;
+		return Optional.ofNullable(shapeHold);
 
 	}
 	
@@ -283,8 +287,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the gravity value.
 	 */
 	private double getPeriod() {
-		return 500;
-		//return 1000 / gravityManager.get(getCurrentLevel()); //TODO
+
+		return 1000 / gravityManager.get(getCurrentLevel()); //TODO
+
 	}
 	
 	/**
