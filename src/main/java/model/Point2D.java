@@ -16,6 +16,8 @@ public class Point2D {
 		this.y = y;
 	}
 
+
+
 	/**
 	 * Getter for the x value.
 	 */
@@ -29,4 +31,16 @@ public class Point2D {
 	public int getY() {
 		return y;
 	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		Point2D other = (Point2D) obj;
+		if (x != other.x)
+			return false;
+		if (y != other.y)
+			return false;
+		return true;
+	}
+	
+	
 }

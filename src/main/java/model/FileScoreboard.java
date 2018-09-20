@@ -56,20 +56,20 @@ public class FileScoreboard {
 	private void readFile(){
 		String name;
 		String score;
-		
-		try(BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f)))){
-			
-			while((name = br.readLine()) != null) {
-				if((score = br.readLine()) != null) {
-					list.add(new Record(name, Integer.parseInt(score)));
+		if(f.exists()) {
+			try(BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f)))){
+				while((name = br.readLine()) != null) {
+					if((score = br.readLine()) != null) {
+						list.add(new Record(name, Integer.parseInt(score)));
+					}
+					
 				}
-				
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
 			}
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			System.out.println("s");
+			list.sort((a,b) -> b.getScore()-a.getScore());
 		}
-		list.sort((a,b) -> b.getScore()-a.getScore());
 
 		
 	}
