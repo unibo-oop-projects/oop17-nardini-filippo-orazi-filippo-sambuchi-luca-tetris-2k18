@@ -9,12 +9,10 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import main.java.model.FileScoreboard;
 
 public class CreditsView implements Displayable {
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
@@ -49,7 +47,6 @@ public class CreditsView implements Displayable {
 	        layout.getChildren().add(imv);
 
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
 			System.out.println("immage not found");
 		}
 		Button exit = new Button("Exit");
@@ -60,14 +57,13 @@ public class CreditsView implements Displayable {
 		layout.getChildren().addAll(exit);
 		layout.setSpacing(height/20);
 		layout.setAlignment(Pos.TOP_CENTER);
-		layout.setPadding(new Insets(height/10,0 ,height/10,0 ));
+		layout.setPadding(new Insets(height/40,0 ,height/40,0 ));
 		scene = new Scene(layout, width, height);
 		scene.getStylesheets().add("style.css");
 	}
 
 	@Override
 	public Scene getScene() {
-		// TODO Auto-generated method stub
 		return this.scene;
 		}
 
