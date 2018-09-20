@@ -2,7 +2,6 @@
 <classpath>
 	<classpathentry excluding="main/resource/file/|main/resources/css/|main/resources/image/|main/resources/sound/|main/resources/jar/|main/resources/jar/|main/resources/image/" kind="src" path="src"/>
 	<classpathentry kind="src" path="src/main/resources/image"/>
-	<classpathentry kind="src" path="src/main/resource/file"/>
 	<classpathentry kind="src" path="src/main/resources/css"/>
 	<classpathentry kind="src" path="src/main/resources/sound"/>
 	<classpathentry kind="src" path="src/main/resources/jar"/>

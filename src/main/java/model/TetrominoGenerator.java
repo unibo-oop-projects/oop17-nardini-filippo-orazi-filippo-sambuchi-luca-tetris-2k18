@@ -1,4 +1,6 @@
 package main.java.model;
+
+import java.lang.IllegalArgumentException;
 /**
  * a Generator of Tetrominos, it makes easier to obtain a tetromino 
  * already in the standard position (TODO name of the game) 
@@ -16,7 +18,7 @@ public class TetrominoGenerator {
 	 * @throws 	IllegalArgumentException when width is not large enough to contain the 
 	 * 			Tetromino
 	 */
-	public TetrominoGenerator(int width) throws IllegaArgumentExceptioon{
+	public TetrominoGenerator(int width) throws IllegalArgumentException{
 		if(width<4) {
 			throw new IllegalArgumentException();
 		}
@@ -38,7 +40,7 @@ public class TetrominoGenerator {
 			return new TetrominoImpl.Builder()
 						.addPosition(new Point2D(width/2-2, -1))
 						.addShape(shape)
-						.addColor(SquareColor.BLUE)
+						.addColor(SquareColor.AZURE)
 						.addPoint(new Point2D (0,1))
 						.addPoint(new Point2D (1,1))
 						.addPoint(new Point2D (2,1))
@@ -58,7 +60,7 @@ public class TetrominoGenerator {
 			return new TetrominoImpl.Builder()
 						.addPosition(new Point2D(width/2-1, 0))
 						.addShape(shape)
-						.addColor(SquareColor.AZURE)
+						.addColor(SquareColor.BLUE)
 						.addPoint(new Point2D (1,0))
 						.addPoint(new Point2D (1,1))
 						.addPoint(new Point2D (1,2))
