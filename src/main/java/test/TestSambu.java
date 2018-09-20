@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import com.sun.javafx.scene.traversal.Direction;
+//import com.sun.javafx.scene.traversal.Direction;
 
 import main.java.model.FileScoreboard;
 import main.java.model.Record;
