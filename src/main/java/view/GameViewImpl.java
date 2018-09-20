@@ -6,6 +6,7 @@ import java.util.Map;
 
 import com.google.common.collect.ImmutableMap;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -30,17 +31,18 @@ import main.java.model.TetrominoGenerator;
 public class GameViewImpl implements GameView, Displayable {
 	
 	private final Stage stage;
-	private final BorderPane main;
+	//private final BorderPane main;
+	private final HBox main;
 	private final VBox status;
-	private final VBox status_left;
-	private final HBox mainTest;
+	private final VBox statusLeft;
+	private final static int STD_SPACING = (int) (Dimensions.HEIGHT.getValue() / 20);
 	
 	private final Canvas game;
 	private final GraphicsContext gameGc;
 	private static final Color BG_COLOR = Color.BLACK;
 	private static final int HEIGHT = 20;
 	private static final int WIDTH = 10;
-	private static final int TILE_LENGTH = 30;
+	private static final int TILE_LENGTH = STD_SPACING;
 
 	private final Label score;
 	private final Label lines;
@@ -50,7 +52,7 @@ public class GameViewImpl implements GameView, Displayable {
 	private final GraphicsContext nextGc;
 	private final Canvas hold;
 	private final GraphicsContext holdGc;
-	private static final int SIDE_TILE_LENGTH = 30;
+	private static final int SIDE_TILE_LENGTH = (int) (TILE_LENGTH * 0.75);
 	private static final int SIDE_HEIGHT = 4;
 	private static final int SIDE_WIDTH = 4;
 	
@@ -77,23 +79,32 @@ public class GameViewImpl implements GameView, Displayable {
 	public GameViewImpl(GameLoop gameLoop, Stage stage) {
 		this.stage = stage;
 		this.gameLoop = gameLoop;
-		this.main = new BorderPane();
-		this.status = new VBox();
+		//this.main = new BorderPane();
+		this.main = new HBox(STD_SPACING);
+		
+		Insets topPadding = new Insets(STD_SPACING, 0, 0, 0);
+		this.status = new VBox(STD_SPACING);
 		this.status.getStyleClass().add("game-status");
-		this.status.setAlignment(Pos.CENTER);
-		this.status_left = new VBox();
-		this.status_left.getStyleClass().add("game-status");
+		this.status.setPadding(topPadding);
+		this.statusLeft = new VBox(STD_SPACING);
+		this.statusLeft.getStyleClass().add("game-status");
+		this.statusLeft.setPadding(topPadding);
 		
 		this.game = new Canvas(WIDTH * TILE_LENGTH, HEIGHT * TILE_LENGTH);
 		this.gameGc = game.getGraphicsContext2D();
 		this.gameGc.setFill(BG_COLOR);
 		this.gameGc.fillRect(0, 0, game.getWidth(), game.getHeight());
-		this.score = new Label("10");
+		
+		Insets labelPadding = new Insets(STD_SPACING * 0.50, STD_SPACING * 2, STD_SPACING, STD_SPACING * 2);
+		this.score = new Label();
 		this.score.getStyleClass().add("game-label");
-		this.lines = new Label("1000000");
+		this.score.setPadding(labelPadding);
+		this.lines = new Label();
 		this.lines.getStyleClass().add("game-label");
-		this.level = new Label("9");
+		this.lines.setPadding(labelPadding);
+		this.level = new Label();
 		this.level.getStyleClass().add("game-label");
+		this.level.setPadding(labelPadding);
 		
 		this.next = new Canvas(SIDE_WIDTH * SIDE_TILE_LENGTH, SIDE_HEIGHT * SIDE_TILE_LENGTH);
 		this.nextGc = next.getGraphicsContext2D();
@@ -105,16 +116,14 @@ public class GameViewImpl implements GameView, Displayable {
 		this.holdGc.fillRect(0, 0, this.hold.getWidth(), this.hold.getHeight());
 		
 		this.status.getChildren().addAll(new Label("Next"), next, new Label("Score"), score, new Label("Lines"), lines, new Label("Level"), level);
-		this.status_left.getChildren().addAll(new Label("Hold"), hold);
+		this.statusLeft.getChildren().addAll(new Label("Hold"), hold);
 		
-		this.mainTest = new HBox(50);
+		//this.main.setCenter(game);
+		//this.main.setRight(status);
+		//this.main.setLeft(status_left);
 		
-		this.main.setCenter(game);
-		this.main.setRight(status);
-		this.main.setLeft(status_left);
-		
-		this.mainTest.getChildren().addAll(status_left, game, status);
-		this.mainTest.setAlignment(Pos.CENTER);
+		this.main.getChildren().addAll(statusLeft, game, status);
+		this.main.setAlignment(Pos.CENTER);
 		
 		this.inputs = new ArrayList<>();
 	}
@@ -144,10 +153,10 @@ public class GameViewImpl implements GameView, Displayable {
 	@Override
 	public Scene getScene() {
 		//Scene s = new Scene(mainTest, TILE_LENGTH * HEIGHT, TILE_LENGTH * HEIGHT);
-		HBox hbox = new HBox();
-		hbox.setAlignment(Pos.CENTER);
-		hbox.getChildren().add(mainTest);
-		Scene s = new Scene(hbox, WIDTH * TILE_LENGTH * 3, HEIGHT * TILE_LENGTH * 1.5);
+//		HBox hbox = new HBox();
+//		hbox.setAlignment(Pos.CENTER);
+//		hbox.getChildren().add(mainTest);
+		Scene s = new Scene(main, Dimensions.WIDTH.getValue(), Dimensions.HEIGHT.getValue());
 		s.getStylesheets().add("style.css");
 		s.setOnKeyPressed(this::resolveKeyPressed);
 		s.setOnKeyReleased(this::resolveKeyReleased);
@@ -237,7 +246,7 @@ public class GameViewImpl implements GameView, Displayable {
 	
 	private void pause() {
 		/* qui va la schermata di pausa di filo */
-		this.stage.setScene(new PauseView(stage,gameLoop).getScene()); //TODO
+		this.stage.setScene(new PauseView(stage,gameLoop).getScene());
 	}
 
 }
