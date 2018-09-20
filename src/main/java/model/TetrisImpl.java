@@ -198,8 +198,8 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void update(double time) {
 		this.accumulator += time;
 		this.resolveInput();
-		double p;
 		
+		double p;
 		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
 			this.accumulator -= p;
 			this.move(Direction.DOWN);

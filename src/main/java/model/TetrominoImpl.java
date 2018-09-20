@@ -12,7 +12,17 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 	private final SquareColor color;
 	private int grid = 0;
 	private Shape shape;
-	
+	 
+	/**Private Class contructor it follows the builder pattern 
+	 *
+	 * @param pieces List of four point representing the single squares of a tetromino
+	 * in a grid
+	 * @param position	point representing the position of the point (0,0) of the 
+	 * pieces grid in the game matrix
+	 * @param color	a constant of the tetromino that represent a suggest color for it 
+	 * but as no actual grapich meaning
+	 * @param shape one of the shape of the classic game 
+	 */
 	private TetrominoImpl(List<Point2D> pieces, Point2D position, SquareColor color, Shape shape){
 		tetrom = new ArrayList<Point2D>(pieces);
 		this.position = new Point2D(position.getX(),position.getY());
@@ -32,14 +42,12 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 		return l;
 	}	
 	
-	
-	
 	public SquareColor getColor() {
 		return this.color;
 	}
 	
 	public void move(Direction dir) {
-		switch (dir) {  //TODO
+		switch (dir) {  
 		case DOWN:
 			position = new Point2D(position.getX(), position.getY()+1);
 			break;
@@ -76,19 +84,34 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 		return new TetrominoImpl(tetrom, position, color, shape);
 	}
 	
+	 /**builder of the class Tetromino
+	  *
+	  */
 	public static class Builder{
 		private Point2D position = new Point2D(0,0); 
 		private List<Point2D> tetrom = new ArrayList<>();
-		private SquareColor color /*= black*/;
+		private SquareColor color = null;
 		private Shape shape = null; 
-		
+		 /**
+		  * class constructor
+		  */
 		public Builder() {}
-		
+		 
+		/** sets the position
+		  * 
+		  * @param position
+		  * @return itself
+		  */
 		public Builder addPosition(Point2D position) {
 			this.position = position;
 			return this;
 		}
-		
+		 /** 
+		  * 
+		  * @param piece
+		  * @return itself
+		  * @throws IllegalArgumentException
+		  */
 		public Builder addPoint(Point2D piece) throws IllegalArgumentException{
 			if(tetrom.size() == 4) {
 				throw new IllegalArgumentException();

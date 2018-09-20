@@ -73,24 +73,23 @@ public class GameLoopImpl extends Thread implements GameLoop{
 		return this.running;
 	}
 
-
-	@Override
 	public void start() {
 		super.start();
 		this.running=true;
 	}
 
-
+	public void setView(GameViewImpl s) {
+		this.view = s;		
+	}
+	
 	public void togglePause() {
 		this.paused=!this.paused;
 	}
-	
-	
+		
 	public Displayable getView() {
 		return view;
 	}	
 	  
-	
 	/**manages what happens after the end game
 	 * 
 	 */
@@ -105,6 +104,7 @@ public class GameLoopImpl extends Thread implements GameLoop{
 		}
 		this.interrupt();
 	}
+	
 	/**calls the metod to refresh the view
 	 * 
 	 */
@@ -121,8 +121,4 @@ public class GameLoopImpl extends Thread implements GameLoop{
 		});
 	}
 
-	@Override
-	public void setView(GameViewImpl s) {
-		this.view = s;		
-	}
 }

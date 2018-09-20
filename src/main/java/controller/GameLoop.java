@@ -27,5 +27,10 @@ public interface GameLoop {
 	 */
 	boolean isRunning();
 	
+	/**when called sets s as the view of the game and
+	 * it associate it with the gameLoop
+	 * 
+	 * @param s the view of the game to set
+	 */
 	void setView(GameViewImpl s);
 }

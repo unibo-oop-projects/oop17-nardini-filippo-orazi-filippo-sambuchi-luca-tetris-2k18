@@ -1,11 +1,37 @@
 package main.java.model;
-
+/**
+ * a Generator of Tetrominos, it makes easier to obtain a tetromino 
+ * already in the standard position (TODO name of the game) 
+ * and with the standard rotation 
+ */
 public class TetrominoGenerator {
 	private int width;
-	public TetrominoGenerator(int width){
+	
+	/** class contructor, it saves the width of the matrix where it will spawn the tetromino
+	 *  in order to automatic set the starting point of the tetromino. 
+	 *  It assumes that the grid is big enuogh to contain the tetromino
+	 * 
+	 * @param 	width width of the grid where the generator will put the Tetromino
+	 * 
+	 * @throws 	IllegalArgumentException when width is not large enough to contain the 
+	 * 			Tetromino
+	 */
+	public TetrominoGenerator(int width) throws IllegaArgumentExceptioon{
+		if(width<4) {
+			throw new IllegalArgumentException();
+		}
 		this.width = width;
 	}
 	
+	/**The generator takes a classic shape and builds the Tetromino based on the width 
+	 * of the grid, the shape and the standard of the classic game
+	 * 
+	 * @param 	shape the shape of the tetromino needed 
+	 * 
+	 * @throws 	IllegalStateException when no shape is passed and it tries to build an unshaped
+	 * 			Tetromino  
+	 * 
+	 */
 	public Tetromino newTetromino(Shape shape) throws IllegalStateException{
 		switch(shape) {
 		case I:
