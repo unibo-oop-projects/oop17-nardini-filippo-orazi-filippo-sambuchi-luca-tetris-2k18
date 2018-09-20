@@ -8,7 +8,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
-import main.java.controller.GameLoop;
 import main.java.controller.GameLoopImpl;
 import main.java.model.Tetris;
 import main.java.model.TetrisImpl;
