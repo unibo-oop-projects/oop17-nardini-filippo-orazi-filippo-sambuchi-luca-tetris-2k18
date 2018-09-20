@@ -49,7 +49,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
 	private TetrominoGenerator generator;
-	private final static double GRAVITY_K = 1.50;
+	private final static double GRAVITY_K = 2.00;
 	
 	/**
 	 * Class constructor.
@@ -247,7 +247,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	private void getTetromino() {
 		this.current = generator.newTetromino(queue.getNext());
-		tetramino = current.getAllSquares();
+		//tetramino = current.getAllSquares();
 		checkHold = false;
 		if(collisionaManager.check(board, current , height)) {
 			gameOver=true;
@@ -306,7 +306,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		return this.gameOver;
 	}
 
-	@Override
+	
 	public void lineElimination(List<Integer> list) {
 		if(!list.isEmpty()) {
 			board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
