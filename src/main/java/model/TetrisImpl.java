@@ -41,7 +41,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	private int currentScore;
 	private List<Square> board = new ArrayList<>(); //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
 	private Tetromino current ;
-//	private List<Square> tetramino;
 	private boolean gameOver;
 	private Shape shapeHold;
 	private int height;
@@ -57,7 +56,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	public TetrisImpl(int width, int height) {
 		
 		this.generator = new TetrominoGenerator(width);
-		//tetramino= current.getAllSquares();
 		this.gameOver=false;
 		
 		this.height = height;
@@ -178,9 +176,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public Optional<Shape> getHold() {
-
 		return Optional.ofNullable(shapeHold);
-
 	}
 	
 	
