@@ -31,7 +31,7 @@ public class FileScoreboard {
 	
 	public void writeFile(String namePlayer , Integer score) {
 		list.add(new Record(namePlayer , score));
-		list.sort((a,b) -> a.getScore()-b.getScore());
+		list.sort((a,b) -> b.getScore()-a.getScore());
 		if(list.size() >= NUMBEROFROWS) {
 			list.remove(list.size()-1);
 		}
@@ -50,7 +50,6 @@ public class FileScoreboard {
 	}
 	
 	public List<Record> listCurrent(){
-		System.out.println(list.toString());
 		return list;
 	}
 	
@@ -61,9 +60,7 @@ public class FileScoreboard {
 		try(BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f)))){
 			
 			while((name = br.readLine()) != null) {
-				System.out.println(name);
 				if((score = br.readLine()) != null) {
-					System.out.println(score);
 					list.add(new Record(name, Integer.parseInt(score)));
 				}
 				
@@ -72,7 +69,8 @@ public class FileScoreboard {
 			// TODO Auto-generated catch block
 			System.out.println("s");
 		}
-		
+		list.sort((a,b) -> b.getScore()-a.getScore());
+
 		
 	}
 	
