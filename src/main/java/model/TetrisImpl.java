@@ -35,6 +35,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final InputManager<Controllable> inputManager;
 	private final CollisionManager collisionManager;
 	private final List<Input> inputs;
+	private final List<GameEvent> events;
 	private double accumulator;
 	private boolean softDrop;
 	private int lines;
@@ -79,9 +80,7 @@ public class TetrisImpl implements Tetris, Controllable {
 			}
 		};
 		this.levelManager = lines -> lines / 10 + 1;
-
-		this.gravityManager = level -> GRAVITY_K * Math.pow(4/3, level);
-
+		this.gravityManager = level -> GRAVITY_K * Math.pow(4.0/3, level);
 		this.inputManager = new InputManager<Controllable>() {
 
 			private final Map<Input, Consumer<Controllable>> inputs =
@@ -112,6 +111,7 @@ public class TetrisImpl implements Tetris, Controllable {
 				return s;
 			}
 		}, 1);
+		this.events = new ArrayList<>();
 		this.inputs = new ArrayList<>();
 		this.board = new ArrayList<>();
 		this.accumulator = 0;
@@ -183,6 +183,11 @@ public class TetrisImpl implements Tetris, Controllable {
 
 	}
 	
+	public List<GameEvent> getEvents() {
+		List<GameEvent> events = new ArrayList<>(this.events);
+		this.events.clear();
+		return events;
+	}
 	
 	/**
 	 * Sends the input to the game.
@@ -193,7 +198,7 @@ public class TetrisImpl implements Tetris, Controllable {
 
 	/**
 	 * Function that updates the state of the game.
-	 * @param time
+	 * @param time	time elapsed
 	 */
 	@Override
 	public void update(double time) {
@@ -202,6 +207,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		
 		double p;
 		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
+			System.out.println(p);
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 			
@@ -281,7 +287,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the gravity value.
 	 */
 	private double getPeriod() {
-		return 1000 / gravityManager.get(getCurrentLevel()); //TODO
+		return 1000 / gravityManager.get(getCurrentLevel()); 
 	}
 	
 	/**
@@ -310,8 +316,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void lineElimination(List<Integer> list) {
 		if(!list.isEmpty()) {
 			board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
-					         .collect(Collectors.toList()));	
-			shiftLines(list);	
+					         .collect(Collectors.toList()));
+			events.add(GameEvent.LINE_CLEAR);
+			shiftLines(list);
 			lines += list.size();
 		}		
 	}

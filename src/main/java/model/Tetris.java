@@ -45,8 +45,12 @@ public interface Tetris {
 	Optional<Shape> getHold();
 	
 	/**
-	 * Check if the player has lost
-	 * 
+	 * Getter for the list of events.
+	 */
+	List<GameEvent> getEvents();
+	
+	/**
+	 * Checks if the game is over.
 	 */
 	boolean isGameOver();
 		
@@ -57,7 +61,7 @@ public interface Tetris {
 	
 	/**
 	 * Function that updates the state of the game.
-	 * @param time
+	 * @param time	time elapsed
 	 */
 	void update(double time);
 }
