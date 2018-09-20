@@ -13,14 +13,14 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 	private int grid = 0;
 	private Shape shape;
 	 
-	/**Private Class contructor it follows the builder pattern 
+	/**Private Class constructor it follows the builder pattern 
 	 *
 	 * @param pieces List of four point representing the single squares of a tetromino
 	 * in a grid
 	 * @param position	point representing the position of the point (0,0) of the 
 	 * pieces grid in the game matrix
 	 * @param color	a constant of the tetromino that represent a suggest color for it 
-	 * but as no actual grapich meaning
+	 * but as no actual graphic meaning
 	 * @param shape one of the shape of the classic game 
 	 */
 	private TetrominoImpl(List<Point2D> pieces, Point2D position, SquareColor color, Shape shape){
@@ -73,9 +73,9 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 			});
 			tetrom = temp;
 			break;
-		case COUNTERCLOCKWISE:	// TODO
+		case COUNTERCLOCKWISE:	
 			for(int i=0;i<3;i++) {
-				this.rotate(rotSense.CLOCKWISE);
+				this.rotate(RotationSense.CLOCKWISE);
 			}
 		}
 	}
@@ -99,18 +99,19 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 		 
 		/** sets the position
 		  * 
-		  * @param position
+		  * @param position	point representing the position of the point (0,0) of the 
+		  * pieces grid in the game matrix
 		  * @return itself
 		  */
 		public Builder addPosition(Point2D position) {
 			this.position = position;
 			return this;
 		}
-		 /** 
+		 /**add a point in the inner grid
 		  * 
-		  * @param piece
-		  * @return itself
-		  * @throws IllegalArgumentException
+		  * @param piece the point to be added
+		  * @return itself	
+		  * @throws IllegalArgumentException when 4 pieces have already been added
 		  */
 		public Builder addPoint(Point2D piece) throws IllegalArgumentException{
 			if(tetrom.size() == 4) {
@@ -120,16 +121,29 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 			return this;
 		}
 		
+		/**set the color
+		 * 
+		 * @param color
+		 * @return itself
+		 */
 		public Builder addColor(SquareColor color) {
 			this.color=color;
 			return this;
 		}
-		
+		 /**set the shape
+		  * 
+		  * @param shape
+		  * @return itself
+		  */
 		public Builder addShape(Shape shape) {
 			this.shape = shape;
 			return this;
 		}
-		
+		 /**build and create a new tetromino
+		  * 
+		  * @return a new tetromino
+		  * @throws IllegalStateException when there are less the 4 pieces 
+		  */
 		public Tetromino build() throws IllegalStateException{
 			if(tetrom.size() != 4) {
 				throw new IllegalStateException();

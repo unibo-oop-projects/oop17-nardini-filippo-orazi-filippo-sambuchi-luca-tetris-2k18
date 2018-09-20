@@ -10,8 +10,18 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main.java.controller.GameLoop;
 
+/**
+ * class that creates the Pause windows and unpauses the game
+ *
+ */
 public class PauseView implements Displayable{
 	private Scene scene;
+	
+	/**Class constructor, it builds the pause view
+	 * 
+	 * @param stage
+	 * @param loop Game loop that needs to be resumed
+	 */
 	public PauseView(Stage stage, GameLoop loop){
 		VBox layout = new VBox();
 		layout.setAlignment(Pos.CENTER);

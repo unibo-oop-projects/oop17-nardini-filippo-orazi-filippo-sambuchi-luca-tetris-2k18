@@ -8,15 +8,19 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+/**
+ * class that creates the game over windows
+ */
 public class GameOverWindow implements Displayable {
 	private Scene scene;
 	private VBox layout;
-	
+	 /**Class constructor
+	  * builds the view
+	  * @param stage
+	  */
 	public GameOverWindow (Stage stage) {
 		layout = new VBox();
 		layout.setAlignment(Pos.TOP_CENTER);
@@ -48,6 +52,7 @@ public class GameOverWindow implements Displayable {
 		scene = new Scene(layout, WIDTH.getValue(), HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");
 	}
+	
 	public Scene getScene() {
 		return scene;
 	}

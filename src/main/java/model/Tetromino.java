@@ -1,8 +1,6 @@
 package main.java.model;
 import java.util.List;
 
-import javafx.scene.paint.Color;
-
 
 public interface Tetromino {
 	

@@ -1,7 +1,5 @@
 package main.java.model;
 
-import java.util.Comparator;
-
 /**simple class used to store the information of the Players, doesn't 
  * allow a edit of the name or the score
  * 

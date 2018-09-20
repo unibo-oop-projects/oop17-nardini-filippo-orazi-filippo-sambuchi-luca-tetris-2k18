@@ -14,7 +14,10 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main.java.model.FileScoreboard;
 
-
+/**
+ * classes that builds the Scoreboard Windows
+ *
+ */
 public class ScoreboardWindow implements Displayable{
 	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
 	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/2.0;	

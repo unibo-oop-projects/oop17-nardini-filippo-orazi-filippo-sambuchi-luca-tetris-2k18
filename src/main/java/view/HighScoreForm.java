@@ -13,10 +13,17 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import main.java.model.FileScoreboard;
 
+/**
+ * class that creates the high score form and adds a new top player
+ */
 public class HighScoreForm implements Displayable{
 	private Scene scene;
 	private VBox layout;
 	
+	/**Class constructor
+	  * builds the view
+	  * @param stage
+	  */
 	public HighScoreForm (Stage stage, int score) {
 		layout = new VBox();
 		Label title = new Label("NEW HIGH SCORE");

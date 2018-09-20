@@ -23,21 +23,21 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
-import main.java.controller.SoundManager;
 
-
-
+/**
+ * class that creates the option windows
+ */
 public class OptionWindows implements Displayable {
 	private final BorderPane layout;
 	private final Scene scene;
 	private final Stage stage;
 	private static double sliderInitValue;
 	
-	public Scene getScene() {
-		return scene;
-
-	}
-	
+	/**
+	 * Class constructor
+	 * builds the view
+	 * @param stage
+	 */	
 	public OptionWindows(final Stage stage) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
@@ -51,7 +51,11 @@ public class OptionWindows implements Displayable {
 		sliderInitValue = 2 ;//soundManager.getVolume(); 
 	}
 	
-	
+	/**
+	 * builds the title layout
+	 * 
+	 * @return the title layout
+	 */
 	private Node titleZone() {
         FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,WIDTH.getValue()/40,HEIGHT.getValue());
         tPane.setAlignment(Pos.TOP_CENTER);
@@ -61,6 +65,11 @@ public class OptionWindows implements Displayable {
 		return tPane;
 	}
 	
+	/**
+	 * builds the commands zone layout
+	 * 
+	 * @return the commands zone layout
+	 */
 	private Node commandZone() {
 		FlowPane rPane = new FlowPane(Orientation.HORIZONTAL);
 		rPane.setAlignment(Pos.CENTER);
@@ -84,6 +93,10 @@ public class OptionWindows implements Displayable {
         return rPane;
 	}
 	
+	/**
+	 *  builds the bottom layout
+	 * @return the bottom layout
+	 */
 	private Node bottomZone() {
 		TilePane cPane = new TilePane();
 		cPane.setPadding(new Insets(0,0,HEIGHT.getValue()/30,0));
@@ -104,7 +117,10 @@ public class OptionWindows implements Displayable {
 		return cPane;
 	}	
 
-	
+	/**
+	 * builds the music controls layout
+	 * @return the music controls layout
+	 */
 	private Node musicZone() {
 		GridPane mPane = new GridPane();
 		mPane.setPadding(new Insets(HEIGHT.getValue()/10,HEIGHT.getValue()/60,HEIGHT.getValue()/40,HEIGHT.getValue()/60)); 
@@ -151,9 +167,16 @@ public class OptionWindows implements Displayable {
 		
 		return mPane;
 	}
+	
+
+	public Scene getScene() {
+		return scene;
+
+	}
+
 /*	private StringConverter<Double> converter(){
 		return new StringConverter<Double>() {
-        
+TODO        
 			@Override
 	        public String toString(Double n) {
 	            if (n < 0.5) return "mute";
