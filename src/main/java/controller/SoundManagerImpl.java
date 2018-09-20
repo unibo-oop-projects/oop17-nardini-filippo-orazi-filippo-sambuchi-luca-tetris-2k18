@@ -41,7 +41,9 @@ public class SoundManagerImpl implements SoundManager{
 	}
 	
 	public void setVolumeSound(float level, Sounds s) {
-		s.setVolume(level);
+
+		s.setVolume( level);
+
 	}
 	/*@Override
 	public float getVolume() {

@@ -31,7 +31,6 @@ public class MainWindows implements Displayable {
 		layout.setLeft(null);
 	
 		layout.setCenter(centerZone());
-		//layout.setRight(inputZone());
 		layout.setBottom(null);
 		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");
@@ -102,7 +101,6 @@ public class MainWindows implements Displayable {
 
 	@Override
 	public Scene getScene() {
-		// TODO Auto-generated method stub
 		return scene;
 	}
 	
