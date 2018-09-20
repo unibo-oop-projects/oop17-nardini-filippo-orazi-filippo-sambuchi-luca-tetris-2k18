@@ -30,9 +30,9 @@ public interface Tetris {
 	Tetromino getCurrentTetromino();
 	
 	/**
-	 * Getter for the game board.
+	 * Getter for the game board including the current tetromino.
 	 */
-	List<Square> getBoard(); //TODO merge board with current tetromino
+	List<Square> getBoard();
 	
 	/**
 	 * Getter for the queue.
@@ -43,6 +43,12 @@ public interface Tetris {
 	 * Getter for the held tetromino.
 	 */
 	Optional<Shape> getHold();
+	
+	/**
+	 * Check if the player has lost
+	 * 
+	 */
+	boolean isGameOver();
 		
 	/**
 	 * Sends the input to the game.
@@ -54,32 +60,4 @@ public interface Tetris {
 	 * @param time
 	 */
 	void update(double time);
-	
-	/**
-	 * Check if the player has lost
-	 * 
-	 */
-	boolean isGameOver();
-	
-	/**
-	 * reset the variable
-	 */
-	
-	void reset();
-	/**
-	 * deleting the lines 
-	 * @param number
-	 */
-	
-	void lineElimination(List<Integer> list);
-	
-	/**
-	 * puts the tetramino in a temporary support
-	 * 
-	 */
-	
-	
-	
-	
-	
 }

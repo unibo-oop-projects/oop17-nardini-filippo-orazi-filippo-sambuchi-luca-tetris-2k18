@@ -41,14 +41,14 @@ public class TetrisImpl implements Tetris, Controllable {
 	private int currentScore;
 	private List<Square> board = new ArrayList<>(); //Inserisci solo i pezzi gia arrivati,quindi inizialmente e vuoto
 	private Tetromino current ;
-	private List<Square> tetramino;
+//	private List<Square> tetramino;
 	private boolean gameOver;
-	private Shape shapeHold = null;
+	private Shape shapeHold;
 	private int height;
 	private int width;
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold = false;
-	private TetrominoGenerator generator ;
+	private TetrominoGenerator generator;
 	private final static double GRAVITY_K = 1.50;
 	
 	/**
@@ -56,9 +56,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */	
 	public TetrisImpl(int width, int height) {
 		
-		generator = new TetrominoGenerator(width);
+		this.generator = new TetrominoGenerator(width);
 		//tetramino= current.getAllSquares();
-		gameOver=false;
+		this.gameOver=false;
 		
 		this.height = height;
 		this.width = width;
@@ -116,6 +116,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.board = new ArrayList<>();
 		this.accumulator = 0;
 		this.softDrop = false;
+		this.shapeHold = null;
 		getTetromino();
 		current.getAllSquares().forEach(t -> {
 			System.out.println(t.getCoords().getX() + " " + t.getCoords().getY());
@@ -303,12 +304,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	@Override
 	public boolean isGameOver() {
 		return this.gameOver;
-	}
-	
-	@Override
-	public void reset() {
-		this.board.clear();
-		this.tetramino.clear();
 	}
 
 	@Override

@@ -6,7 +6,7 @@ import static main.java.view.Dimensions.WIDTH;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.text.NumberFormat;
+//import java.text.NumberFormat;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
@@ -18,12 +18,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.GridPane;
+//import javafx.scene.layout.BorderPane;
+//import javafx.scene.layout.FlowPane;
+//import javafx.scene.layout.GridPane;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
-import main.java.controller.SoundManager;
 
 
 
