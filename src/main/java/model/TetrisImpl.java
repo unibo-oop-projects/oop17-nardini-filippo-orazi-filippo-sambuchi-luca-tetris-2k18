@@ -33,7 +33,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final LevelManager levelManager;
 	private final GravityManager gravityManager;
 	private final InputManager<Controllable> inputManager;
-	private final CollisionManager collisionaManager;
+	private final CollisionManager collisionManager;
 	private final List<Input> inputs;
 	private double accumulator;
 	private boolean softDrop;
@@ -62,7 +62,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		
 		this.height = height;
 		this.width = width;
-		this.collisionaManager = new CollisionManagerImpl();
+		this.collisionManager = new CollisionManagerImpl();
 		this.scoreManager = new ScoreManager() {
 
 			private final Map<Integer, Integer> points =
@@ -215,7 +215,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void rotate(RotationSense r) {
 		Tetromino temp = current.clone();
 		temp.rotate(r);
-		if (!(collisionaManager.check(board, temp, height) || isOutOfBounds(temp.getAllSquares()))) {
+		if (!(collisionManager.check(board, temp, height) || isOutOfBounds(temp.getAllSquares()))) {
 			current.rotate(r);
 		}
 
@@ -229,10 +229,10 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void move(Direction d) {
 		Tetromino temp = current.clone();
 		temp.move(d);
-		if(collisionaManager.check(board, temp , height) && (d == Direction.DOWN)) {
+		if(collisionManager.check(board, temp , height) && (d == Direction.DOWN)) {
 			anchor();
 		}
-		else if(!(isOutOfBounds(temp.getAllSquares()) || collisionaManager.check(board, temp , height)) ) {
+		else if(!(isOutOfBounds(temp.getAllSquares()) || collisionManager.check(board, temp , height)) ) {
 			current.move(d);
 		}	
 	}
@@ -249,7 +249,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.current = generator.newTetromino(queue.getNext());
 		//tetramino = current.getAllSquares();
 		checkHold = false;
-		if(collisionaManager.check(board, current , height)) {
+		if(collisionManager.check(board, current , height)) {
 			gameOver=true;
 		}
 	}
