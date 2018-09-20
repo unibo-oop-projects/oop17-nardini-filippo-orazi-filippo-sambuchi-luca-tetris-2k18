@@ -8,7 +8,6 @@ public class CollisionManagerImpl implements CollisionManager{
 	private List<Square> temp= new ArrayList<>();
 	private List<Square> board = new ArrayList<>();
 	public CollisionManagerImpl() {
-		// TODO Auto-generated constructor stub
 	}
 	
 	@Override
