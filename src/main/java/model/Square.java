@@ -36,6 +36,19 @@ public class Square {
 		this.coords = coords;
 	}
 
+	@Override
+	public boolean equals(Object obj) {
+		Square other = (Square) obj;
+		if (color != other.color)
+			return false;
+		if (coords == null) {
+			if (other.coords != null)
+				return false;
+		} else if (!coords.equals(other.coords))
+			return false;
+		return true;
+	}
+
 	/**
 	 * Getter for the color.
 	 */
@@ -44,6 +57,6 @@ public class Square {
 	}
 	
 	public String toString() {
-		return this.coords.getX() + " " + this.coords.getY();
+		return this.coords.getX() + "," + this.coords.getY();
 	}
 }

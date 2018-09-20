@@ -152,6 +152,10 @@ public class TetrisImpl implements Tetris, Controllable {
 	public Tetromino getCurrentTetromino() {
 		return current;
 	}
+	
+	public void setTetrominoCurrent(Shape s) {
+		this.current = generator.newTetromino(s);
+	}
 
 	/**
 	 * Getter for the board.
@@ -232,7 +236,6 @@ public class TetrisImpl implements Tetris, Controllable {
 			current.move(d);
 		}	
 	}
-	
 	
 	private void anchor() {
 		board.addAll(current.getAllSquares());/*Ancoro il pezzo*/
@@ -367,12 +370,13 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 	
 	
+	
 	private void swap() {
 		Shape temp ;
 		
 		temp = shapeHold;
 		shapeHold = current.getShape();
-		current = generator.newTetromino(temp);
+		setTetrominoCurrent(temp);
 	}
 
 }

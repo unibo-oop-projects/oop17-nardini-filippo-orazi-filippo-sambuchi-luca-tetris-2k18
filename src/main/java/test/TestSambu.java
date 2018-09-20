@@ -4,14 +4,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-//import com.sun.javafx.scene.traversal.Direction;
-
-import main.java.model.FileScoreboard;
-import main.java.model.Record;
+import main.java.model.Shape;
 import main.java.model.Square;
 import main.java.model.SquareColor;
 import main.java.model.TetrisImpl;
-import main.java.model.Tetromino;
 import static main.java.model.Tetromino.Direction.*;
 import static org.junit.Assert.*;
 
@@ -44,21 +40,25 @@ public class TestSambu {
 	    }*/	
 		
 		@org.junit.Test
-	    public void testMoveAndRotate() {
+	    public void testCheckTouchMove() {
 			final TetrisImpl t = new TetrisImpl(10, 20);
 			/*final Tetromino t = new TetrominoImpl();*/
 			
-
-	    	List<Square> tetromino = new ArrayList<>(); 
+			
+	    /*	List<Square> tetromino = new ArrayList<>(); 
 	    	List<Square> app = new ArrayList<>();
 
-			app = t.getCurrentTetromino().getAllSquares();
-
+			app = t.getCurrentTetromino().getAllSquares();*/
+			t.setTetrominoCurrent(Shape.I);
+			System.out.println(t.getCurrentTetromino().getAllSquares() + "");
+			assertEquals(t.getCurrentTetromino().getAllSquares(), Arrays.asList(new Square(3, 0, SquareColor.AZURE),new Square(4, 0, SquareColor.AZURE), new Square(5, 0, SquareColor.AZURE) , new Square(6, 0, SquareColor.AZURE) ));
+			/*t.move(RIGHT);
+			assertEquals(fs.listCurrent(), Arrays.asList(new Record("a", 1),new Record("a", 1)));
 			System.out.println(t.getCurrentTetromino().getAllSquares());
-			t.move(RIGHT);
+			
 			System.out.println(t.getCurrentTetromino().getAllSquares());
 			t.move(DOWN);
-			System.out.println(t.getCurrentTetromino().getAllSquares());
+			System.out.println(t.getCurrentTetromino().getAllSquares());*/
 			/*assertEquals(t.getCurrentTetromino().getAllSquares(), Arrays.asList());*/
 		}
 
