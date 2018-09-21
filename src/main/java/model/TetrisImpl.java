@@ -38,7 +38,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private boolean softDrop;
 	private int lines;
 	private int currentScore;
-	private final List<Square> board; 
+	private final List<Square> board;
 	private Tetromino current;
 	private boolean gameOver;
 	private Shape shapeHold;
@@ -194,7 +194,6 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.accumulator += time;
 		this.resolveInput();
 
-		
 		while (accumulator > (p = (getPeriod() * getMultiplier()))) {
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
@@ -228,12 +227,18 @@ public class TetrisImpl implements Tetris, Controllable {
 		}
 	}
 
+	/**
+	 * Puts the values of the current tetromino in the board
+	 */
 	private void anchor() {
 		this.board.addAll(current.getAllSquares());/* Anchor the tetromino */
 		lineElimination(checkEliminationLine());
 		getTetromino();
 	}
 
+	/**
+	 * Generates a new tetromino
+	 */
 	private void getTetromino() {
 		this.current = generator.newTetromino(queue.getNext());
 		this.checkHold = false;
@@ -242,6 +247,10 @@ public class TetrisImpl implements Tetris, Controllable {
 		}
 	}
 
+	/**
+	 * 
+	 * Checks if the coordinates of the current tetromino go out of bounds
+	 */
 	private boolean isOutOfBounds(final List<Square> app) {
 		return app.stream().filter(y -> y.getCoords().getY() >= height || y.getCoords().getX() < 0
 				|| y.getCoords().getX() >= width || y.getCoords().getY() < 0).count() > 0;
@@ -290,12 +299,18 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.inputs.clear();
 	}
 
+	/**
+	 * Returns if the game is over
+	 */
 	@Override
 	public boolean isGameOver() {
 		return this.gameOver;
 	}
-	
 
+	/**
+	 * 
+	 * Removes the rows in the passed as a argument
+	 */
 	private void lineElimination(final List<Integer> list) {
 		if (!list.isEmpty()) {
 			this.board.removeAll(
@@ -305,14 +320,16 @@ public class TetrisImpl implements Tetris, Controllable {
 		}
 	}
 
-	/* ritorna le linee da eliminare */
+	/**
+	 * 
+	 * @return a list with the rows to delete
+	 */
 	private List<Integer> checkEliminationLine() {
 		final List<Integer> list = new ArrayList<>();
-		final Map<Integer, Integer> map = fillingMap();/*
-													 * creo una map che ha come key il numero della riga e come values
-													 * il numero di celle occupate in quella riga
-													 */
-
+		final Map<Integer, Integer> map = fillingMap();
+		/*
+		 * if the values is equals to width means that the rows have to delete
+		 */
 		map.entrySet().forEach(e -> {
 			if (e.getValue() == width) {
 				list.add(e.getKey());
@@ -325,12 +342,14 @@ public class TetrisImpl implements Tetris, Controllable {
 
 	}
 
+	/**
+	 * 
+	 * @return a map with key the number of rows in the board and as values the
+	 *         number of square occupated in the corrispettive row
+	 */
 	private Map<Integer, Integer> fillingMap() {
 		final Map<Integer, Integer> map = new HashMap<>();
-		Integer numberOfSquare = 1;/*
-									 * per eliminare una riga devo avere "width" celle occupate in quella riga,
-									 * numberSquare � quel numero
-									 */
+		Integer numberOfSquare = 1;
 
 		for (int i = 0; i < board.size(); i++) {
 			numberOfSquare = 1;
@@ -349,6 +368,10 @@ public class TetrisImpl implements Tetris, Controllable {
 		});
 	}
 
+	/**
+	 * Apply the function hold
+	 */
+	@Override
 	public void hold() {
 		if (!checkHold) {
 			this.checkHold = true;
@@ -362,11 +385,14 @@ public class TetrisImpl implements Tetris, Controllable {
 		}
 	}
 
+	/**
+	 * Swap the current tetromino with the tetromino in the hold
+	 */
 	private void swap() {
 		final Shape temp;
 
-		temp = shapeHold;
-		shapeHold = current.getShape();
+		temp = this.shapeHold;
+		this.shapeHold = current.getShape();
 		setTetrominoCurrent(temp);
 	}
 }

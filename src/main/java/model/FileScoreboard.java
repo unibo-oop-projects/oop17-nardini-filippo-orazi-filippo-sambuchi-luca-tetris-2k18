@@ -26,6 +26,12 @@ public class FileScoreboard {
 		readFile();
 	}
 
+	/**
+	 * 
+	 * @param namePlayer
+	 * @param score
+	 * write the values of the list inside the file 
+	 */
 	public void writeFile(String namePlayer, Integer score) {
 		this.list.add(new Record(namePlayer, score));
 		this.list.sort((a, b) -> b.getScore() - a.getScore());
@@ -40,16 +46,22 @@ public class FileScoreboard {
 				bw.newLine();
 			}
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
 	}
 
+	/**
+	 * 
+	 * @return a list with the values in the file
+	 */
 	public List<Record> listCurrent() {
 		return Collections.unmodifiableList(list);
 	}
 
+	/**
+	 * read the file and modify the values in the list
+	 */
 	private void readFile() {
 		String name;
 		String score;
