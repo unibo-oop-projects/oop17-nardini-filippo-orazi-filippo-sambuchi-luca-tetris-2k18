@@ -4,10 +4,6 @@ package main.java.view;
 import static main.java.view.Dimensions.HEIGHT;
 import static main.java.view.Dimensions.WIDTH;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
