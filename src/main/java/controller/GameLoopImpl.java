@@ -7,11 +7,11 @@ import javax.sound.sampled.LineUnavailableException;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.animation.TimelineBuilder;
 import javafx.application.Platform;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import main.java.model.FileScoreboard;
+import main.java.model.GameEvent;
 import main.java.model.Input;
 import main.java.model.Tetris;
 import main.java.view.Displayable;
@@ -44,48 +44,50 @@ public class GameLoopImpl extends Thread implements GameLoop{
 		super();
 		this.game = game;
 		this.view = new GameViewImpl(this, stage);
-		this.eventDispatcher = event -> {
-			try {
-				SoundManagerImpl sm = new SoundManagerImpl();
-				switch(event) {
-				case HOLD:
-					break;
-				case LINE_CLEAR:
-					//Sounds.init();
-					//sm.playSound(Sounds.LINE);
-					
-					Timeline timeline = new Timeline(
-					    new KeyFrame(Duration.millis(50), e -> {
-					        if (stage.getX() % 2 == 0) {
-					        	stage.setX(stage.getX() + WIDTH.getValue() / 100);
-					        } else {
-					        	stage.setX(stage.getX() - WIDTH.getValue() / 100);
-					        }
-					    })
-					);
-					timeline.setCycleCount(10);
-					timeline.setAutoReverse(true);
-					timeline.play();
-					break;
-				case MOVE:
-					sm.playSound(Sounds.MOVE);
-					break;
-				case ROTATE:
-					sm.playSound(Sounds.ROTATE);
-					break;
-				case TETRIS:
-					sm.playSound(Sounds.TETRIS);
-					break;
-				case DROP:
-					sm.playSound(Sounds.DROP);
-					break;
-				default:
-					break;
+		this.eventDispatcher = new EventDispatcher() {
+
+			private Timeline screenShake = new Timeline( 
+					new KeyFrame(Duration.millis(50), e -> {
+				        if (stage.getX() % 2 == 0) {
+				        	stage.setX(stage.getX() + WIDTH.getValue() / 100);
+				        } else {
+				        	stage.setX(stage.getX() - WIDTH.getValue() / 100);
+				        }
+				    })
+				);
+				
+			@Override
+			public void dispatch(GameEvent event) {
+				// TODO Auto-generated method stub
+				try {
+					SoundManagerImpl sm = new SoundManagerImpl();
+					switch(event) {
+					case LINE_CLEAR:
+						sm.playSound(Sounds.LINE);
+						screenShake.setCycleCount(10);
+						screenShake.setAutoReverse(true);
+						screenShake.play();
+						break;
+					case MOVE:
+						sm.playSound(Sounds.MOVE);
+						break;
+					case ROTATE:
+						sm.playSound(Sounds.ROTATE);
+						break;
+					case TETRIS:
+						sm.playSound(Sounds.TETRIS);
+						screenShake.setCycleCount(10);
+						screenShake.setAutoReverse(true);
+						screenShake.play();
+						break;
+					default:
+						break;
+					}
+				} catch(LineUnavailableException e) {
+					e.printStackTrace();
 				}
-			} catch(LineUnavailableException e) {
-				e.printStackTrace();
-			}
-		};
+			};
+		};			
 		this.paused = false;
 		this.stage = stage;
 	}
