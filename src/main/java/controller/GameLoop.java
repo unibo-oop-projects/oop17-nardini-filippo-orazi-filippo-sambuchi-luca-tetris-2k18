@@ -1,5 +1,6 @@
 package main.java.controller;
 
+import main.java.view.Displayable;
 import main.java.view.GameViewImpl;
 
 public interface GameLoop {
@@ -33,4 +34,11 @@ public interface GameLoop {
 	 * @param s the view of the game to set
 	 */
 	void setView(GameViewImpl s);
+
+	/**getter for the view 
+	 * this view needs to be set right after the start of the game loop 
+	 * 
+	 * @return the game view
+	 */
+	Displayable getView();
 }

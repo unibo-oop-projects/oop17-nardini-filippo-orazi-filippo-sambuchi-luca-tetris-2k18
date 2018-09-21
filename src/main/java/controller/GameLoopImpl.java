@@ -23,9 +23,9 @@ public class GameLoopImpl extends Thread implements GameLoop{
 
 	private boolean running;
 	private boolean paused;
-	final private Tetris game;
+	private final Tetris game;
 	private GameViewImpl view;
-	final Stage stage;
+	private final Stage stage;
 	
 	/**class constructor
 	 * 
@@ -105,7 +105,7 @@ public class GameLoopImpl extends Thread implements GameLoop{
 		this.interrupt();
 	}
 	
-	/**calls the metod to refresh the view
+	/**calls the method to refresh the view
 	 * 
 	 */
 	private void renderGame() {

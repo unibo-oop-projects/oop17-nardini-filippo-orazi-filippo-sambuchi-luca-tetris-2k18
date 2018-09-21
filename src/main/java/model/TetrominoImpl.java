@@ -117,6 +117,10 @@ public class TetrominoImpl implements Tetromino, Cloneable {
 			if(tetrom.size() == 4) {
 				throw new IllegalArgumentException();
 			}
+			tetrom.forEach(p ->{
+				if(p.getX()==piece.getX() && p.getY()==piece.getY()) {
+					throw new IllegalArgumentException();
+				}});			
 			this.tetrom.add(piece);
 			return this;
 		}

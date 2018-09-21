@@ -66,7 +66,7 @@ public class MainWindows implements Displayable {
 
 		options.setOnAction(e -> {
 			try {
-				stage.setScene(new OptionWindows(stage).getScene());
+				stage.setScene(new CommandsWindow(stage).getScene());
 			} catch (Exception e1) {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();

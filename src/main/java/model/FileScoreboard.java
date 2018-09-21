@@ -27,10 +27,10 @@ public class FileScoreboard {
 	}
 
 	public void writeFile(String namePlayer, Integer score) {
-		list.add(new Record(namePlayer, score));
-		list.sort((a, b) -> b.getScore() - a.getScore());
+		this.list.add(new Record(namePlayer, score));
+		this.list.sort((a, b) -> b.getScore() - a.getScore());
 		if (list.size() >= NUMBEROFROWS) {
-			list.remove(list.size() - 1);
+			this.list.remove(list.size() - 1);
 		}
 		try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(f), "UTF-8"))) {
 			for (Record r : list) {

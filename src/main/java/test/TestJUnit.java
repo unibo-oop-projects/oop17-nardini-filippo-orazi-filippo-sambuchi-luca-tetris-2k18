@@ -1,16 +1,28 @@
 package main.java.test;
 
 import java.util.Arrays;
+
 import java.util.Optional;
+
+import java.util.List;
+import org.junit.rules.ExpectedException;
+import main.java.model.Point2D;
 import main.java.model.Shape;
 import main.java.model.Square;
 import main.java.model.SquareColor;
 import main.java.model.TetrisImpl;
+import main.java.model.Tetromino;
+import main.java.model.TetrominoGenerator;
+import main.java.model.Tetromino.RotationSense;
+import main.java.model.TetrominoImpl;
+
 import static main.java.model.Tetromino.RotationSense.*;
 import static main.java.model.Tetromino.Direction.*;
 import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class TestJUnit {
+
 
 	@org.junit.Test
 	public void testIsoutOfBounsMove() {
@@ -70,6 +82,8 @@ public class TestJUnit {
 						new Square(5, 2, SquareColor.AZURE), new Square(5, 3, SquareColor.AZURE)));
 	}
 
+	
+	
 	@org.junit.Test
 	public void testCollision() {
 		final TetrisImpl t = new TetrisImpl(10, 20);
@@ -100,51 +114,47 @@ public class TestJUnit {
 		 */
 		assertFalse(t.getCurrentTetromino().getAllSquares().get(0).equals(new Square(3, 10, SquareColor.AZURE)));
 
-	}
-
+	}	
 	@org.junit.Test
 	public void testLineElimination() {
 		final TetrisImpl t = new TetrisImpl(10, 20);
 		t.setTetrominoCurrent(Shape.I);
-
-		/* Anchor */
-		for (int i = 0; i < 20; i++) {
+		
+		/*Anchor*/
+		for(int i=0 ; i < 20 ; i++) {
 			t.move(DOWN);
 		}
-		/* getAnchoredPieces */
-		assertEquals(t.getAnchoredPieces(),
-				Arrays.asList(new Square(3, 19, SquareColor.AZURE), new Square(4, 19, SquareColor.AZURE),
-						new Square(5, 19, SquareColor.AZURE), new Square(6, 19, SquareColor.AZURE)));
+		/*getAnchoredPieces*/
+		assertEquals(t.getAnchoredPieces(), Arrays.asList(new Square(3, 19, SquareColor.AZURE),new Square(4, 19, SquareColor.AZURE), new Square(5, 19, SquareColor.AZURE) , new Square(6, 19, SquareColor.AZURE) ));
 		t.setTetrominoCurrent(Shape.T);
-		for (int i = 0; i < 5; i++) {
+		for(int i=0 ; i < 5 ; i++) {
 			t.move(LEFT);
 		}
-		/* Anchor */
-		for (int i = 0; i < 20; i++) {
+		/*Anchor*/
+		for(int i=0 ; i < 20 ; i++) {
 			t.move(DOWN);
 		}
-
+		
 		t.setTetrominoCurrent(Shape.T);
-		for (int i = 0; i < 5; i++) {
+		for(int i=0 ; i < 5 ; i++) {
 			t.move(RIGHT);
 		}
-
+		
 		assertTrue(t.getLines() == 0);
 
-		/* Anchor And Elimination of the last Line */
-		for (int i = 0; i < 20; i++) {
+		/*Anchor And Elimination of the last Line*/
+		for(int i=0 ; i < 20 ; i++) {
 			t.move(DOWN);
 		}
-
-		/*
-		 * the last line has been eliminated and all the other pieces went down of one
-		 * position in fact into the board remains only two points
-		 */
-		assertEquals(t.getAnchoredPieces(),
-				Arrays.asList(new Square(1, 19, SquareColor.VIOLET), new Square(8, 19, SquareColor.VIOLET)));
+		
+		/*the last line has been eliminated and all the other pieces went down of one position
+		 * in fact into the board remains only two points */
+		assertEquals(t.getAnchoredPieces(), Arrays.asList(new Square(1, 19, SquareColor.VIOLET),new Square(8, 19, SquareColor.VIOLET)));
 		assertTrue(t.getLines() == 1);
 
+
 	}
+	
 
 	@org.junit.Test
 	public void testHold() {
@@ -188,6 +198,86 @@ public class TestJUnit {
 		t.move(DOWN);
 		assertTrue(t.isGameOver());
 
+		
+	}
+	
+	@org.junit.Test
+	public void TestMove() {
+		TetrominoGenerator tg = new TetrominoGenerator(4);
+		Tetromino t = tg.newTetromino(Shape.I);
+		List<Square> l = t.getAllSquares();
+		t.move(Tetromino.Direction.DOWN);
+		List<Square> l2 = t.getAllSquares();
+		l2.forEach(s -> {
+			assertTrue(s.getCoords().getX() == l.get(l2.indexOf(s)).getCoords().getX());
+			assertTrue(s.getCoords().getY() == l.get(l2.indexOf(s)).getCoords().getY()+1);
+		});
+		
+		t = tg.newTetromino(Shape.I);
+		t.move(Tetromino.Direction.LEFT);
+		List<Square> l3 = t.getAllSquares();
+		l3.stream().peek(s -> {
+			assertTrue(s.getCoords().getX() == l.get(l3.indexOf(s)).getCoords().getX()-1);
+			assertTrue(s.getCoords().getY() == l.get(l3.indexOf(s)).getCoords().getY());
+		});
+		
+		t = tg.newTetromino(Shape.I);
+		t.move(Tetromino.Direction.RIGHT);
+		List<Square> l4  = t.getAllSquares();
+		l4.forEach(s -> {
+			assertTrue(s.getCoords().getX() == l.get(l4.indexOf(s)).getCoords().getX()+1);
+			assertTrue(s.getCoords().getY() == l.get(l4.indexOf(s)).getCoords().getY());
+		});
+		
+	}
+	
+	@org.junit.Test
+	public void testRotation() {
+		TetrominoGenerator tg = new TetrominoGenerator(4);
+		Tetromino t = tg.newTetromino(Shape.S);
+		List<Square> l = t.getAllSquares();
+		t.rotate(Tetromino.RotationSense.CLOCKWISE);
+		List<Square> l2 = t.getAllSquares();
+		l2.forEach(s -> {
+			assertTrue(s.getCoords().getX() == 1 - (l.get(l2.indexOf(s)).getCoords().getY()-(4-2)));
+			assertTrue(s.getCoords().getY() == l.get(l2.indexOf(s)).getCoords().getX()-1);
+		});	
+		
+		t = tg.newTetromino(Shape.L);
+		List<Square> l1 = t.getAllSquares();
+		t.rotate(Tetromino.RotationSense.CLOCKWISE);
+		List<Square> l3 = t.getAllSquares();
+		l3.forEach(s -> {
+			assertTrue(s.getCoords().getX() == 1 - (l1.get(l3.indexOf(s)).getCoords().getY()-(4-2)));
+			assertTrue(s.getCoords().getY() == l1.get(l3.indexOf(s)).getCoords().getX()-1);
+		});	
+
 	}
 
+	@org.junit.Test
+	public void testBuilder() {
+		try {
+			new TetrominoImpl.Builder().build();
+			fail("no exception");
+		}catch(IllegalStateException e){
+		try {
+			new TetrominoImpl.Builder()
+				.addPoint(new Point2D(0, 0))
+				.addPoint(new Point2D(0, 1))	
+				.addPoint(new Point2D(1, 1))
+				.addPoint(new Point2D(2, 1))
+				.addPoint(new Point2D(0, 3));
+			fail("no exception");
+			}catch(IllegalArgumentException ex){
+				
+			}
+			try {
+				new TetrominoImpl.Builder()
+					.addPoint(new Point2D(0, 1))
+					.addPoint(new Point2D(0, 1));
+			}catch(IllegalArgumentException ex){
+					
+			}
+		}
+	}
 }
