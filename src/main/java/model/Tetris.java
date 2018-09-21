@@ -60,4 +60,6 @@ public interface Tetris {
 	 * @param time
 	 */
 	void update(double time);
+	
+	List<Square> getAnchoredPieces();
 }

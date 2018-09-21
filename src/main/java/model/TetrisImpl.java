@@ -380,5 +380,4 @@ public class TetrisImpl implements Tetris, Controllable {
 		shapeHold = current.getShape();
 		setTetrominoCurrent(temp);
 	}
-
 }
