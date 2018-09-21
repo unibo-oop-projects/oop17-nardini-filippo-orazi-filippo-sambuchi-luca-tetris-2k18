@@ -1,4 +1,5 @@
 package main.java.view;
+
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -18,51 +19,51 @@ import static main.java.view.Dimensions.WIDTH;
 import javafx.scene.Node;
 
 public class MainWindows implements Displayable {
-	
+
 	private final BorderPane layout;
-	private Stage stage;
-	private Scene scene;
-	
-	public MainWindows(Stage stage) {
+	private final Stage stage;
+	private final Scene scene;
+
+	public MainWindows(final Stage stage) {
 		this.stage = stage;
 		layout = new BorderPane();
-		layout.setTop(titleZone());;
+		layout.setTop(titleZone());
+		;
 		layout.setLeft(null);
-	
+
 		layout.setCenter(centerZone());
 		layout.setBottom(null);
-		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());
+		scene = new Scene(layout, WIDTH.getValue(), HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");
 	}
-	
 
 	public Node centerZone() {
 
-		TilePane cPane = new TilePane();
+		final TilePane cPane = new TilePane();
 		cPane.setOrientation(Orientation.VERTICAL);
 		cPane.setAlignment(Pos.CENTER);
 		cPane.setVgap(25);
-		
-		Button singlePlayer = new Button("SINGLE PLAYER");
-		Button highscore = new Button("HIGHSCORE");
-		Button options = new Button("COMMANDS");
-		Button exit = new Button("EXIT");
-		
+
+		final Button singlePlayer = new Button("SINGLE PLAYER");
+		final Button highscore = new Button("HIGHSCORE");
+		final Button options = new Button("OPTIONS");
+		final Button exit = new Button("EXIT");
+
 		singlePlayer.setOnAction(e -> {
-			Tetris t = new TetrisImpl(10, 20);
-			GameLoopImpl gL = new GameLoopImpl(t, stage);
+			final Tetris t = new TetrisImpl(10, 20);
+			final GameLoopImpl gL = new GameLoopImpl(t, stage);
 			stage.setScene(gL.getView().getScene());
 			gL.start();
 		});
-		
+
 		highscore.setOnAction(e -> {
-			 Stage scoreBoard = new Stage();
-			 scoreBoard.setTitle("Score board");
-			 ScoreboardWindow scoreB= new ScoreboardWindow(scoreBoard);	
-			 scoreBoard.setScene(scoreB.getScene());
-			 scoreBoard.show();
+			final Stage scoreBoard = new Stage();
+			scoreBoard.setTitle("Score board");
+			ScoreboardWindow scoreB = new ScoreboardWindow(scoreBoard);
+			scoreBoard.setScene(scoreB.getScene());
+			scoreBoard.show();
 		});
-		
+
 		options.setOnAction(e -> {
 			try {
 				stage.setScene(new CommandsWindow(stage).getScene());
@@ -70,38 +71,34 @@ public class MainWindows implements Displayable {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
 			}
-		}) ;
-		
+		});
+
 		exit.setOnAction(e -> {
 			System.exit(1);
 		});
-		
+
 		singlePlayer.getStyleClass().add("buttonsMenu");
 		highscore.getStyleClass().add("buttonsMenu");
 		options.getStyleClass().add("buttonsMenu");
 		exit.getStyleClass().add("buttonsMenu");
-		
-		
-		
-		cPane.getChildren().addAll(singlePlayer , highscore , options , exit);
-		
+
+		cPane.getChildren().addAll(singlePlayer, highscore, options, exit);
+
 		return cPane;
 	}
-	
-	
+
 	public Node titleZone() {
-		    FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,WIDTH.getValue()/40,HEIGHT.getValue()/30);
-	        tPane.setAlignment(Pos.TOP_CENTER);
-			Label title = new Label("TETRIS");
-			title.getStyleClass().add("mainTitle");	
-			tPane.getChildren().add(title);
-			return tPane;
+		final FlowPane tPane = new FlowPane(Orientation.HORIZONTAL, WIDTH.getValue() / 40, HEIGHT.getValue() / 30);
+		tPane.setAlignment(Pos.TOP_CENTER);
+		final Label title = new Label("TETRIS");
+		title.getStyleClass().add("mainTitle");
+		tPane.getChildren().add(title);
+		return tPane;
 	}
 
 	@Override
 	public Scene getScene() {
 		return scene;
 	}
-	
 
 }

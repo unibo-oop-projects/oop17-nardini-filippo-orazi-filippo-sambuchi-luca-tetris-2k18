@@ -37,7 +37,6 @@ public enum Sounds {
 	// Play or stop the sounds
 	public void playSound() {
 		clip.setFramePosition(0);
-
 		clip.start();
 	}
 

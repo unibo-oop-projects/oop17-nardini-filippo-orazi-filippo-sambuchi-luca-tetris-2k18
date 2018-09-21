@@ -1,6 +1,5 @@
 package main.java.model;
 
-
 /**
  * Functional interface for a gravity manager.
  */
@@ -8,8 +7,8 @@ package main.java.model;
 public interface GravityManager {
 
 	/**
-	 * Returns the gravity value of a given level. Gravity means the frequency
-	 * at which the current tetromino moves down in Hz.
+	 * Returns the gravity value of a given level. Gravity means the frequency at
+	 * which the current tetromino moves down in Hz.
 	 */
-	double get(int level);
+	double get(final int level);
 }

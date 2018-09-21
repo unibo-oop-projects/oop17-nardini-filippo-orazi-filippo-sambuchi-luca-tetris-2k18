@@ -2,13 +2,8 @@ package main.java.view;
 import javafx.application.Application;
 
 import javafx.stage.Stage;
-import main.java.controller.SoundManagerImpl;
 import main.java.controller.Sounds;
 
-import static main.java.controller.Sounds.*;
-
-import java.util.Arrays;
-import java.util.concurrent.TimeUnit;
 
 
 
@@ -21,8 +16,9 @@ public class MainApplication extends Application {
 
 		
 		Sounds.init();
-		SoundManagerImpl sm = new SoundManagerImpl();
-		sm.loopSound(THEME);
+		Sounds.THEME.loopSound();
+		//SoundManagerImpl sm = new SoundManagerImpl();
+		//sm.loopSound(THEME);
 		
 	
 	

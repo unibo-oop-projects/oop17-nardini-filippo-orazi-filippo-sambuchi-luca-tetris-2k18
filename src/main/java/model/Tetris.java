@@ -8,42 +8,42 @@ import java.util.Optional;
  * application. It gives the methods to query the state of a Tetris game.
  */
 public interface Tetris {
-	
+
 	/**
 	 * Getter for the current score.
 	 */
 	int getScore();
-	
+
 	/**
 	 * Getter for the cleared lines.
 	 */
 	int getLines();
-	
+
 	/**
 	 * Getter for the current level.
 	 */
 	int getCurrentLevel();
-	
+
 	/**
 	 * Getter for the current tetromino.
 	 */
 	Tetromino getCurrentTetromino();
-	
+
 	/**
 	 * Getter for the game board including the current tetromino.
 	 */
 	List<Square> getBoard();
-	
+
 	/**
 	 * Getter for the queue.
 	 */
 	List<Shape> getNext();
-	
+
 	/**
 	 * Getter for the held tetromino.
 	 */
 	Optional<Shape> getHold();
-	
+
 	/**
 	 * Getter for the list of events.
 	 */
@@ -53,17 +53,21 @@ public interface Tetris {
 	 * Checks if the game is over.
 	 */
 	boolean isGameOver();
-		
+
 	/**
 	 * Sends the input to the game.
 	 */
-	void sendInput(List<Input> inputs);
-	
+	void sendInput(final List<Input> inputs);
+
 	/**
 	 * Function that updates the state of the game.
 	 * @param time	time elapsed
 	 */
-	void update(double time);
-	
+
+	void update(final double time);
+
+	/**
+	 * @return the list of square into the board
+	 */
 	List<Square> getAnchoredPieces();
 }
