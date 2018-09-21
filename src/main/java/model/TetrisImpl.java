@@ -365,7 +365,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 	
 	private void shiftLines(List<Integer> lines) {
-		lines.forEach((l) -> {
+		lines.stream()
+		.sorted((a, b) -> a - b)
+		.forEach((l) -> {
 			this.board.stream()
 			.filter(s -> s.getCoords().getY() < l)
 			.forEach(s -> s.setCoords(new Point2D(s.getCoords().getX(), s.getCoords().getY() + 1)));
