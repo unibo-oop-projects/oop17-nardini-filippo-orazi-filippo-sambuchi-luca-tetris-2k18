@@ -4,6 +4,7 @@ package main.java.view;
 import static main.java.view.Dimensions.HEIGHT;
 import static main.java.view.Dimensions.WIDTH;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
@@ -67,20 +68,13 @@ public class CommandsWindow implements Displayable {
 	private Node commandZone() {
 		FlowPane rPane = new FlowPane(Orientation.HORIZONTAL);
 		rPane.setAlignment(Pos.CENTER);
-		FileInputStream input;
-		try {
-			
-			input = new FileInputStream("src/main/resources/image/comandi.png");
-			final ImageView imv = new ImageView();
-	        final Image image2 = new Image(input);
-	        imv.setImage(image2);
-	        imv.setPreserveRatio(true);
-	        imv.setFitHeight(HEIGHT.getValue()/1.80);	        
-	        rPane.getChildren().add(imv);
-		} catch (FileNotFoundException e) {
-			System.out.println("immage not found");
-		}
-	
+		final ImageView imv = new ImageView();
+        final Image image2 = new Image(getClass().getResourceAsStream("/comandi.png"));
+        imv.setImage(image2);
+        imv.setPreserveRatio(true);
+        imv.setFitHeight(HEIGHT.getValue()/1.80);	        
+        rPane.getChildren().add(imv);
+
         
         return rPane;
 	}

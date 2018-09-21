@@ -1,6 +1,7 @@
 package main.java.view;
 
 import java.awt.Toolkit;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
@@ -35,20 +36,12 @@ public class CreditsView implements Displayable {
 				+ "\nNardini Filippo"
 				+ "\n\nhere's a nice picture");
 		layout.getChildren().addAll(title,msg);
-		msg.getStyleClass().add("-fx-font-size: 10");
-		FileInputStream input;
-		try {
-			input = new FileInputStream("src/main/resources/image/eg.PNG");
-			final ImageView imv = new ImageView();
-	        final Image image2 = new Image(input);
-	        imv.setImage(image2);
-	        imv.setPreserveRatio(true);
-	        imv.setFitHeight(height/5);
-	        layout.getChildren().add(imv);
-
-		} catch (FileNotFoundException e) {
-			System.out.println("immage not found");
-		}
+		final ImageView imv = new ImageView();
+        final Image image2 = new Image(getClass().getResourceAsStream("/eg.PNG"));
+	    imv.setImage(image2);
+        imv.setPreserveRatio(true);
+        imv.setFitHeight(height/5);
+        layout.getChildren().add(imv);
 		Button exit = new Button("Exit");
 		exit.setOnAction(e -> {
 			stage.close();
