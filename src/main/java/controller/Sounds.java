@@ -19,7 +19,7 @@ public enum Sounds {
 
 	private Clip clip;
 
-	Sounds(String soundFileName) {
+	Sounds(final String soundFileName) {
 		try {
 
 			File file = new File(soundFileName);
@@ -36,7 +36,9 @@ public enum Sounds {
 		}
 	}
 
-	// Play or stop the sounds
+	/**
+	 * play the current Sounds
+	 */
 	public void playSound() {
 
 		clip.setFramePosition(0);
@@ -44,16 +46,24 @@ public enum Sounds {
 
 	}
 
+	/**
+	 * Stop the current Sounds
+	 */
 	public void stopSound() {
 		clip.stop();
 	}
 
+	/**
+	 * Loop the current Sounds
+	 */
 	public void loopSound() {
 		clip.loop(Clip.LOOP_CONTINUOUSLY);
 	}
 
-	// pre-load all the sound files.
+	/**
+	 *  pre-load all the sound files.
+	 */
 	static public void init() {
-		values(); // calls the constructor
+		values();  //calls the constructor
 	}
 }
