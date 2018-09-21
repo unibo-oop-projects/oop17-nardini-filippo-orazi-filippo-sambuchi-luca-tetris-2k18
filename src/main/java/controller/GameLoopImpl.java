@@ -1,16 +1,23 @@
 package main.java.controller;
+import static main.java.view.Dimensions.WIDTH;
+
+import java.util.List;
+
+import javax.sound.sampled.LineUnavailableException;
+
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+import main.java.model.FileScoreboard;
+import main.java.model.GameEvent;
+import main.java.model.Input;
+import main.java.model.Tetris;
 import main.java.view.Displayable;
 import main.java.view.GameOverWindow;
 import main.java.view.GameViewImpl;
 import main.java.view.HighScoreForm;
-
-import java.util.List;
-
-import javafx.application.Platform;
-import javafx.stage.Stage;
-import main.java.model.FileScoreboard;
-import main.java.model.Input;
-import main.java.model.Tetris;
 
 /**the GameLoop class manages the life of the game: calls the model Update and
  * the view render, giving them the information they need.
@@ -26,6 +33,7 @@ public class GameLoopImpl extends Thread implements GameLoop{
 	private final Tetris game;
 	private GameViewImpl view;
 	private final Stage stage;
+	private final EventDispatcher eventDispatcher;
 	
 	/**class constructor
 	 * 
@@ -36,6 +44,50 @@ public class GameLoopImpl extends Thread implements GameLoop{
 		super();
 		this.game = game;
 		this.view = new GameViewImpl(this, stage);
+		this.eventDispatcher = new EventDispatcher() {
+
+			private Timeline screenShake = new Timeline( 
+					new KeyFrame(Duration.millis(50), e -> {
+				        if (stage.getX() % 2 == 0) {
+				        	stage.setX(stage.getX() + WIDTH.getValue() / 100);
+				        } else {
+				        	stage.setX(stage.getX() - WIDTH.getValue() / 100);
+				        }
+				    })
+				);
+				
+			@Override
+			public void dispatch(GameEvent event) {
+				// TODO Auto-generated method stub
+				try {
+					SoundManagerImpl sm = new SoundManagerImpl();
+					switch(event) {
+					case LINE_CLEAR:
+						sm.playSound(Sounds.LINE);
+						screenShake.setCycleCount(10);
+						screenShake.setAutoReverse(true);
+						screenShake.play();
+						break;
+					case MOVE:
+						sm.playSound(Sounds.MOVE);
+						break;
+					case ROTATE:
+						sm.playSound(Sounds.ROTATE);
+						break;
+					case TETRIS:
+						sm.playSound(Sounds.TETRIS);
+						screenShake.setCycleCount(10);
+						screenShake.setAutoReverse(true);
+						screenShake.play();
+						break;
+					default:
+						break;
+					}
+				} catch(LineUnavailableException e) {
+					e.printStackTrace();
+				}
+			};
+		};			
 		this.paused = false;
 		this.stage = stage;
 	}
@@ -54,11 +106,12 @@ public class GameLoopImpl extends Thread implements GameLoop{
 			while(elapsed > 1 / frameRate) {
 				List<Input> inputs = view.getInputs();
 				game.sendInput(inputs);
-				game.update(1 / frameRate); 
-				elapsed -= (1 / frameRate);
+				game.update(1 / frameRate);
+				eventDispatcher.dispatchAll(game.getEvents());
 				this.renderGame();
+				elapsed -= (1 / frameRate);
 				if(game.isGameOver()) {
-					running=false;
+					running = false;
 				}
 			}	  
 		}

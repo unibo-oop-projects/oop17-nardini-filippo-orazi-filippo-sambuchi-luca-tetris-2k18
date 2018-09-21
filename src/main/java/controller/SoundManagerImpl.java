@@ -1,7 +1,6 @@
 package main.java.controller;
 
 
-import java.util.Arrays;
 import java.util.List;
 import javax.sound.sampled.LineUnavailableException;
 
@@ -35,15 +34,6 @@ public class SoundManagerImpl implements SoundManager{
 		      action.loopSound();	
 		}
 
-	public void setAllVolume(float level) {
-		Arrays.asList(Sounds.values()).forEach(s -> s.setVolume(level));
-	}
-	
-	public void setVolumeSound(float level, Sounds s) {
-
-		s.setVolume( level);
-
-	}
 	/*@Override
 	public float getVolume() {
 		return this.volume;

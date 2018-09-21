@@ -20,10 +20,10 @@ public class MainApplication extends Application {
 
 
 		
-		/*Sounds.init();
+		Sounds.init();
 		SoundManagerImpl sm = new SoundManagerImpl();
 		sm.loopSound(THEME);
-		*/
+		
 	
 	
 		Displayable mainWindows = new MainWindows(stage);
