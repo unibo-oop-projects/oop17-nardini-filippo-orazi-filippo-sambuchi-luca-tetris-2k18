@@ -5,28 +5,26 @@ import javax.sound.sampled.*;
 
 public enum Sounds {
 
-	THEME("src/main/resources/sound/theme.wav"),
+	THEME("theme.wav"),
 
-	GAMEOVER("src/main/resources/sound/gameover.wav"),
+	GAMEOVER("gameover.wav"),
 
-	LINE("src/main/resources/sound/line.wav"),
+	LINE("line.wav"),
 
-	MOVE("src/main/resources/sound/move.wav"),
+	MOVE("move.wav"),
 
-	ROTATE("src/main/resources/sound/rotate.wav"),
+	ROTATE("rotate.wav"),
 
-	TETRIS("src/main/resources/sound/tetris.wav");
+	TETRIS("tetris.wav");
 
 	private Clip clip;
 
 	Sounds(final String soundFileName) {
 		try {
-
-			File file = new File(soundFileName);
-			AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(file.toURI().toURL());
+			InputStream in = this.getClass().getClassLoader().getResourceAsStream(soundFileName);
+			AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new BufferedInputStream(in));
 			clip = AudioSystem.getClip();
 			clip.open(audioInputStream);
-
 		} catch (UnsupportedAudioFileException e) {
 			e.printStackTrace();
 		} catch (IOException e) {
@@ -40,10 +38,8 @@ public enum Sounds {
 	 * play the current Sounds
 	 */
 	public void playSound() {
-
 		clip.setFramePosition(0);
 		clip.start();
-
 	}
 
 	/**

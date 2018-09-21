@@ -2,6 +2,7 @@ package main.java.view;
 import javafx.application.Application;
 
 import javafx.stage.Stage;
+import main.java.controller.Sounds;
 
 
 
@@ -14,10 +15,11 @@ public class MainApplication extends Application {
 
 
 		
-		/*Sounds.init();
-		SoundManagerImpl sm = new SoundManagerImpl();
-		sm.loopSound(THEME);
-		*/
+		Sounds.init();
+		Sounds.THEME.loopSound();
+		//SoundManagerImpl sm = new SoundManagerImpl();
+		//sm.loopSound(THEME);
+		
 	
 	
 		Displayable mainWindows = new MainWindows(stage);

@@ -34,6 +34,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final InputManager<Controllable> inputManager;
 	private final CollisionManager collisionManager;
 	private final List<Input> inputs;
+	private final List<GameEvent> events;
 	private double accumulator;
 	private boolean softDrop;
 	private int lines;
@@ -47,8 +48,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold;
 	private TetrominoGenerator generator;
-	private final static double GRAVITY_K = 2.00;
-
+	private final static double GRAVITY_K = 1.50;
+	private final static int LINES_TO_LVL_UP = 6;
+	private final static double EXP_GROW = 4.0 / 3;
 	/**
 	 * Class constructor.
 	 */
@@ -70,10 +72,8 @@ public class TetrisImpl implements Tetris, Controllable {
 				return points.get(n) * (level + 1);
 			}
 		};
-		this.levelManager = lines -> lines / 10 + 1;
-
-		this.gravityManager = level -> GRAVITY_K * Math.pow(4 / 3, level);
-
+		this.levelManager = lines -> lines / LINES_TO_LVL_UP + 1;
+		this.gravityManager = level -> GRAVITY_K * Math.pow(EXP_GROW, level - 1);
 		this.inputManager = new InputManager<Controllable>() {
 
 			private final Map<Input, Consumer<Controllable>> inputs = new ImmutableMap.Builder<Input, Consumer<Controllable>>()
@@ -101,6 +101,7 @@ public class TetrisImpl implements Tetris, Controllable {
 				return s;
 			}
 		}, 1);
+		this.events = new ArrayList<>();
 		this.inputs = new ArrayList<>();
 		this.board = new ArrayList<>();
 		this.accumulator = 0;
@@ -180,6 +181,12 @@ public class TetrisImpl implements Tetris, Controllable {
 		return Optional.ofNullable(shapeHold);
 	}
 
+	public List<GameEvent> getEvents() {
+		List<GameEvent> events = new ArrayList<>(this.events);
+		this.events.clear();
+		return events;
+	}
+
 	/**
 	 * Sends the input to the game.
 	 */
@@ -189,16 +196,14 @@ public class TetrisImpl implements Tetris, Controllable {
 
 	/**
 	 * Function that updates the state of the game.
-	 * 
-	 * @param time
+	 * @param time	time elapsed
 	 */
 	@Override
 	public void update(final double time) {
-		double p;
 		this.accumulator += time;
 		this.resolveInput();
-
-		while (accumulator > (p = (getPeriod() * getMultiplier()))) {
+		double p;
+		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 
@@ -213,6 +218,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		final Tetromino temp = current.clone();
 		temp.rotate(r);
 		if (!(collisionManager.check(board, temp, height) || isOutOfBounds(temp.getAllSquares()))) {
+			events.add(GameEvent.ROTATE);
 			this.current.rotate(r);
 		}
 
@@ -224,6 +230,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void move(final Direction d) {
 		final Tetromino temp = current.clone();
 		temp.move(d);
+		if(d != Direction.DOWN) {
+			events.add(GameEvent.MOVE);	
+		}
 		if (collisionManager.check(board, temp, height) && (d == Direction.DOWN)) {
 			anchor();
 		} else if (!(isOutOfBounds(temp.getAllSquares()) || collisionManager.check(board, temp, height))) {
@@ -283,7 +292,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Getter for the gravity value.
 	 */
 	private double getPeriod() {
-		return 1000 / gravityManager.get(getCurrentLevel()); // TODO
+		return 1000 / gravityManager.get(getCurrentLevel()); 
 	}
 
 	/**
@@ -311,14 +320,11 @@ public class TetrisImpl implements Tetris, Controllable {
 		return this.gameOver;
 	}
 
-	/**
-	 * 
-	 * Removes the rows in the passed as a argument
-	 */
-	private void lineElimination(final List<Integer> list) {
-		if (!list.isEmpty()) {
-			this.board.removeAll(
-					board.stream().filter(b -> list.contains(b.getCoords().getY())).collect(Collectors.toList()));
+	public void lineElimination(List<Integer> list) {
+		if(!list.isEmpty()) {
+			this.board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
+					         .collect(Collectors.toList()));
+			events.add(list.size() == 4 ? GameEvent.TETRIS : GameEvent.LINE_CLEAR);
 			shiftLines(list);
 			this.lines += list.size();
 		}
@@ -365,11 +371,15 @@ public class TetrisImpl implements Tetris, Controllable {
 		return map;
 	}
 
+	
+	private void shiftLines(List<Integer> lines) {
+		lines.stream()
+		.sorted((a, b) -> a - b)
+		.forEach((l) -> {
+			this.board.stream()
+			.filter(s -> s.getCoords().getY() < l)
+			.forEach(s -> s.setCoords(new Point2D(s.getCoords().getX(), s.getCoords().getY() + 1)));
 
-	private void shiftLines(final List<Integer> lines) {
-		lines.forEach((l) -> {
-			this.board.stream().filter(s -> s.getCoords().getY() < l)
-					.forEach(s -> s.setCoords(new Point2D(s.getCoords().getX(), s.getCoords().getY() + 1)));
 		});
 	}
 
