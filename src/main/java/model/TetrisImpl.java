@@ -2,6 +2,7 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -167,6 +168,10 @@ public class TetrisImpl implements Tetris, Controllable {
 		return t;
 	}
 	
+	public List<Square> getAnchoredPieces(){
+		return Collections.unmodifiableList(board);
+	}
+	
 	/**
 	 * Getter for the queue.
 	 */
@@ -246,7 +251,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	private void getTetromino() {
 		this.current = generator.newTetromino(queue.getNext());
-		//tetramino = current.getAllSquares();
 		checkHold = false;
 		if(collisionManager.check(board, current , height)) {
 			gameOver=true;
@@ -255,7 +259,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	
 	private boolean isOutOfBounds(List<Square> app) {
 		return app.stream()
-				.filter(y -> y.getCoords().getY() >= height|| y.getCoords().getX() < 0 || y.getCoords().getX() >= width)
+				.filter(y -> y.getCoords().getY() >= height|| y.getCoords().getX() < 0 || y.getCoords().getX() >= width || y.getCoords().getY() < 0)
 				.count() > 0;
 
 	}
@@ -368,8 +372,6 @@ public class TetrisImpl implements Tetris, Controllable {
 			
 		}
 	}
-	
-	
 	
 	private void swap() {
 		Shape temp ;
