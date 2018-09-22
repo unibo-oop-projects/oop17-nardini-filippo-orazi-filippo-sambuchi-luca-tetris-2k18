@@ -1,18 +1,19 @@
 package main.java.model;
+
 import java.util.List;
 
 
 public interface Tetromino {
-	
-	enum RotationSense{
+	enum RotationSense {
 		CLOCKWISE,
 		COUNTERCLOCKWISE;
 	}
-	enum Direction{
-		RIGHT, LEFT, DOWN , UP;
+	
+	enum Direction {
+		RIGHT, LEFT, DOWN, UP;
 	}
 	
-	/**Returns the shape of the tetromino as it was set during the build
+	/**Returns the shape of the tetromino as it was set during the build.
 	 * 
 	 * @return the Shape of the Tetromino 
 	 */
@@ -32,20 +33,20 @@ public interface Tetromino {
 	List<Square> getAllSquares();
 	
 	/**Changes the position of the Tetromino according to the dir parameter
-	 * doesn't check the consistency of the results
+	 * doesn't check the consistency of the results.
 	 * 
 	 * @param	d	direction in which the Tetromino is suppose to move
 	 */
 	void move(Direction d);
 	
-	/**Rotates the Tetromino in the specified sense
+	/**Rotates the Tetromino in the specified sense.
 	 * 
 	 * @param	rotSense	Rotation sense in which the Tetromino as 
 	 * 						to rotate
 	 */
 	void rotate(RotationSense rotSense);
 	
-	/**Returns a TetrominoImpl that's equivalent of the one calling
+	/**Returns a TetrominoImpl that's equivalent of the one calling.
 	 * 
 	 * @return a new TetrominoImpl cloned from the caller
 	 */

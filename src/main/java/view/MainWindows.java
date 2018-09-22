@@ -46,7 +46,7 @@ public class MainWindows implements Displayable {
 
 		final Button singlePlayer = new Button("SINGLE PLAYER");
 		final Button highscore = new Button("HIGHSCORE");
-		final Button options = new Button("OPTIONS");
+		final Button options = new Button("COMMANDS");
 		final Button exit = new Button("EXIT");
 
 		singlePlayer.setOnAction(e -> {
@@ -66,7 +66,7 @@ public class MainWindows implements Displayable {
 
 		options.setOnAction(e -> {
 			try {
-				stage.setScene(new CommandsWindow(stage).getScene());
+				stage.setScene(new CommandsView(stage).getScene());
 			} catch (Exception e1) {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
