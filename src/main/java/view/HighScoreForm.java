@@ -14,35 +14,35 @@ import javafx.stage.Stage;
 import main.java.model.FileScoreboard;
 
 /**
- * class that creates the high score form and adds a new top player
+ * class that creates the high score form and adds a new top player.
  */
-public class HighScoreForm implements Displayable{
+public class HighScoreForm implements Displayable {
 	private Scene scene;
 	private VBox layout;
 	
-	/**Class constructor
-	  * builds the view
+	/**Class constructor.
+	  * Builds the view.
 	  * @param stage
 	  */
-	public HighScoreForm (Stage stage, int score) {
+	public HighScoreForm(Stage stage, int score) {
 		layout = new VBox();
 		Label title = new Label("NEW HIGH SCORE");
 		title.getStyleClass().addAll("title","newhighscore","-fx-font-size: 100");
 		Label point = new Label(String.valueOf(score));
-		Label msg = new Label("Insert your name!");
 		Button apply = new Button("Apply");
 		TextField text = new TextField();
 		apply.setOnAction(e -> {
 			FileScoreboard f = new FileScoreboard();
 			f.writeFile(text.getText(), score);
-			stage.setScene(new GameOverWindow(stage).getScene());
+			stage.setScene(new GameOverView(stage).getScene());
 		});
 		point.getStyleClass().add("sub-title-label");
-		text.setMaxWidth(WIDTH.getValue()/5);
+		text.setMaxWidth(WIDTH.getValue() / 5);
 		text.setPromptText("eg: Bazinga!");
-		layout.setSpacing(HEIGHT.getValue()/20);
+		layout.setSpacing(HEIGHT.getValue() / 20);
 		layout.setAlignment(Pos.TOP_CENTER);
-		layout.setPadding(new Insets(HEIGHT.getValue()/10,0 ,HEIGHT.getValue() /3,0 ));
+		layout.setPadding(new Insets(HEIGHT.getValue() / 10,0, HEIGHT.getValue() / 3,0));
+		Label msg = new Label("Insert your name!");
 		layout.getChildren().addAll(title,point,msg,text,apply);
 		scene = new Scene(layout, WIDTH.getValue(), HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");

@@ -12,16 +12,17 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
- * class that creates the game over windows
+ * class that creates the game over windows.
  */
-public class GameOverWindow implements Displayable {
+public class GameOverView implements Displayable {
 	private Scene scene;
 	private VBox layout;
-	 /**Class constructor
+	
+	 /**Class constructor.
 	  * builds the view
 	  * @param stage
 	  */
-	public GameOverWindow(Stage stage) {
+	public GameOverView(Stage stage) {
 		layout = new VBox();
 		layout.setAlignment(Pos.TOP_CENTER);
 		Label title = new Label("GAME OVER");
@@ -42,13 +43,13 @@ public class GameOverWindow implements Displayable {
 		high.setOnAction(e -> {
 			Stage scoreBoard = new Stage();
 			scoreBoard.setTitle("Score board");
-			ScoreboardWindow scoreB= new ScoreboardWindow(scoreBoard);	
+			ScoreboardWindow scoreB = new ScoreboardWindow(scoreBoard);	
 			scoreBoard.setScene(scoreB.getScene());
 			scoreBoard.show();		
 		});
-		layout.setSpacing(HEIGHT.getValue()/20);
+		layout.setSpacing(HEIGHT.getValue() / 20);
 		layout.getChildren().addAll(title,sorry,high,back);
-		layout.setPadding(new Insets(HEIGHT.getValue()/25,0 ,HEIGHT.getValue() /3,0 ));
+		layout.setPadding(new Insets(HEIGHT.getValue() / 25,0, HEIGHT.getValue() / 3,0));
 		scene = new Scene(layout, WIDTH.getValue(), HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");
 	}
