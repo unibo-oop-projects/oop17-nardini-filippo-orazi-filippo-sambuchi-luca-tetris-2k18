@@ -324,7 +324,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	public void lineElimination(List<Integer> list) {
-		if(!list.isEmpty()) {
+		if (!list.isEmpty()) {
 			this.board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
 					         .collect(Collectors.toList()));
 			events.add(list.size() == 4 ? GameEvent.TETRIS : GameEvent.LINE_CLEAR);
@@ -394,7 +394,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		if (!checkHold && (this.shapeHold == null)) {
 				shapeHold = current.getShape();
 				this.getTetromino();
-		} else if(!checkHold){
+		} else if (!checkHold){
 				swap();
 		}
 		this.checkHold = true;	
