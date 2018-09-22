@@ -13,6 +13,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
+import java.util.List;
 import main.java.model.Point2D;
 import main.java.model.Shape;
 import main.java.model.Square;
@@ -22,7 +23,11 @@ import main.java.model.Tetromino;
 import main.java.model.TetrominoGenerator;
 import main.java.model.TetrominoImpl;
 
-public class TestJUnit {
+import static main.java.model.Tetromino.RotationSense.*;
+import static main.java.model.Tetromino.Direction.*;
+import static org.junit.Assert.*;
+
+public class Test {
 
 	@org.junit.Test
 	public void testIsoutOfBounsMove() {

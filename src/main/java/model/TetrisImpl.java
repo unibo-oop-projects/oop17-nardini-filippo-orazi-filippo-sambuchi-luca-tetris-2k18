@@ -160,6 +160,10 @@ public class TetrisImpl implements Tetris, Controllable {
 		return t;
 	}
 
+	/**
+	 * return all square anchored in the board
+	 */
+	@Override
 	public List<Square> getAnchoredPieces() {
 		return Collections.unmodifiableList(board);
 	}
@@ -369,6 +373,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		}
 		return map;
 	}
+
 	
 	private void shiftLines(List<Integer> lines) {
 		lines.stream()
@@ -377,6 +382,7 @@ public class TetrisImpl implements Tetris, Controllable {
 			this.board.stream()
 			.filter(s -> s.getCoords().getY() < l)
 			.forEach(s -> s.setCoords(new Point2D(s.getCoords().getX(), s.getCoords().getY() + 1)));
+
 		});
 	}
 
@@ -385,16 +391,13 @@ public class TetrisImpl implements Tetris, Controllable {
 	 */
 	@Override
 	public void hold() {
-		if (!checkHold) {
-			this.checkHold = true;
-			if (this.shapeHold == null) {
+		if (!checkHold && (this.shapeHold == null)) {
 				shapeHold = current.getShape();
 				this.getTetromino();
-			} else {
+		} else if(!checkHold){
 				swap();
-			}
-
 		}
+		this.checkHold = true;	
 	}
 
 	/**
