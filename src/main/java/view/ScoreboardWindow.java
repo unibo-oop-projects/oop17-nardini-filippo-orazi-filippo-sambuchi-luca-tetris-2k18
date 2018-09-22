@@ -15,23 +15,28 @@ import javafx.stage.Stage;
 import main.java.controller.FileManagement;
 
 /**
- * classes that builds the Scoreboard Windows
+ * classes that builds the Scoreboard Windows.
  *
  */
-public class ScoreboardWindow implements Displayable{
-	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
-	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/2.0;	
+public class ScoreboardWindow implements Displayable {
+	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 4;
+	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 2.0;	
 	private BorderPane layout;
 	private Stage stage;
 	private Scene scene;
 	private FileManagement file;
 	
-	
+	/**
+	 * Class contructror.
+	 * Builds the scene
+	 * @param stage
+	 */
 	public ScoreboardWindow(Stage stage) {
 	
 		layout = new BorderPane();
-		layout.setPadding(new Insets(0,width/8,0,width/8));
-		this.stage=stage;
+
+		layout.setPadding(new Insets(0,width / 8,0,width / 8));
+		this.stage = stage;
 		this.file = new FileManagement();
 		Label title = new Label("Top Scores");
 		title.getStyleClass().add("sub-title-label");
@@ -48,7 +53,7 @@ public class ScoreboardWindow implements Displayable{
 	
 	private void exitBot() {
 		TilePane bot = new TilePane();
-		bot.setPadding(new Insets(0,0,height/30,0));
+		bot.setPadding(new Insets(0,0,height / 30,0));
 		bot.setAlignment(Pos.CENTER);
 		bot.setOrientation(Orientation.HORIZONTAL);
 		Button exit = new Button("Exit");

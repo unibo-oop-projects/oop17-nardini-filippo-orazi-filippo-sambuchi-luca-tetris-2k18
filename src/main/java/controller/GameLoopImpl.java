@@ -4,8 +4,6 @@ import static main.java.view.Dimensions.WIDTH;
 
 import java.util.List;
 
-import javax.sound.sampled.LineUnavailableException;
-
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -15,7 +13,7 @@ import main.java.model.GameEvent;
 import main.java.model.Input;
 import main.java.model.Tetris;
 import main.java.view.Displayable;
-import main.java.view.GameOverWindow;
+import main.java.view.GameOverView;
 import main.java.view.GameViewImpl;
 import main.java.view.HighScoreForm;
 
@@ -36,7 +34,7 @@ public class GameLoopImpl extends Thread implements GameLoop {
 	private final EventDispatcher eventDispatcher;
 
 	/**
-	 * class constructor
+	 * class constructor.
 	 * 
 	 * @param game  the Model reference
 	 * @param stage the stage used for the view
@@ -47,7 +45,8 @@ public class GameLoopImpl extends Thread implements GameLoop {
 		this.view = new GameViewImpl(this, stage);
 		this.eventDispatcher = new EventDispatcher() {
 
-			private Timeline screenShake = new Timeline(new KeyFrame(Duration.millis(50), e -> {
+			private Timeline screenShake = new Timeline(new KeyFrame(
+					Duration.millis(50), e -> {
 				if (stage.getX() % 2 == 0) {
 					stage.setX(stage.getX() + WIDTH.getValue() / 100);
 				} else {
@@ -79,13 +78,13 @@ public class GameLoopImpl extends Thread implements GameLoop {
 				default:
 					break;
 				}
-
-			};
+			}
 		};
 		this.paused = false;
 		this.stage = stage;
 	}
-
+	
+	@Override
 	public void run() {
 		// System.out.println("RUN!");
 		double lastKnownTime = System.currentTimeMillis();
@@ -138,20 +137,27 @@ public class GameLoopImpl extends Thread implements GameLoop {
 	}
 
 	/**
-	 * manages what happens after the end game
+	 * manages what happens after the end game.
 	 * 
 	 */
 	private void gameOver() {
-		if (new FileManagement().listCurrent().stream().filter(t -> t.getScore() > game.getScore()).count() < 10) {
-			Platform.runLater(() -> stage.setScene(new HighScoreForm(stage, game.getScore()).getScene()));
+		
+		if (new FileManagement()
+				.listCurrent()
+				.stream()
+				.filter(t -> t.getScore() > game.getScore()).count() < 10) {
+			Platform.runLater(() -> stage.setScene(
+					new HighScoreForm(stage, game.getScore()).getScene()));
+
 		} else {
-			Platform.runLater(() -> stage.setScene(new GameOverWindow(stage).getScene()));
+			Platform.runLater(() -> stage.setScene(
+					new GameOverView(stage).getScene()));
 		}
 		this.interrupt();
 	}
 
 	/**
-	 * calls the method to refresh the view
+	 * calls the method to refresh the view.
 	 * 
 	 */
 	private void renderGame() {
@@ -162,7 +168,7 @@ public class GameLoopImpl extends Thread implements GameLoop {
 			view.updateBoard(game.getBoard());
 			view.updateNext(game.getNext().get(0));
 			if (game.getHold().isPresent()) {
-				view.updateHold(game.getHold().get());// TODO
+				view.updateHold(game.getHold().get());
 			}
 		});
 	}

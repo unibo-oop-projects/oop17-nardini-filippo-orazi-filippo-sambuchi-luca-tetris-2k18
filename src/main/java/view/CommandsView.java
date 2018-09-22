@@ -19,36 +19,36 @@ import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
 /**
- * class that creates the option windows
+ * class that creates the option windows.
  */
-public class CommandsWindow implements Displayable {
-	
+public class CommandsView implements Displayable {
+
 	private final BorderPane layout;
 	private final Scene scene;
 	private final Stage stage;
-	
+
 	/**
-	 * Class constructor
-	 * builds the view
+	 * Class constructor.
+	 * Builds the view.
 	 * @param stage
-	 */	
-	public CommandsWindow(final Stage stage) throws Exception {
+	 */
+	public CommandsView(final Stage stage) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;
 		layout.setCenter(commandZone());
 		layout.setBottom(bottomZone());
 		scene = new Scene(layout,WIDTH.getValue(),HEIGHT.getValue());
 		scene.getStylesheets().add("style.css");
-		this.stage=stage;
+		this.stage = stage;
 	}
 	
 	/**
-	 * builds the title layout
+	 * builds the title layout.
 	 * 
 	 * @return the title layout
 	 */
 	private Node titleZone() {
-        FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,WIDTH.getValue()/40,HEIGHT.getValue());
+        FlowPane tPane = new FlowPane(Orientation.HORIZONTAL,WIDTH.getValue() / 40,HEIGHT.getValue());
         tPane.setAlignment(Pos.TOP_CENTER);
 		Label title = new Label("Commands");
 		title.getStyleClass().addAll("outline","title");	
@@ -57,7 +57,7 @@ public class CommandsWindow implements Displayable {
 	}
 	
 	/**
-	 * builds the commands zone layout
+	 * builds the commands zone layout.
 	 * 
 	 * @return the commands zone layout
 	 */
@@ -68,7 +68,7 @@ public class CommandsWindow implements Displayable {
         final Image image2 = new Image(getClass().getResourceAsStream("/comandi.png"));
         imv.setImage(image2);
         imv.setPreserveRatio(true);
-        imv.setFitHeight(HEIGHT.getValue()/1.80);	        
+        imv.setFitHeight(HEIGHT.getValue() / 1.80);	        
         rPane.getChildren().add(imv);
 
         
@@ -76,12 +76,13 @@ public class CommandsWindow implements Displayable {
 	}
 	
 	/**
-	 *  builds the bottom layout
+	 *  builds the bottom layout.
+	 *  
 	 * @return the bottom layout
 	 */
 	private Node bottomZone() {
 		TilePane cPane = new TilePane();
-		cPane.setPadding(new Insets(WIDTH.getValue()/40,0,WIDTH.getValue()/40,0));
+		cPane.setPadding(new Insets(WIDTH.getValue() / 40,0,WIDTH.getValue() / 40,0));
 		cPane.setAlignment(Pos.TOP_CENTER);
 		cPane.setOrientation(Orientation.HORIZONTAL);
 		Button credits = new Button("Credits");
@@ -89,14 +90,14 @@ public class CommandsWindow implements Displayable {
 		credits.setOnAction(e -> {
 			Stage creditsStage = new Stage();
 			creditsStage.setTitle("Score board");
-			 CreditsView scoreB= new CreditsView(creditsStage);	
+			 CreditsView scoreB = new CreditsView(creditsStage);	
 			 creditsStage.setScene(scoreB.getScene());
 			 creditsStage.show();		
 		});
 		back.setOnAction(e -> {
 			stage.setScene(new MainWindows(stage).getScene());
 		});
-		cPane.setHgap(WIDTH.getValue()/5);
+		cPane.setHgap(WIDTH.getValue() / 5);
 		cPane.getChildren().addAll(credits,back);
 		return cPane;
 	}	

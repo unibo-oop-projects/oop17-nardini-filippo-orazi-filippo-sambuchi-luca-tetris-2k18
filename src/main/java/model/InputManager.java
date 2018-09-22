@@ -13,6 +13,11 @@ public interface InputManager<T> {
 	 */
 	Consumer<T> resolve(Input i);
 	
+	/**
+	 * Resolves all the inputs of the given list.
+	 * @param inputs list of inputs to be resolved
+	 * @param t  argument to be passed to every single consumer
+	 */
 	default void resolveAll(final List<Input> inputs, T t) {
 		inputs.stream()
 		.map(this::resolve)

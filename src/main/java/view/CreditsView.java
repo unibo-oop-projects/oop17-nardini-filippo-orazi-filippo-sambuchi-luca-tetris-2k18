@@ -13,17 +13,16 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class CreditsView implements Displayable {
-	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth()/4;
-	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight()/1.50;	
+	private static double width = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 4;
+	private static double height = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 1.50;	
 
 	private Scene scene;
 	private VBox layout;
 	
 	/**
-	 * Class constructor
+	 * Class constructor.
 	 */
-	
-	CreditsView(Stage stage){
+	CreditsView(Stage stage) {
 		layout = new VBox();
 		Label title = new Label("Credits");
 		title.getStyleClass().addAll("sub-title-label");
@@ -37,7 +36,7 @@ public class CreditsView implements Displayable {
         final Image image2 = new Image(getClass().getResourceAsStream("/eg.PNG"));
 	    imv.setImage(image2);
         imv.setPreserveRatio(true);
-        imv.setFitHeight(height/5);
+        imv.setFitHeight(height / 5);
         layout.getChildren().add(imv);
 		Button exit = new Button("Exit");
 		exit.setOnAction(e -> {
@@ -45,9 +44,9 @@ public class CreditsView implements Displayable {
 		});
 		
 		layout.getChildren().addAll(exit);
-		layout.setSpacing(height/20);
+		layout.setSpacing(height / 20);
 		layout.setAlignment(Pos.TOP_CENTER);
-		layout.setPadding(new Insets(height/40,0 ,height/40,0 ));
+		layout.setPadding(new Insets(height / 40,0, height / 40,0));
 		scene = new Scene(layout, width, height);
 		scene.getStylesheets().add("style.css");
 	}

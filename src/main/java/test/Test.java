@@ -1,7 +1,16 @@
 package main.java.test;
 
-import java.util.Arrays;
+import static main.java.model.Tetromino.Direction.DOWN;
+import static main.java.model.Tetromino.Direction.LEFT;
+import static main.java.model.Tetromino.Direction.RIGHT;
+import static main.java.model.Tetromino.RotationSense.CLOCKWISE;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 import java.util.List;

@@ -67,7 +67,7 @@ public interface Tetris {
 	void update(final double time);
 
 	/**
-	 * @return the list of square into the board
+	 * Returns all the anchored pieces, excluding the current tetromino.
 	 */
 	List<Square> getAnchoredPieces();
 }
