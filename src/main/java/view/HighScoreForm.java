@@ -11,7 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import main.java.model.FileScoreboard;
+import main.java.controller.FileManagement;
 
 /**
  * class that creates the high score form and adds a new top player
@@ -33,7 +33,7 @@ public class HighScoreForm implements Displayable{
 		Button apply = new Button("Apply");
 		TextField text = new TextField();
 		apply.setOnAction(e -> {
-			FileScoreboard f = new FileScoreboard();
+			FileManagement f = new FileManagement();
 			f.writeFile(text.getText(), score);
 			stage.setScene(new GameOverWindow(stage).getScene());
 		});

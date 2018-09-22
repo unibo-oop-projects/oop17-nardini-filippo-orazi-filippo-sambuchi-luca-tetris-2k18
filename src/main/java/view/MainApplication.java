@@ -2,7 +2,7 @@ package main.java.view;
 import javafx.application.Application;
 
 import javafx.stage.Stage;
-import main.java.controller.Sounds;
+import main.java.controller.Sound;
 
 
 
@@ -15,10 +15,9 @@ public class MainApplication extends Application {
 
 
 		
-		Sounds.init();
-		Sounds.THEME.loopSound();
-		//SoundManagerImpl sm = new SoundManagerImpl();
-		//sm.loopSound(THEME);
+		Sound.init();
+		Sound.THEME.loopSound();
+
 		
 	
 	
@@ -29,27 +28,6 @@ public class MainApplication extends Application {
 		stage.setOnCloseRequest((e) -> {
 			System.exit(0);
 		});
-		
-
-
-
-
-	/*	Button b = new Button("Press me");
-		b.setOnMousePressed(event -> {
-			GameViewImpl gameView = new GameViewImpl();
-			Scene scene = gameView.getScene(width, height);
-			scene.getStylesheets().add("style.css"); //TODO
-			stage.setScene(scene);
-		});
-		stage.setScene(new Scene(b, width, height));
-		stage.show();
-<<<<<<< HEAD
-=======
-		/* 
-
-		Displayable option = new OptionWindows(stage);
->>>>>>> fe9f08f56df2afceb6c866392024e865c1a432ee
-*/
 		
 		stage.show();
 	}

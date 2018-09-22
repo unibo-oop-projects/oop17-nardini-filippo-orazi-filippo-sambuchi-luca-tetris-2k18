@@ -12,7 +12,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import main.java.model.FileScoreboard;
+import main.java.controller.FileManagement;
 
 /**
  * classes that builds the Scoreboard Windows
@@ -24,7 +24,7 @@ public class ScoreboardWindow implements Displayable{
 	private BorderPane layout;
 	private Stage stage;
 	private Scene scene;
-	private FileScoreboard file;
+	private FileManagement file;
 	
 	
 	public ScoreboardWindow(Stage stage) {
@@ -32,7 +32,7 @@ public class ScoreboardWindow implements Displayable{
 		layout = new BorderPane();
 		layout.setPadding(new Insets(0,width/8,0,width/8));
 		this.stage=stage;
-		this.file = new FileScoreboard();
+		this.file = new FileManagement();
 		Label title = new Label("Top Scores");
 		title.getStyleClass().add("sub-title-label");
 		TilePane top = new TilePane(title);
