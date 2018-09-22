@@ -50,9 +50,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold;
 	private TetrominoGenerator generator;
-	private final static double GRAVITY_K = 1.50;
-	private final static int LINES_TO_LVL_UP = 6;
-	private final static double EXP_GROW = 4.0 / 3;
+	private static final double GRAVITY_K = 1.50;
+	private static final int LINES_TO_LVL_UP = 6;
+	private static final double EXP_GROW = 4.0 / 3;
 	
 	/**
 	 * Class constructor.
@@ -184,6 +184,9 @@ public class TetrisImpl implements Tetris, Controllable {
 		return Optional.ofNullable(shapeHold);
 	}
 
+	 /**
+   * Getter for the list of events that happened into the game.
+   */
 	public List<GameEvent> getEvents() {
 		List<GameEvent> events = new ArrayList<>(this.events);
 		this.events.clear();
