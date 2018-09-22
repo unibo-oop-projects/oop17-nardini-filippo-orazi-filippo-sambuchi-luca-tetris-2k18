@@ -37,7 +37,7 @@ public class GameViewImpl implements GameView, Displayable {
 	private final HBox main;
 	private final VBox status;
 	private final VBox statusLeft;
-	private static final int STD_SPACING = (int) (Dimensions.HEIGHT.getValue() / 20);
+	private static final int STD_SPACING = (int) (Dimension.HEIGHT.getValue() / 20);
 	
 	private final Canvas game;
 	private final GraphicsContext gameGc;
@@ -213,7 +213,7 @@ public class GameViewImpl implements GameView, Displayable {
    */
 	@Override
 	public Scene getScene() {
-		Scene s = new Scene(main, Dimensions.WIDTH.getValue(), Dimensions.HEIGHT.getValue());
+		Scene s = new Scene(main, Dimension.WIDTH.getValue(), Dimension.HEIGHT.getValue());
 		s.getStylesheets().add("style.css");
 		s.setOnKeyPressed(this::resolveKeyPressed);
 		s.setOnKeyReleased(this::resolveKeyReleased);

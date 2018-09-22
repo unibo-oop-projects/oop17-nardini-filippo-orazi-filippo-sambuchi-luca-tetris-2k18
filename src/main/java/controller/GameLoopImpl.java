@@ -1,6 +1,6 @@
 package main.java.controller;
 
-import static main.java.view.Dimensions.WIDTH;
+import static main.java.view.Dimension.WIDTH;
 
 import java.util.List;
 
@@ -9,7 +9,6 @@ import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import main.java.model.FileScoreboard;
 import main.java.model.GameEvent;
 import main.java.model.Input;
 import main.java.model.Tetris;
@@ -59,19 +58,19 @@ public class GameLoopImpl extends Thread implements GameLoop {
 			public void dispatch(GameEvent event) {
 				switch (event) {
 				case LINE_CLEAR:
-					Sounds.LINE.playSound();
+					Sound.LINE.playSound();
 					screenShake.setCycleCount(10);
 					screenShake.setAutoReverse(true);
 					screenShake.play();
 					break;
 				case MOVE:
-					Sounds.MOVE.playSound();
+					Sound.MOVE.playSound();
 					break;
 				case ROTATE:
-					Sounds.ROTATE.playSound();
+					Sound.ROTATE.playSound();
 					break;
 				case TETRIS:
-					Sounds.TETRIS.playSound();
+					Sound.TETRIS.playSound();
 					screenShake.setCycleCount(10);
 					screenShake.setAutoReverse(true);
 					screenShake.play();
@@ -142,12 +141,14 @@ public class GameLoopImpl extends Thread implements GameLoop {
 	 * 
 	 */
 	private void gameOver() {
-		if (new FileScoreboard()
+		
+		if (new FileManagement()
 				.listCurrent()
 				.stream()
 				.filter(t -> t.getScore() > game.getScore()).count() < 10) {
 			Platform.runLater(() -> stage.setScene(
 					new HighScoreForm(stage, game.getScore()).getScene()));
+
 		} else {
 			Platform.runLater(() -> stage.setScene(
 					new GameOverView(stage).getScene()));

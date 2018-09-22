@@ -3,7 +3,7 @@ package main.java.controller;
 import java.io.*;
 import javax.sound.sampled.*;
 
-public enum Sounds {
+public enum Sound {
 
 	THEME("theme.wav"),
 
@@ -19,7 +19,7 @@ public enum Sounds {
 
 	private Clip clip;
 
-	Sounds(final String soundFileName) {
+	private Sound(final String soundFileName) {
 		try {
 			InputStream in = this.getClass().getClassLoader().getResourceAsStream(soundFileName);
 			AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new BufferedInputStream(in));
