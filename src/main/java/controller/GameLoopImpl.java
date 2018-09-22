@@ -1,6 +1,6 @@
 package main.java.controller;
 
-import static main.java.view.Dimensions.WIDTH;
+import static main.java.view.Dimension.WIDTH;
 
 import java.util.List;
 
