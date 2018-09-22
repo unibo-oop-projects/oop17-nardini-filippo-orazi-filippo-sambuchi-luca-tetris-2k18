@@ -1,4 +1,4 @@
-package main.java.model;
+package main.java.controller;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -12,7 +12,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class FileScoreboard {
+import main.java.model.Record;
+
+public class FileManagement {
 
 	private final static String PATH = System.getProperty("user.home") + System.getProperty("file.separator")
 			+ "scoreboard.txt";
@@ -20,7 +22,7 @@ public class FileScoreboard {
 	private final static int NUMBEROFROWS = 10;
 	private final File f;
 
-	public FileScoreboard() {
+	public FileManagement() {
 		f = new File(PATH);
 		list = new ArrayList<Record>(Collections.emptyList());
 		readFile();
@@ -69,7 +71,10 @@ public class FileScoreboard {
 			try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(f)))) {
 				while ((name = br.readLine()) != null) {
 					if ((score = br.readLine()) != null) {
-						list.add(new Record(name, Integer.parseInt(score)));
+						try {
+							list.add(new Record(name, Integer.parseInt(score)));
+						}catch(Exception e) {
+						}
 					}
 
 				}

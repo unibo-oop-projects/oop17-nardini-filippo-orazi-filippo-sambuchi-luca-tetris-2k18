@@ -1,7 +1,7 @@
 package main.java.view;
 
-import static main.java.view.Dimensions.HEIGHT;
-import static main.java.view.Dimensions.WIDTH;
+import static main.java.view.Dimension.HEIGHT;
+import static main.java.view.Dimension.WIDTH;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

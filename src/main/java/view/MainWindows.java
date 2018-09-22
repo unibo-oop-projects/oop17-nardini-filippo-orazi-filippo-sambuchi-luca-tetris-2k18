@@ -13,8 +13,8 @@ import main.java.controller.GameLoopImpl;
 import main.java.model.Tetris;
 import main.java.model.TetrisImpl;
 
-import static main.java.view.Dimensions.HEIGHT;
-import static main.java.view.Dimensions.WIDTH;
+import static main.java.view.Dimension.HEIGHT;
+import static main.java.view.Dimension.WIDTH;
 
 import javafx.scene.Node;
 
@@ -28,7 +28,6 @@ public class MainWindows implements Displayable {
 		this.stage = stage;
 		layout = new BorderPane();
 		layout.setTop(titleZone());
-		;
 		layout.setLeft(null);
 
 		layout.setCenter(centerZone());
