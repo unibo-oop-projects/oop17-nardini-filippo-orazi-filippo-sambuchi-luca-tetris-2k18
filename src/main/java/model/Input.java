@@ -1,5 +1,8 @@
 package main.java.model;
 
+/**
+ * Represents the input that can be passed to the model.
+ */
 public enum Input {
 	ROTATE_CW,
 	ROTATE_CCW,

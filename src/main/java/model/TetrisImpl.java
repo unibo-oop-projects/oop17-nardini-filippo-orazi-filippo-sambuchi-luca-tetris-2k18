@@ -19,12 +19,14 @@ import main.java.model.Tetromino.RotationSense;
 import main.java.model.queue.AutofillableQueue;
 
 /**
- * Implementation of the model interface. It uses the Strategy pattern in order
+ * Implementation of the model interface. It uses the Template pattern in order
  * to control the behavior of the score, level and gravity. This version of the
- * tetris uses the following rules: - score per line(s) cleared =
- * <40|100|300|1200> * (level + 1) 1 2 3 4 lines cleared the more lines are
- * cleared at once the more will be the reward; - level = lines cleared / 10 + 1
- * - gravity = TODO
+ * tetris uses the following rules: 
+ * - score per line(s) cleared = <40|100|300|1200> * (level + 1) 
+ *                                  1 2 3 4 lines cleared
+ *   the more lines are cleared at once the more will be the reward;
+ * - level = lines cleared / 6 + 1
+ * - gravity = starts at 1.5 Hz growing by 1/3 on every level up
  */
 public class TetrisImpl implements Tetris, Controllable {
 
@@ -51,6 +53,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final static double GRAVITY_K = 1.50;
 	private final static int LINES_TO_LVL_UP = 6;
 	private final static double EXP_GROW = 4.0 / 3;
+	
 	/**
 	 * Class constructor.
 	 */
@@ -199,7 +202,7 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.accumulator += time;
 		this.resolveInput();
 		double p;
-		while(accumulator > (p = (getPeriod() * getMultiplier()))) {
+		while (accumulator > (p = (getPeriod() * getMultiplier()))) {
 			this.accumulator -= p;
 			this.move(Direction.DOWN);
 
@@ -226,7 +229,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void move(final Direction d) {
 		final Tetromino temp = current.clone();
 		temp.move(d);
-		if(d != Direction.DOWN) {
+		if (d != Direction.DOWN) {
 			events.add(GameEvent.MOVE);	
 		}
 		if (collisionManager.check(board, temp, height) && (d == Direction.DOWN)) {

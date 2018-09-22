@@ -35,7 +35,7 @@ public class TetrominoGenerator {
 	 * 
 	 */
 	public Tetromino newTetromino(Shape shape) throws IllegalStateException{
-		switch(shape) {
+		switch (shape) {
 		case I:
 			return new TetrominoImpl.Builder()
 						.addPosition(new Point2D(width/2-2, -1))

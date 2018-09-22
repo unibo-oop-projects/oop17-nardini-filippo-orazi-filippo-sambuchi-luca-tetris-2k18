@@ -21,7 +21,7 @@ public class GameOverWindow implements Displayable {
 	  * builds the view
 	  * @param stage
 	  */
-	public GameOverWindow (Stage stage) {
+	public GameOverWindow(Stage stage) {
 		layout = new VBox();
 		layout.setAlignment(Pos.TOP_CENTER);
 		Label title = new Label("GAME OVER");

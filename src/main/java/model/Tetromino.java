@@ -34,7 +34,7 @@ public interface Tetromino {
 	/**Changes the position of the Tetromino according to the dir parameter
 	 * doesn't check the consistency of the results
 	 * 
-	 * @param	dir	direction in which the Tetromino is suppose to move
+	 * @param	d	direction in which the Tetromino is suppose to move
 	 */
 	void move(Direction d);
 	

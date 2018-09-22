@@ -22,16 +22,16 @@ import javafx.stage.Stage;
  * class that creates the option windows
  */
 public class CommandsWindow implements Displayable {
-	
+
 	private final BorderPane layout;
 	private final Scene scene;
 	private final Stage stage;
-	
+
 	/**
 	 * Class constructor
 	 * builds the view
 	 * @param stage
-	 */	
+	 */
 	public CommandsWindow(final Stage stage) throws Exception {
 		layout = new BorderPane();
 		layout.setTop(titleZone());;

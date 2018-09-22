@@ -1,11 +1,18 @@
 package main.java.test;
 
-import java.util.Arrays;
+import static main.java.model.Tetromino.Direction.DOWN;
+import static main.java.model.Tetromino.Direction.LEFT;
+import static main.java.model.Tetromino.Direction.RIGHT;
+import static main.java.model.Tetromino.RotationSense.CLOCKWISE;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
-import java.util.List;
-import org.junit.rules.ExpectedException;
 import main.java.model.Point2D;
 import main.java.model.Shape;
 import main.java.model.Square;
@@ -13,13 +20,7 @@ import main.java.model.SquareColor;
 import main.java.model.TetrisImpl;
 import main.java.model.Tetromino;
 import main.java.model.TetrominoGenerator;
-import main.java.model.Tetromino.RotationSense;
 import main.java.model.TetrominoImpl;
-
-import static main.java.model.Tetromino.RotationSense.*;
-import static main.java.model.Tetromino.Direction.*;
-import static org.junit.Assert.*;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class TestJUnit {
 

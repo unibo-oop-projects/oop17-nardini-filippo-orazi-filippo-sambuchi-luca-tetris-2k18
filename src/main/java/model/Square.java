@@ -26,8 +26,6 @@ public class Square {
 	public Point2D getCoords() {
 		return coords;
 	}
-	
-	
 
 	/**
 	 * Setter for the coordinates.
@@ -36,8 +34,30 @@ public class Square {
 		this.coords = coords;
 	}
 
+	/**
+	 * Getter for the color.
+	 */
+	public SquareColor getColor() {
+		return color;
+	}
+	
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((color == null) ? 0 : color.hashCode());
+		result = prime * result + ((coords == null) ? 0 : coords.hashCode());
+		return result;
+	}
+
 	@Override
 	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
 		Square other = (Square) obj;
 		if (color != other.color)
 			return false;
@@ -49,13 +69,6 @@ public class Square {
 		return true;
 	}
 
-	/**
-	 * Getter for the color.
-	 */
-	public SquareColor getColor() {
-		return color;
-	}
-	
 	public String toString() {
 		return this.coords.getX() + "," + this.coords.getY();
 	}
