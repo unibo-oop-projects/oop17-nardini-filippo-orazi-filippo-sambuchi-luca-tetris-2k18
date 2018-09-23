@@ -38,7 +38,7 @@ public class FileManagement {
 	 * @param score
 	 * 
 	 */
-	public void writeFile(String namePlayer, Integer score) {
+	public void writeFile(final String namePlayer, final Integer score) {
 		this.list.add(new Record(namePlayer, score));
 		this.list.sort((a, b) -> b.getScore() - a.getScore());
 		if (list.size() >= NUMBEROFROWS) {

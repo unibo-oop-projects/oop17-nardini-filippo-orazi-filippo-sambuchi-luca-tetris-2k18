@@ -334,7 +334,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	 * Deletes the lines inside the list.
 	 * @param list
 	 */
-	public void lineElimination(List<Integer> list) {
+	public void lineElimination(final List<Integer> list) {
 		if (!list.isEmpty()) {
 			this.board.removeAll(board.stream()
 			                     .filter(b -> list.contains(b.getCoords().getY()))
@@ -387,7 +387,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	
-	private void shiftLines(List<Integer> lines) {
+	private void shiftLines(final List<Integer> lines) {
 		lines.stream()
 		.sorted((a, b) -> a - b)
 		.forEach((l) -> {
