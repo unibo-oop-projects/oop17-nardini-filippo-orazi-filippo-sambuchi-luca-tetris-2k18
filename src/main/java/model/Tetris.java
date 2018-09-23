@@ -45,7 +45,7 @@ public interface Tetris {
 	Optional<Shape> getHold();
 
 	/**
-	 * Getter for the list of events.
+	 * Getter for the list of events that happened into the game.
 	 */
 	List<GameEvent> getEvents();
 	
