@@ -13,7 +13,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import java.util.List;
 import main.java.model.Point2D;
 import main.java.model.Shape;
 import main.java.model.Square;
@@ -23,9 +22,6 @@ import main.java.model.Tetromino;
 import main.java.model.TetrominoGenerator;
 import main.java.model.TetrominoImpl;
 
-import static main.java.model.Tetromino.RotationSense.*;
-import static main.java.model.Tetromino.Direction.*;
-import static org.junit.Assert.*;
 
 public class Test {
 
@@ -34,27 +30,35 @@ public class Test {
 		final TetrisImpl t = new TetrisImpl(10, 20);
 		t.setTetrominoCurrent(Shape.I);
 		assertEquals(t.getCurrentTetromino().getAllSquares(),
-				Arrays.asList(new Square(3, 0, SquareColor.AZURE), new Square(4, 0, SquareColor.AZURE),
-						new Square(5, 0, SquareColor.AZURE), new Square(6, 0, SquareColor.AZURE)));
+				Arrays.asList(new Square(3, 0, SquareColor.AZURE), 
+				              new Square(4, 0, SquareColor.AZURE),
+				              new Square(5, 0, SquareColor.AZURE), 
+				              new Square(6, 0, SquareColor.AZURE)));
 		t.move(RIGHT);
 		t.move(RIGHT);
 		t.move(RIGHT);
 		assertEquals(t.getCurrentTetromino().getAllSquares(),
-				Arrays.asList(new Square(6, 0, SquareColor.AZURE), new Square(7, 0, SquareColor.AZURE),
-						new Square(8, 0, SquareColor.AZURE), new Square(9, 0, SquareColor.AZURE)));
+				Arrays.asList(new Square(6, 0, SquareColor.AZURE), 
+				              new Square(7, 0, SquareColor.AZURE),
+				              new Square(8, 0, SquareColor.AZURE),
+				              new Square(9, 0, SquareColor.AZURE)));
 		t.move(RIGHT);
 		/* test touch board right */
 		assertEquals(t.getCurrentTetromino().getAllSquares(),
-				Arrays.asList(new Square(6, 0, SquareColor.AZURE), new Square(7, 0, SquareColor.AZURE),
-						new Square(8, 0, SquareColor.AZURE), new Square(9, 0, SquareColor.AZURE)));
+				Arrays.asList(new Square(6, 0, SquareColor.AZURE), 
+				              new Square(7, 0, SquareColor.AZURE),
+				              new Square(8, 0, SquareColor.AZURE), 
+				              new Square(9, 0, SquareColor.AZURE)));
 		for (int i = 0; i < 100; i++) {
 			t.move(LEFT);
 		}
 
 		/* test touch board left */
 		assertEquals(t.getCurrentTetromino().getAllSquares(),
-				Arrays.asList(new Square(0, 0, SquareColor.AZURE), new Square(1, 0, SquareColor.AZURE),
-						new Square(2, 0, SquareColor.AZURE), new Square(3, 0, SquareColor.AZURE)));
+				Arrays.asList(new Square(0, 0, SquareColor.AZURE), 
+				              new Square(1, 0, SquareColor.AZURE),
+				              new Square(2, 0, SquareColor.AZURE), 
+				              new Square(3, 0, SquareColor.AZURE)));
 		/* Anchor */
 		for (int i = 0; i < 20; i++) {
 			t.move(DOWN);
@@ -62,8 +66,10 @@ public class Test {
 
 		/* test touch the board down and then anchor the piece */
 		assertEquals(t.getAnchoredPieces(),
-				Arrays.asList(new Square(0, 19, SquareColor.AZURE), new Square(1, 19, SquareColor.AZURE),
-						new Square(2, 19, SquareColor.AZURE), new Square(3, 19, SquareColor.AZURE)));
+				Arrays.asList(new Square(0, 19, SquareColor.AZURE), 
+				              new Square(1, 19, SquareColor.AZURE),
+				              new Square(2, 19, SquareColor.AZURE), 
+				              new Square(3, 19, SquareColor.AZURE)));
 
 	}
 
@@ -72,19 +78,25 @@ public class Test {
 		final TetrisImpl t = new TetrisImpl(10, 20);
 		t.setTetrominoCurrent(Shape.I);
 		assertEquals(t.getCurrentTetromino().getAllSquares(),
-				Arrays.asList(new Square(3, 0, SquareColor.AZURE), new Square(4, 0, SquareColor.AZURE),
-						new Square(5, 0, SquareColor.AZURE), new Square(6, 0, SquareColor.AZURE)));
+				Arrays.asList(new Square(3, 0, SquareColor.AZURE), 
+				              new Square(4, 0, SquareColor.AZURE),
+				              new Square(5, 0, SquareColor.AZURE), 
+				              new Square(6, 0, SquareColor.AZURE)));
 		t.rotate(CLOCKWISE);
 		/* Not rotation becouse the tetromino is out of bounds : [5,-1 5,0 5,1 5,2] */
 		assertEquals(t.getCurrentTetromino().getAllSquares(),
-				Arrays.asList(new Square(3, 0, SquareColor.AZURE), new Square(4, 0, SquareColor.AZURE),
-						new Square(5, 0, SquareColor.AZURE), new Square(6, 0, SquareColor.AZURE)));
+				Arrays.asList(new Square(3, 0, SquareColor.AZURE), 
+				              new Square(4, 0, SquareColor.AZURE),
+				              new Square(5, 0, SquareColor.AZURE), 
+				              new Square(6, 0, SquareColor.AZURE)));
 		t.move(DOWN);
 		t.rotate(CLOCKWISE);
 		/* normal rotation */
 		assertEquals(t.getCurrentTetromino().getAllSquares(),
-				Arrays.asList(new Square(5, 0, SquareColor.AZURE), new Square(5, 1, SquareColor.AZURE),
-						new Square(5, 2, SquareColor.AZURE), new Square(5, 3, SquareColor.AZURE)));
+				Arrays.asList(new Square(5, 0, SquareColor.AZURE), 
+				              new Square(5, 1, SquareColor.AZURE),
+				              new Square(5, 2, SquareColor.AZURE), 
+				              new Square(5, 3, SquareColor.AZURE)));
 	}
 
 	@org.junit.Test
@@ -97,8 +109,10 @@ public class Test {
 			t.move(DOWN);
 		}
 		assertEquals(t.getAnchoredPieces(),
-				Arrays.asList(new Square(3, 19, SquareColor.AZURE), new Square(4, 19, SquareColor.AZURE),
-						new Square(5, 19, SquareColor.AZURE), new Square(6, 19, SquareColor.AZURE)));
+				Arrays.asList(new Square(3, 19, SquareColor.AZURE), 
+				              new Square(4, 19, SquareColor.AZURE),
+				              new Square(5, 19, SquareColor.AZURE), 
+				              new Square(6, 19, SquareColor.AZURE)));
 
 		/* the tetromino is anchor and start a new tetromino */
 		t.setTetrominoCurrent(Shape.I);
@@ -106,8 +120,10 @@ public class Test {
 			t.move(DOWN);
 		}
 		assertEquals(t.getCurrentTetromino().getAllSquares(),
-				Arrays.asList(new Square(3, 18, SquareColor.AZURE), new Square(4, 18, SquareColor.AZURE),
-						new Square(5, 18, SquareColor.AZURE), new Square(6, 18, SquareColor.AZURE)));
+				Arrays.asList(new Square(3, 18, SquareColor.AZURE), 
+				              new Square(4, 18, SquareColor.AZURE),
+				              new Square(5, 18, SquareColor.AZURE), 
+				              new Square(6, 18, SquareColor.AZURE)));
 		/* the tetromino is anchor */
 		t.move(DOWN);
 		System.out.println(t.getCurrentTetromino().getAllSquares().get(0) + "we");
@@ -115,7 +131,8 @@ public class Test {
 		 * It doesn't go down because there is a collision and the coordinates of the
 		 * current tetromino are the same of the new tetromino
 		 */
-		assertFalse(t.getCurrentTetromino().getAllSquares().get(0).equals(new Square(3, 10, SquareColor.AZURE)));
+		assertFalse(t.getCurrentTetromino().getAllSquares().get(0)
+		              .equals(new Square(3, 10, SquareColor.AZURE)));
 
 	}
 
@@ -130,8 +147,10 @@ public class Test {
 		}
 		/* getAnchoredPieces */
 		assertEquals(t.getAnchoredPieces(),
-				Arrays.asList(new Square(3, 19, SquareColor.AZURE), new Square(4, 19, SquareColor.AZURE),
-						new Square(5, 19, SquareColor.AZURE), new Square(6, 19, SquareColor.AZURE)));
+				Arrays.asList(new Square(3, 19, SquareColor.AZURE), 
+				              new Square(4, 19, SquareColor.AZURE),
+				              new Square(5, 19, SquareColor.AZURE), 
+				              new Square(6, 19, SquareColor.AZURE)));
 		t.setTetrominoCurrent(Shape.T);
 		for (int i = 0; i < 5; i++) {
 			t.move(LEFT);
@@ -158,7 +177,8 @@ public class Test {
 		 * position in fact into the board remains only two points
 		 */
 		assertEquals(t.getAnchoredPieces(),
-				Arrays.asList(new Square(1, 19, SquareColor.VIOLET), new Square(8, 19, SquareColor.VIOLET)));
+				Arrays.asList(new Square(1, 19, SquareColor.VIOLET), 
+				              new Square(8, 19, SquareColor.VIOLET)));
 		assertTrue(t.getLines() == 1);
 
 	}
@@ -168,42 +188,20 @@ public class Test {
 		final TetrisImpl t = new TetrisImpl(10, 20);
 		t.setTetrominoCurrent(Shape.I);
 		assertEquals(t.getHold(), Optional.empty());
-
 		t.hold();
 		assertEquals(t.getHold().get(), Shape.I);
 		t.setTetrominoCurrent(Shape.T);
 		/* swap the shape current with shape into "hold" */
 		t.hold();
+		System.out.println(t.getHold().get());
 		assertEquals(t.getHold().get(), Shape.T);
 		assertEquals(t.getCurrentTetromino().getShape(), Shape.I);
+    System.out.println("wee");
+
 		/* I can't swap two times for the same current tetromino */
 		t.hold();
 		assertEquals(t.getHold().get(), Shape.T);
 		assertEquals(t.getCurrentTetromino().getShape(), Shape.I);
-
-	}
-
-	@org.junit.Test
-	public void testGameOver() {
-		final TetrisImpl t = new TetrisImpl(10, 20);
-		t.setTetrominoCurrent(Shape.I);
-
-		/* Anchor 19 tetromini of Shape.I */
-		for (int i = 0; i < 18; i++) {
-			/* Anchor */
-			for (int j = 0; j < 20 - i; j++) {
-				t.move(DOWN);
-			}
-			t.setTetrominoCurrent(Shape.I);
-
-		}
-
-		assertFalse(t.isGameOver());
-		t.setTetrominoCurrent(Shape.I);
-		t.move(DOWN);
-		/* Anchor and the next tetromino will trigger gameOver */
-		t.move(DOWN);
-		assertTrue(t.isGameOver());
 
 	}
 
@@ -216,14 +214,16 @@ public class Test {
 		List<Square> l2 = t.getAllSquares();
 		l2.forEach(s -> {
 			assertTrue(s.getCoords().getX() == l.get(l2.indexOf(s)).getCoords().getX());
-			assertTrue(s.getCoords().getY() == l.get(l2.indexOf(s)).getCoords().getY() + 1);
+			assertTrue(s.getCoords().getY()  
+			                == l.get(l2.indexOf(s)).getCoords().getY() + 1);
 		});
 
 		t = tg.newTetromino(Shape.I);
 		t.move(Tetromino.Direction.LEFT);
 		List<Square> l3 = t.getAllSquares();
 		l3.stream().peek(s -> {
-			assertTrue(s.getCoords().getX() == l.get(l3.indexOf(s)).getCoords().getX() - 1);
+			assertTrue(s.getCoords().getX() 
+			              == l.get(l3.indexOf(s)).getCoords().getX() - 1);
 			assertTrue(s.getCoords().getY() == l.get(l3.indexOf(s)).getCoords().getY());
 		});
 
@@ -231,7 +231,8 @@ public class Test {
 		t.move(Tetromino.Direction.RIGHT);
 		List<Square> l4 = t.getAllSquares();
 		l4.forEach(s -> {
-			assertTrue(s.getCoords().getX() == l.get(l4.indexOf(s)).getCoords().getX() + 1);
+			assertTrue(s.getCoords().getX() 
+			            == l.get(l4.indexOf(s)).getCoords().getX() + 1);
 			assertTrue(s.getCoords().getY() == l.get(l4.indexOf(s)).getCoords().getY());
 		});
 

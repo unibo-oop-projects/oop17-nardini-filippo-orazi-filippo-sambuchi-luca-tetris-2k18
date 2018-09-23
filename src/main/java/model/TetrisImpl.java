@@ -60,10 +60,6 @@ public class TetrisImpl implements Tetris, Controllable {
 	public TetrisImpl(int width, int height) {
 
 		this.generator = new TetrominoGenerator(width);
-		this.gameOver = false;
-		this.checkHold = false;
-		this.height = height;
-		this.width = width;
 		this.collisionManager = new CollisionManagerImpl();
 		this.scoreManager = new ScoreManager() {
 
@@ -110,6 +106,10 @@ public class TetrisImpl implements Tetris, Controllable {
 		this.accumulator = 0;
 		this.softDrop = false;
 		this.shapeHold = null;
+		this.gameOver = false;
+    this.checkHold = false;
+    this.height = height;
+    this.width = width;
 		getTetromino();
 
 	}
@@ -161,7 +161,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
-	 * return all square anchored in the board
+	 * return all square anchored in the board.
 	 */
 	@Override
 	public List<Square> getAnchoredPieces() {
@@ -223,7 +223,8 @@ public class TetrisImpl implements Tetris, Controllable {
 	public void rotate(final RotationSense r) {
 		final Tetromino temp = current.clone();
 		temp.rotate(r);
-		if (!(collisionManager.check(board, temp, height) || isOutOfBounds(temp.getAllSquares()))) {
+		if (!(collisionManager.check(board, temp, height) 
+		        || isOutOfBounds(temp.getAllSquares()))) {
 			events.add(GameEvent.ROTATE);
 			this.current.rotate(r);
 		}
@@ -241,13 +242,14 @@ public class TetrisImpl implements Tetris, Controllable {
 		}
 		if (collisionManager.check(board, temp, height) && (d == Direction.DOWN)) {
 			anchor();
-		} else if (!(isOutOfBounds(temp.getAllSquares()) || collisionManager.check(board, temp, height))) {
+		} else if (!(isOutOfBounds(temp.getAllSquares()) 
+		                || collisionManager.check(board, temp, height))) {
 			this.current.move(d);
 		}
 	}
 
 	/**
-	 * Puts the values of the current tetromino in the board
+	 * Puts the values of the current tetromino in the board.
 	 */
 	private void anchor() {
 		this.board.addAll(current.getAllSquares());/* Anchor the tetromino */
@@ -256,7 +258,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
-	 * Generates a new tetromino
+	 * Generates a new tetromino.
 	 */
 	private void getTetromino() {
 		this.current = generator.newTetromino(queue.getNext());
@@ -268,11 +270,13 @@ public class TetrisImpl implements Tetris, Controllable {
 
 	/**
 	 * 
-	 * Checks if the coordinates of the current tetromino go out of bounds
+	 * Checks if the coordinates of the current tetromino go out of bounds.
 	 */
 	private boolean isOutOfBounds(final List<Square> app) {
-		return app.stream().filter(y -> y.getCoords().getY() >= height || y.getCoords().getX() < 0
-				|| y.getCoords().getX() >= width || y.getCoords().getY() < 0).count() > 0;
+		return app.stream().filter(y -> y.getCoords().getY() >= height 
+		                        || y.getCoords().getX() < 0
+		                        || y.getCoords().getX() >= width 
+		                        || y.getCoords().getY() < 0).count() > 0;
 
 	}
 
@@ -319,17 +323,22 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
-	 * Returns if the game is over
+	 * Returns if the game is over.
 	 */
 	@Override
 	public boolean isGameOver() {
 		return this.gameOver;
 	}
 
+	/**
+	 * Delete the line inside the list.
+	 * @param list
+	 */
 	public void lineElimination(List<Integer> list) {
 		if (!list.isEmpty()) {
-			this.board.removeAll( board.stream().filter(b -> list.contains(b.getCoords().getY()))
-					         .collect(Collectors.toList()));
+			this.board.removeAll(board.stream()
+			                     .filter(b -> list.contains(b.getCoords().getY()))
+			                     .collect(Collectors.toList()));
 			events.add(list.size() == 4 ? GameEvent.TETRIS : GameEvent.LINE_CLEAR);
 			shiftLines(list);
 			this.lines += list.size();
@@ -337,7 +346,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
-	 * 
+	 * Create a list with the line to delete.
 	 * @return a list with the rows to delete
 	 */
 	private List<Integer> checkEliminationLine() {
@@ -359,9 +368,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
+	 * Create a map with key the number of rows in the board and as values the
+   *         number of square occupated in the corrispettive row.
 	 * 
-	 * @return a map with key the number of rows in the board and as values the
-	 *         number of square occupated in the corrispettive row
 	 */
 	private Map<Integer, Integer> fillingMap() {
 		final Map<Integer, Integer> map = new HashMap<>();
@@ -384,27 +393,29 @@ public class TetrisImpl implements Tetris, Controllable {
 		.forEach((l) -> {
 			this.board.stream()
 			.filter(s -> s.getCoords().getY() < l)
-			.forEach(s -> s.setCoords(new Point2D(s.getCoords().getX(), s.getCoords().getY() + 1)));
+			.forEach(s -> s.setCoords(
+			            new Point2D(s.getCoords().getX(), s.getCoords().getY() + 1)));
 
 		});
 	}
 
 	/**
-	 * Apply the function hold
+	 * Apply the function hold.
 	 */
 	@Override
 	public void hold() {
 		if (!checkHold && (this.shapeHold == null)) {
 				shapeHold = current.getShape();
 				this.getTetromino();
-		} else if (!checkHold){
+		} else if (!checkHold) {
 				swap();
+				this.checkHold = true;  
 		}
-		this.checkHold = true;	
+		
 	}
 
 	/**
-	 * Swap the current tetromino with the tetromino in the hold
+	 * Swap the current tetromino with the tetromino in the hold.
 	 */
 	private void swap() {
 		final Shape temp;
