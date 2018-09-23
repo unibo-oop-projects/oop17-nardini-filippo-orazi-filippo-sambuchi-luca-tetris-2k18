@@ -126,7 +126,6 @@ public class Test {
 				              new Square(6, 18, SquareColor.AZURE)));
 		/* the tetromino is anchor */
 		t.move(DOWN);
-		System.out.println(t.getCurrentTetromino().getAllSquares().get(0) + "we");
 		/*
 		 * It doesn't go down because there is a collision and the coordinates of the
 		 * current tetromino are the same of the new tetromino
@@ -193,10 +192,8 @@ public class Test {
 		t.setTetrominoCurrent(Shape.T);
 		/* swap the shape current with shape into "hold" */
 		t.hold();
-		System.out.println(t.getHold().get());
 		assertEquals(t.getHold().get(), Shape.T);
 		assertEquals(t.getCurrentTetromino().getShape(), Shape.I);
-    System.out.println("wee");
 
 		/* I can't swap two times for the same current tetromino */
 		t.hold();

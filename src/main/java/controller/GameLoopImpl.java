@@ -86,7 +86,6 @@ public class GameLoopImpl extends Thread implements GameLoop {
 	
 	@Override
 	public void run() {
-		// System.out.println("RUN!");
 		double lastKnownTime = System.currentTimeMillis();
 		while (running) {
 

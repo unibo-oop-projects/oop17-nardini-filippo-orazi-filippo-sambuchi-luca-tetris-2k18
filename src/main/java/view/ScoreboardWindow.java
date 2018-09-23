@@ -46,7 +46,6 @@ public class ScoreboardWindow implements Displayable {
 		exitBot();
 		playerPoint();
 		this.scene = new Scene(layout, width, height);
-		System.out.println("cicoa");
 
 		scene.getStylesheets().add("style.css");
 	}
@@ -69,8 +68,6 @@ public class ScoreboardWindow implements Displayable {
 		VBox nameColumn = new VBox();
 		VBox pointColumn = new VBox();
 		file.listCurrent().forEach(r -> {
-			System.out.println("cicoa");
-
 			Label player = new Label(r.getName());
 			Label score = new Label(String.valueOf(r.getScore()));
 			nameColumn.getChildren().add(player);
