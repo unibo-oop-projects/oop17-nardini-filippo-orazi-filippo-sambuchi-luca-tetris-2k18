@@ -1,7 +1,14 @@
 package main.java.controller;
 
-import java.io.*;
-import javax.sound.sampled.*;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 public enum Sound {
 
@@ -21,8 +28,10 @@ public enum Sound {
 
 	private Sound(final String soundFileName) {
 		try {
-			InputStream in = this.getClass().getClassLoader().getResourceAsStream(soundFileName);
-			AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new BufferedInputStream(in));
+			InputStream in = this.getClass().getClassLoader()
+			                  .getResourceAsStream(soundFileName);
+			AudioInputStream audioInputStream = AudioSystem
+			                        .getAudioInputStream(new BufferedInputStream(in));
 			clip = AudioSystem.getClip();
 			clip.open(audioInputStream);
 		} catch (UnsupportedAudioFileException e) {
@@ -35,7 +44,7 @@ public enum Sound {
 	}
 
 	/**
-	 * play the current Sounds
+	 * play the current Sounds.
 	 */
 	public void playSound() {
 		clip.setFramePosition(0);
@@ -43,14 +52,14 @@ public enum Sound {
 	}
 
 	/**
-	 * Stop the current Sounds
+	 * Stop the current Sounds.
 	 */
 	public void stopSound() {
 		clip.stop();
 	}
 
 	/**
-	 * Loop the current Sounds
+	 * Loop the current Sounds.
 	 */
 	public void loopSound() {
 		clip.loop(Clip.LOOP_CONTINUOUSLY);
@@ -59,7 +68,7 @@ public enum Sound {
 	/**
 	 *  pre-load all the sound files.
 	 */
-	static public void init() {
+	public static void init() {
 		values();  //calls the constructor
 	}
 }

@@ -24,6 +24,10 @@ public class MainWindows implements Displayable {
 	private final Stage stage;
 	private final Scene scene;
 
+	/**
+	 * Costruttor.
+	 * 
+	 */
 	public MainWindows(final Stage stage) {
 		this.stage = stage;
 		layout = new BorderPane();
@@ -36,6 +40,10 @@ public class MainWindows implements Displayable {
 		scene.getStylesheets().add("style.css");
 	}
 
+	/**
+	 * 
+	 * Return a Node that contains the CenterZone.
+	 */
 	public Node centerZone() {
 
 		final TilePane cPane = new TilePane();
@@ -86,8 +94,14 @@ public class MainWindows implements Displayable {
 		return cPane;
 	}
 
+	/**
+	 * 
+	 * Return a Node that contains the TitleZone.
+	 */
 	public Node titleZone() {
-		final FlowPane tPane = new FlowPane(Orientation.HORIZONTAL, WIDTH.getValue() / 40, HEIGHT.getValue() / 30);
+		final FlowPane tPane = new FlowPane(
+		                        Orientation.HORIZONTAL, WIDTH.getValue() / 40,
+		                        HEIGHT.getValue() / 30);
 		tPane.setAlignment(Pos.TOP_CENTER);
 		final Label title = new Label("TETRIS");
 		title.getStyleClass().add("mainTitle");
