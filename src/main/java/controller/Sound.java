@@ -44,7 +44,7 @@ public enum Sound {
 	}
 
 	/**
-	 * play the current Sounds.
+	 * Play the current Sounds.
 	 */
 	public void playSound() {
 		clip.setFramePosition(0);
@@ -52,7 +52,7 @@ public enum Sound {
 	}
 
 	/**
-	 * Stop the current Sounds.
+	 * Stops the current Sounds.
 	 */
 	public void stopSound() {
 		clip.stop();

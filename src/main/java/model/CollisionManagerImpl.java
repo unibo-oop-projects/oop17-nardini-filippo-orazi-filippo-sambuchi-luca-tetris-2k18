@@ -20,7 +20,7 @@ public class CollisionManagerImpl implements CollisionManager {
 	}
 
 	/** 
-	 * Check if board contains a Square.
+	 * Checks if the board contains a Square.
 	 * @param s check if the square is inside the board.
 	 * 
 	 */

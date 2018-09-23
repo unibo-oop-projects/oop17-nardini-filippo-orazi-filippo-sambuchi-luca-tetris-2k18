@@ -42,7 +42,7 @@ public class MainWindows implements Displayable {
 
 	/**
 	 * 
-	 * Return a Node that contains the CenterZone.
+	 * Returns a Node that contains the CenterZone.
 	 */
 	public Node centerZone() {
 
@@ -96,7 +96,7 @@ public class MainWindows implements Displayable {
 
 	/**
 	 * 
-	 * Return a Node that contains the TitleZone.
+	 * Returns a Node that contains the TitleZone.
 	 */
 	public Node titleZone() {
 		final FlowPane tPane = new FlowPane(

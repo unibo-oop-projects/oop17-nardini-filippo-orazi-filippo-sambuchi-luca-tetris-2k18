@@ -331,7 +331,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
-	 * Delete the line inside the list.
+	 * Deletes the lines inside the list.
 	 * @param list
 	 */
 	public void lineElimination(List<Integer> list) {
@@ -346,14 +346,14 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
-	 * Create a list with the line to delete.
-	 * @return a list with the rows to delete
+	 * Creates a list with the line to delete.
+	 * 
 	 */
 	private List<Integer> checkEliminationLine() {
 		final List<Integer> list = new ArrayList<>();
 		final Map<Integer, Integer> map = fillingMap();
 		/*
-		 * if the values is equals to width means that the rows have to delete
+		 * if the values is equals to the width it means that the rows have to delete
 		 */
 		map.entrySet().forEach(e -> {
 			if (e.getValue() == width) {
@@ -368,8 +368,8 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
-	 * Create a map with key the number of rows in the board and as values the
-   *         number of square occupated in the corrispettive row.
+	 * Creates a map with key the number of the row in the board and as values the
+   *         numbers of square occupated in the corrispettive row.
 	 * 
 	 */
 	private Map<Integer, Integer> fillingMap() {
@@ -415,7 +415,7 @@ public class TetrisImpl implements Tetris, Controllable {
 	}
 
 	/**
-	 * Swap the current tetromino with the tetromino in the hold.
+	 * Swaps the current tetromino with the tetromino in the hold.
 	 */
 	private void swap() {
 		final Shape temp;

@@ -33,7 +33,7 @@ public class FileManagement {
 	}
 
 	/**
-	 * write the values of the list inside the file.
+	 * writes the values of the list inside the file.
 	 * @param namePlayer
 	 * @param score
 	 * 
@@ -59,15 +59,15 @@ public class FileManagement {
 	}
 
 	/**
-	 * Ritorna la lista contenente i dati del file.
-	 * @return a list with the values in the file.
+	 * 
+	 * Returns the list with the values in the file.
 	 */
 	public List<Record> listCurrent() {
 		return Collections.unmodifiableList(list);
 	}
 
 	/**
-	 * read the file and modify the values in the list.
+	 * Reads the file and modify the values in the list.
 	 * 
 	 */
 	private void readFile() {
