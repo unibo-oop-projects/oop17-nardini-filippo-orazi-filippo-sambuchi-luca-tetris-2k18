@@ -50,9 +50,9 @@ public class TetrisImpl implements Tetris, Controllable {
 	private final AutofillableQueue<Shape> queue;
 	private boolean checkHold;
 	private TetrominoGenerator generator;
-	private static final double GRAVITY_K = 1.50;
+	private static final double GRAVITY_K = 2.50;
 	private static final int LINES_TO_LVL_UP = 6;
-	private static final double EXP_GROW = 4.0 / 3;
+	private static final double EXP_GROW = 4.0 / 2.75;
 	
 	/**
 	 * Class constructor.

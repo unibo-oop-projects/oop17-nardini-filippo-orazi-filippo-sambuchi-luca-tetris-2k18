@@ -33,11 +33,14 @@ public class CreditsView implements Displayable {
 				+ "\n\nhere's a nice picture");
 		layout.getChildren().addAll(title,msg);
 		final ImageView imv = new ImageView();
-        final Image image2 = new Image(getClass().getResourceAsStream("/eg.PNG"));
-	    imv.setImage(image2);
-        imv.setPreserveRatio(true);
-        imv.setFitHeight(height / 5);
-        layout.getChildren().add(imv);
+		final Image image2 = new Image(getClass().getResourceAsStream("/eg.PNG"));
+		final Image image1 = new Image(getClass().getResourceAsStream("/eE.png"));
+	  imv.setImage(image2);
+    imv.setPreserveRatio(true);
+    imv.setFitHeight(height / 5);
+    imv.setOnMouseEntered(e -> imv.setImage(image1));
+    imv.setOnMouseExited(e -> imv.setImage(image2));
+    layout.getChildren().add(imv);
 		Button exit = new Button("Exit");
 		exit.setOnAction(e -> {
 			stage.close();
