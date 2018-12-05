@@ -1,0 +1,204 @@
+src/main/java/Main.java:9:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/main/java/Main.java:14:	Parameter 'args' is not assigned and could be declared final
+src/main/java/controller/FileManagement.java:49:	Local variable 'r' could be declared final
+src/main/java/controller/FileManagement.java:79:	Avoid assignments in operands
+src/main/java/controller/FileManagement.java:80:	Avoid assignments in operands
+src/main/java/controller/GameLoopImpl.java:28:	Variables that are final and static should be all capitals, 'frameRate' is not all capitals.
+src/main/java/controller/GameLoopImpl.java:43:	Parameter 'game' is not assigned and could be declared final
+src/main/java/controller/GameLoopImpl.java:43:	Parameter 'stage' is not assigned and could be declared final
+src/main/java/controller/GameLoopImpl.java:59:	Parameter 'event' is not assigned and could be declared final
+src/main/java/controller/GameLoopImpl.java:93:	Local variable 'thisTime' could be declared final
+src/main/java/controller/GameLoopImpl.java:100:	Local variable 'inputs' could be declared final
+src/main/java/controller/GameLoopImpl.java:127:	Parameter 's' is not assigned and could be declared final
+src/main/java/controller/Sound.java:31:	Local variable 'in' could be declared final
+src/main/java/controller/Sound.java:33:	Local variable 'audioInputStream' could be declared final
+src/main/java/model/CollisionManagerImpl.java:8:	Perhaps 'temp' could be replaced by a local variable.
+src/main/java/model/CollisionManagerImpl.java:11:	Avoid unnecessary constructors - the compiler will generate these for you
+src/main/java/model/CollisionManagerImpl.java:11:	Document empty constructor
+src/main/java/model/Point2D.java:14:	Parameter 'x' is not assigned and could be declared final
+src/main/java/model/Point2D.java:14:	Parameter 'y' is not assigned and could be declared final
+src/main/java/model/Point2D.java:45:	Parameter 'obj' is not assigned and could be declared final
+src/main/java/model/Point2D.java:55:	Local variable 'other' could be declared final
+src/main/java/model/Point2D.java:59:	Avoid unnecessary if..then..else statements when returning booleans
+src/main/java/model/Record.java:14:	Parameter 'name' is not assigned and could be declared final
+src/main/java/model/Record.java:14:	Parameter 'score' is not assigned and could be declared final
+src/main/java/model/Square.java:18:	Parameter 'color' is not assigned and could be declared final
+src/main/java/model/Square.java:18:	Parameter 'x' is not assigned and could be declared final
+src/main/java/model/Square.java:18:	Parameter 'y' is not assigned and could be declared final
+src/main/java/model/Square.java:33:	Parameter 'coords' is not assigned and could be declared final
+src/main/java/model/Square.java:54:	Parameter 'obj' is not assigned and could be declared final
+src/main/java/model/Square.java:64:	Local variable 'other' could be declared final
+src/main/java/model/TetrisImpl.java:52:	Private field 'generator' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/model/TetrisImpl.java:60:	Parameter 'height' is not assigned and could be declared final
+src/main/java/model/TetrisImpl.java:60:	Parameter 'width' is not assigned and could be declared final
+src/main/java/model/TetrisImpl.java:70:	Parameter 'level' is not assigned and could be declared final
+src/main/java/model/TetrisImpl.java:70:	Parameter 'n' is not assigned and could be declared final
+src/main/java/model/TetrisImpl.java:87:	Parameter 'i' is not assigned and could be declared final
+src/main/java/model/TetrisImpl.java:99:	Local variable 's' could be declared final
+src/main/java/model/TetrisImpl.java:100:	Consider simply returning the value vs storing it in local variable 's'
+src/main/java/model/TetrisImpl.java:191:	Local variable 'events' could be declared final
+src/main/java/model/TetrisImpl.java:212:	Avoid assignments in operands
+src/main/java/model/TetrisImpl.java:363:	Substitute calls to size() == 0 (or size() != 0, size() > 0, size() < 1) with calls to isEmpty()
+src/main/java/model/Tetromino.java:20:	Avoid modifiers which are implied by the context
+src/main/java/model/Tetromino.java:26:	Avoid modifiers which are implied by the context
+src/main/java/model/Tetromino.java:53:	Avoid modifiers which are implied by the context
+src/main/java/model/TetrominoGenerator.java:3:	Avoid importing anything from the package java.lang
+src/main/java/model/TetrominoGenerator.java:11:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/model/TetrominoGenerator.java:22:	Parameter 'width' is not assigned and could be declared final
+src/main/java/model/TetrominoGenerator.java:38:	Parameter 'shape' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:7:	Class cannot be instantiated and does not provide any static methods or fields
+src/main/java/model/TetrominoImpl.java:11:	Avoid using redundant field initializer for 'grid'
+src/main/java/model/TetrominoImpl.java:12:	Private field 'shape' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/model/TetrominoImpl.java:24:	Parameter 'color' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:24:	Parameter 'pieces' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:24:	Parameter 'position' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:24:	Parameter 'shape' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:39:	Local variable 'l' could be declared final
+src/main/java/model/TetrominoImpl.java:51:	Parameter 'dir' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:70:	Parameter 'rotSense' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:73:	Local variable 'temp' could be declared final
+src/main/java/model/TetrominoImpl.java:98:	Private field 'tetrom' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/model/TetrominoImpl.java:99:	Avoid using redundant field initializer for 'color'
+src/main/java/model/TetrominoImpl.java:100:	Avoid using redundant field initializer for 'shape'
+src/main/java/model/TetrominoImpl.java:105:	Avoid unnecessary constructors - the compiler will generate these for you
+src/main/java/model/TetrominoImpl.java:105:	Document empty constructor
+src/main/java/model/TetrominoImpl.java:113:	Parameter 'position' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:124:	Parameter 'piece' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:142:	Parameter 'color' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:152:	Parameter 'shape' is not assigned and could be declared final
+src/main/java/model/TetrominoImpl.java:166:	Avoid instantiation through private constructors from outside of the constructors class.
+src/main/java/model/queue/AutofillableQueue.java:18:	Private field 'queue' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/model/queue/AutofillableQueue.java:19:	Private field 'supplier' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/test/Test.java:28:	JUnit 4 tests that execute tests should use the @Test annotation
+src/main/java/test/Test.java:76:	JUnit 4 tests that execute tests should use the @Test annotation
+src/main/java/test/Test.java:102:	JUnit 4 tests that execute tests should use the @Test annotation
+src/main/java/test/Test.java:138:	JUnit 4 tests that execute tests should use the @Test annotation
+src/main/java/test/Test.java:167:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:181:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:185:	JUnit 4 tests that execute tests should use the @Test annotation
+src/main/java/test/Test.java:206:	Method names should not start with capital letters
+src/main/java/test/Test.java:207:	Local variable 'tg' could be declared final
+src/main/java/test/Test.java:209:	Local variable 'l' could be declared final
+src/main/java/test/Test.java:210:	Unnecessary use of fully qualified name 'Tetromino.Direction.DOWN' due to existing static import 'main.java.model.Tetromino.Direction.DOWN'
+src/main/java/test/Test.java:211:	Local variable 'l2' could be declared final
+src/main/java/test/Test.java:213:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:214:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:219:	Unnecessary use of fully qualified name 'Tetromino.Direction.LEFT' due to existing static import 'main.java.model.Tetromino.Direction.LEFT'
+src/main/java/test/Test.java:220:	Local variable 'l3' could be declared final
+src/main/java/test/Test.java:222:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:224:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:228:	Unnecessary use of fully qualified name 'Tetromino.Direction.RIGHT' due to existing static import 'main.java.model.Tetromino.Direction.RIGHT'
+src/main/java/test/Test.java:229:	Local variable 'l4' could be declared final
+src/main/java/test/Test.java:231:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:233:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:238:	JUnit 4 tests that execute tests should use the @Test annotation
+src/main/java/test/Test.java:240:	Local variable 'tg' could be declared final
+src/main/java/test/Test.java:242:	Local variable 'l' could be declared final
+src/main/java/test/Test.java:243:	Unnecessary use of fully qualified name 'Tetromino.RotationSense.CLOCKWISE' due to existing static import 'main.java.model.Tetromino.RotationSense.CLOCKWISE'
+src/main/java/test/Test.java:244:	Local variable 'l2' could be declared final
+src/main/java/test/Test.java:246:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:247:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:251:	Local variable 'l1' could be declared final
+src/main/java/test/Test.java:252:	Unnecessary use of fully qualified name 'Tetromino.RotationSense.CLOCKWISE' due to existing static import 'main.java.model.Tetromino.RotationSense.CLOCKWISE'
+src/main/java/test/Test.java:253:	Local variable 'l3' could be declared final
+src/main/java/test/Test.java:255:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:256:	Use assertSame(x, y) instead of assertTrue(x==y), or assertNotSame(x,y) vs assertFalse(x==y)
+src/main/java/test/Test.java:261:	JUnit 4 tests that execute tests should use the @Test annotation
+src/main/java/test/Test.java:270:	In JUnit4, use the @Test(expected) annotation to denote tests that should throw exceptions
+src/main/java/test/Test.java:271:	Avoid empty catch blocks
+src/main/java/test/Test.java:276:	Avoid empty catch blocks
+src/main/java/view/CommandsView.java:26:	Perhaps 'layout' could be replaced by a local variable.
+src/main/java/view/CommandsView.java:35:	A method/constructor should not explicitly throw java.lang.Exception
+src/main/java/view/CommandsView.java:37:	An empty statement (semicolon) not part of a loop
+src/main/java/view/CommandsView.java:51:	Local variable 'tPane' could be declared final
+src/main/java/view/CommandsView.java:53:	Local variable 'title' could be declared final
+src/main/java/view/CommandsView.java:65:	Local variable 'rPane' could be declared final
+src/main/java/view/CommandsView.java:84:	Local variable 'cPane' could be declared final
+src/main/java/view/CommandsView.java:88:	Local variable 'credits' could be declared final
+src/main/java/view/CommandsView.java:89:	Local variable 'back' could be declared final
+src/main/java/view/CommandsView.java:91:	Local variable 'creditsStage' could be declared final
+src/main/java/view/CommandsView.java:93:	Local variable 'scoreB' could be declared final
+src/main/java/view/CreditsView.java:19:	Private field 'scene' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/CreditsView.java:20:	Perhaps 'layout' could be replaced by a local variable.
+src/main/java/view/CreditsView.java:20:	Private field 'layout' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/CreditsView.java:25:	Parameter 'stage' is not assigned and could be declared final
+src/main/java/view/CreditsView.java:27:	Local variable 'title' could be declared final
+src/main/java/view/CreditsView.java:29:	Local variable 'msg' could be declared final
+src/main/java/view/CreditsView.java:44:	Local variable 'exit' could be declared final
+src/main/java/view/Dimension.java:12:	Parameter 'value' is not assigned and could be declared final
+src/main/java/view/GameOverView.java:18:	Private field 'scene' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/GameOverView.java:19:	Perhaps 'layout' could be replaced by a local variable.
+src/main/java/view/GameOverView.java:19:	Private field 'layout' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/GameOverView.java:25:	Parameter 'stage' is not assigned and could be declared final
+src/main/java/view/GameOverView.java:28:	Local variable 'title' could be declared final
+src/main/java/view/GameOverView.java:32:	Local variable 'sorry' could be declared final
+src/main/java/view/GameOverView.java:37:	Local variable 'back' could be declared final
+src/main/java/view/GameOverView.java:42:	Local variable 'high' could be declared final
+src/main/java/view/GameOverView.java:44:	Local variable 'scoreBoard' could be declared final
+src/main/java/view/GameOverView.java:46:	Local variable 'scoreB' could be declared final
+src/main/java/view/GameViewImpl.java:38:	Perhaps 'status' could be replaced by a local variable.
+src/main/java/view/GameViewImpl.java:39:	Perhaps 'statusLeft' could be replaced by a local variable.
+src/main/java/view/GameViewImpl.java:55:	Perhaps 'hold' could be replaced by a local variable.
+src/main/java/view/GameViewImpl.java:74:	Parameter 'c' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:86:	Parameter 'gameLoop' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:86:	Parameter 'stage' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:91:	Local variable 'topPadding' could be declared final
+src/main/java/view/GameViewImpl.java:104:	Local variable 'labelPadding' could be declared final
+src/main/java/view/GameViewImpl.java:141:	Parameter 'score' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:142:	Avoid instantiating Integer objects. Call Integer.valueOf() instead.
+src/main/java/view/GameViewImpl.java:142:	Avoid unnecessary temporaries when converting primitives to Strings
+src/main/java/view/GameViewImpl.java:149:	Parameter 'lines' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:150:	Avoid instantiating Integer objects. Call Integer.valueOf() instead.
+src/main/java/view/GameViewImpl.java:150:	Avoid unnecessary temporaries when converting primitives to Strings
+src/main/java/view/GameViewImpl.java:157:	Parameter 'level' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:158:	Avoid instantiating Integer objects. Call Integer.valueOf() instead.
+src/main/java/view/GameViewImpl.java:158:	Avoid unnecessary temporaries when converting primitives to Strings
+src/main/java/view/GameViewImpl.java:165:	Parameter 'board' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:175:	Parameter 'shape' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:178:	Local variable 't' could be declared final
+src/main/java/view/GameViewImpl.java:190:	Parameter 'shape' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:193:	Local variable 't' could be declared final
+src/main/java/view/GameViewImpl.java:206:	Local variable 't' could be declared final
+src/main/java/view/GameViewImpl.java:216:	Local variable 's' could be declared final
+src/main/java/view/GameViewImpl.java:226:	Parameter 'square' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:235:	Parameter 'e' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:266:	Parameter 'e' is not assigned and could be declared final
+src/main/java/view/GameViewImpl.java:267:	A switch with less than three branches is inefficient, use a if statement instead.
+src/main/java/view/HighScoreForm.java:20:	Private field 'scene' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/HighScoreForm.java:21:	Perhaps 'layout' could be replaced by a local variable.
+src/main/java/view/HighScoreForm.java:21:	Private field 'layout' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/HighScoreForm.java:27:	Parameter 'score' is not assigned and could be declared final
+src/main/java/view/HighScoreForm.java:27:	Parameter 'stage' is not assigned and could be declared final
+src/main/java/view/HighScoreForm.java:29:	Local variable 'title' could be declared final
+src/main/java/view/HighScoreForm.java:31:	Local variable 'point' could be declared final
+src/main/java/view/HighScoreForm.java:32:	Local variable 'apply' could be declared final
+src/main/java/view/HighScoreForm.java:33:	Local variable 'text' could be declared final
+src/main/java/view/HighScoreForm.java:35:	Local variable 'f' could be declared final
+src/main/java/view/HighScoreForm.java:45:	Local variable 'msg' could be declared final
+src/main/java/view/MainApplication.java:23:	Local variable 'mainWindows' could be declared final
+src/main/java/view/MainWindows.java:23:	Perhaps 'layout' could be replaced by a local variable.
+src/main/java/view/MainWindows.java:34:	Overridable method 'titleZone' called during object construction
+src/main/java/view/MainWindows.java:37:	Overridable method 'centerZone' called during object construction
+src/main/java/view/MainWindows.java:69:	Local variable 'scoreB' could be declared final
+src/main/java/view/MainWindows.java:87:	The String literal "buttonsMenu" appears 4 times in this file; the first occurrence is on line 87
+src/main/java/view/PauseView.java:18:	Private field 'scene' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/PauseView.java:25:	Parameter 'loop' is not assigned and could be declared final
+src/main/java/view/PauseView.java:25:	Parameter 'stage' is not assigned and could be declared final
+src/main/java/view/PauseView.java:26:	Local variable 'layout' could be declared final
+src/main/java/view/PauseView.java:29:	Local variable 'exit' could be declared final
+src/main/java/view/PauseView.java:31:	Local variable 'mainMenu' could be declared final
+src/main/java/view/PauseView.java:35:	Local variable 'resume' could be declared final
+src/main/java/view/PauseView.java:37:	Local variable 's' could be declared final
+src/main/java/view/ScoreboardWindow.java:24:	Private field 'layout' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/ScoreboardWindow.java:25:	Private field 'stage' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/ScoreboardWindow.java:26:	Private field 'scene' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/ScoreboardWindow.java:27:	Private field 'file' could be made final; it is only initialized in the declaration or constructor.
+src/main/java/view/ScoreboardWindow.java:34:	Parameter 'stage' is not assigned and could be declared final
+src/main/java/view/ScoreboardWindow.java:41:	Local variable 'title' could be declared final
+src/main/java/view/ScoreboardWindow.java:43:	Local variable 'top' could be declared final
+src/main/java/view/ScoreboardWindow.java:54:	Local variable 'bot' could be declared final
+src/main/java/view/ScoreboardWindow.java:58:	Local variable 'exit' could be declared final
+src/main/java/view/ScoreboardWindow.java:68:	Local variable 'nameColumn' could be declared final
+src/main/java/view/ScoreboardWindow.java:69:	Local variable 'pointColumn' could be declared final
+src/main/java/view/ScoreboardWindow.java:71:	Local variable 'player' could be declared final
+src/main/java/view/ScoreboardWindow.java:72:	Local variable 'score' could be declared final
